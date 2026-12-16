@@ -8,6 +8,8 @@
 
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; }
+  button, input, select, textarea { color: var(--ink, #0a0a0a); -webkit-appearance: none; appearance: none; }
+  a { color: inherit; }
   :root {
     --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
     --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
@@ -166,7 +168,7 @@
     .code-slots { gap: 2px; }
     .cslot { height: 26px; font-size: 10.5px; }
     .res-grid { grid-template-columns: 1fr; }
-    .p-card { padding: 12px 12px; }
+    .p-card { color: var(--ink); -webkit-text-fill-color: currentColor; padding: 12px 12px; }
   }
 </style>
 </head>

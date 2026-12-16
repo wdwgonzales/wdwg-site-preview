@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
+    button, input, select, textarea { color: #0a0a0a; -webkit-appearance: none; appearance: none; }
+    a { color: inherit; }
     :root {
       --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
       --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
@@ -259,6 +261,7 @@
       object-fit: contain; object-position: bottom left; display: block;
     }
 
+
     /* =====================================================================
        IPAD / TABLET FRONT PAGE (768px–960px — GENEROUS TOP AIR + BALANCED LAYOUT 07!)
        ===================================================================== */
@@ -290,38 +293,40 @@
       gap: 14px; height: 100%; align-self: stretch;
     }
     .tab-portrait { display: flex; align-items: flex-end; justify-content: flex-start; flex: 1; margin-bottom: 0; }
-    .tab-portrait img { height: clamp(280px, 42dvh, 460px); width: auto; max-width: 100%; object-fit: contain; object-position: bottom left; display: block; }
+    .tab-portrait img { height: clamp(270px, 40dvh, 440px); width: auto; max-width: 100%; object-fit: contain; object-position: bottom left; display: block; }
 
     /* =====================================================================
-       IPHONE / MOBILE FRONT PAGE (<= 640px — BOTTOM-GROUNDED TO EXACT DEVICE SCREEN!)
+       IPHONE / MOBILE FRONT PAGE (<= 640px — COMPACT, CLEAR OF SAFARI BAR!)
        ===================================================================== */
     .hero-mobile {
-      display: none; flex-direction: column; flex: 1; gap: clamp(10px, 1.8vh, 16px);
-      width: 100%; max-width: 100%; padding-top: clamp(46px, 8vh, 74px); padding-bottom: 0;
+      display: none; flex-direction: column; flex: 1; gap: clamp(7px, 1.2vh, 12px);
+      width: 100%; max-width: 100%;
+      padding-top: clamp(32px, 5.2vh, 52px);
+      padding-bottom: max(82px, calc(env(safe-area-inset-bottom) + 66px));
     }
-    .mob-name-block { margin-bottom: clamp(4px, 0.9vh, 10px); }
+    .mob-name-block { margin-bottom: clamp(2px, 0.5vh, 6px); }
     .mob-name-block .m-word {
-      font-size: clamp(32px, 8.6vw, 39px); font-weight: 700; letter-spacing: var(--ls-display);
+      font-size: clamp(31px, 8.4vw, 37px); font-weight: 700; letter-spacing: var(--ls-display);
       line-height: 0.93; color: #0a0a0a;
     }
     .mob-name-block .m-indent { padding-left: clamp(26px, 7.6vw, 38px); }
     .mob-role-sub {
-      font-size: 11.8px; line-height: 1.44; letter-spacing: var(--ls-body); color: #222; margin-top: 2px;
+      font-size: 11.5px; line-height: 1.40; letter-spacing: var(--ls-body); color: #222; margin-top: 1px;
     }
     .mob-role-sub strong { display: block; font-weight: 700; color: #0a0a0a; }
     .mob-bio-copy {
-      font-size: 11.8px; line-height: 1.50; letter-spacing: var(--ls-body); color: #1a1a1a; margin: 0;
+      font-size: 11.5px; line-height: 1.45; letter-spacing: var(--ls-body); color: #1a1a1a; margin: 0;
     }
     .mob-mid-split {
-      display: grid; grid-template-columns: minmax(0, 1fr) clamp(152px, 43vw, 198px); gap: 8px;
-      align-items: end; flex: 1; margin-top: clamp(18px, 3.2vh, 34px); width: 100%;
+      display: grid; grid-template-columns: minmax(0, 1fr) clamp(148px, 42vw, 184px); gap: 8px;
+      align-items: end; flex: 1; margin-top: clamp(12px, 2vh, 22px); width: 100%;
     }
     .mob-nav-col {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-      align-self: stretch; padding-top: 0; padding-bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px)); min-width: 0;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      align-self: stretch; padding-top: 0; padding-bottom: 2px; min-width: 0;
     }
     .mob-nav-col .idx-row {
-      gap: 8px; padding: clamp(3.5px, 0.72vh, 6px) 0; font-size: 12px; white-space: nowrap; line-height: 1.28;
+      gap: 8px; padding: clamp(2.8px, 0.54vh, 4.6px) 0; font-size: 11.8px; white-space: nowrap; line-height: 1.24;
     }
     .mob-nav-col .idx-row .n { font-size: 9.5px; width: 15px; }
     .mob-portrait-free {
@@ -329,7 +334,7 @@
       height: 100%; align-self: end; margin-bottom: 0;
     }
     .mob-portrait-free img {
-      width: 100%; max-width: 198px; max-height: clamp(230px, 40dvh, 345px); height: auto; object-fit: contain; object-position: bottom right; display: block;
+      width: 100%; max-width: 184px; max-height: clamp(205px, 34dvh, 290px); height: auto; object-fit: contain; object-position: bottom right; display: block;
     }
     .mob-profiles-inline {
       font-size: 9.8px; font-weight: 600; color: #111;
