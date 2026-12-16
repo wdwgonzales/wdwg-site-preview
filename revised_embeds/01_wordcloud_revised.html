@@ -6,12 +6,12 @@
 <title>Research Themes — Wilkinson Daniel Wong Gonzales</title>
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; }
   button, input, select, textarea { color: var(--ink, #0a0a0a); -webkit-appearance: none; appearance: none; }
   a { color: inherit; }
   :root {
-    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
     --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
     --ink: #0a0a0a;
     --ink-2: #2b2b2b;
@@ -24,6 +24,7 @@
   }
   html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="yue"] { --sans: "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html, body {
     margin: 0; padding: 0; width: 100%;
     background: transparent; color: var(--ink);
@@ -294,8 +295,72 @@
     "Pragmatics": ["Pragmatîcs", "Uè ti tshíng-kíng lai-tê e ì-sù, stance kap interactionàl structurè."]
   };
 
+  const KW_YUE = {
+    "World Englishes": ["世界英語", "研究香港、菲律賓同新加坡呢啲亞洲同後殖民地嘅英語變體。"],
+    "Sociolinguistics": ["社會語言學", "睇吓年齡、性別、族裔、社會流動同埋社會意義點樣影響我哋日常講嘢嘅變化。"],
+    "Hong Kong English": ["香港英語", "研究當代香港多語環境入面嘅港式英語發音、句法同埋話語新變化。"],
+    "Language contact": ["語言接觸", "睇吓唔同語言社群交流嗰陣，啲語言結構點樣互相影響、融合同埋語法化。"],
+    "Lánnang-uè": ["咱人話 (Lánnang-uè)", "菲律賓華人（咱人）社群好獨特嘅接觸語言，撈埋閩南話、他加祿文、英文同埋西班牙文。"],
+    "Variation": ["語言變異", "用量化變異語言學嘅方法，分析語音、形態句法同埋語用上面嘅變化。"],
+    "Philippine languages": ["菲律賓語言", "研究菲律賓各地嘅語言多樣性、語言接觸生態同埋歷時演變。"],
+    "Multilingualism": ["多語現象", "睇吓亞洲大城市、大學校園同埋上網交流嗰陣大家點樣同時用幾種語言。"],
+    "Corpus": ["語料庫", "建立同埋分析大型口語、書面同埋網上語料庫（包括 CoSEM 同 TCOPE），做實證語言研究。"],
+    "Identity": ["身份認同", "分析大家平時揀邊種語言同講法，點樣表達歸屬感同社會身份。"],
+    "Philippine English": ["菲律賓英語", "研究菲律賓英語嘅本土化結構、大家嘅接受程度同埋唔同地區嘅變異。"],
+    "Translanguaging": ["超語實踐", "睇吓大家喺課堂、商場同埋網上社群點樣自由切換、融合唔同語言資源去溝通。"],
+    "Applied linguistics": ["應用語言學", "將社會語言學理論連繫去語言教育、語言公平同埋現實世界嘅溝通。"],
+    "Singapore English": ["新加坡英語", "分析新加坡口語英語（Singlish）啲語氣助詞同句法點樣跟住族裔同性別變化。"],
+    "Sociophonetics": ["社會語音學", "用聲學同感知實驗，研究城市社群入面英文 (r) 音同埋尾音上揚（uptalk）等語音現象。"],
+    "Code-switching": ["語碼轉換", "研究雙語同三語夾雜嘅講法，包括菲律賓華人社群講嘅 Hokaglish。"],
+    "Linguistic landscape": ["語言景觀", "睇吓香港同東南亞街頭招牌、公共標語同埋視覺多語空間嘅符號意義。"],
+    "Discourse particles": ["話語助詞", "研究亞洲英語入面用嚟表達立場、親密感同埋社群身份嘅語氣助詞。"],
+    "Gender": ["性別與語言", "從變異語言學同話語分析角度，睇吓語言、性別同性向係點樣建構出嚟。"],
+    "Hokaglish": ["福英菲混碼 (Hokaglish)", "馬尼拉同海外華人社群將閩南話、他加祿文同英文三語夾雜嘅日常溝通方式。"],
+    "Cantonese": ["廣東話", "研究香港廣東話同英文接觸嘅互動變化，特別係發音同語用方面嘅互相影響。"],
+    "Hokkien": ["閩南話", "追蹤東南亞傳承閩南話變體喺唔同社群接觸下嘅演變過程。"],
+    "Digital discourse": ["數碼話語", "研究社交媒體、即時通訊語料庫同埋生成式 AI 時代下嘅多模態網上溝通。"],
+    "Language change": ["語言演變", "從顯時同實時角度，追蹤語法化同發音演變嘅長遠趨勢。"],
+    "Pragmatics": ["語用學", "研究語境入面嘅言外之意、說話立場同埋日常互動結構。"]
+  };
+
+  const KW_FIL = {
+    "World Englishes": ["World Englishes", "Mga postkolonyal at umuusbong na barayti ng Ingles sa Asya tulad sa Hong Kong, Pilipinas, at Singapore."],
+    "Sociolinguistics": ["Sosyolinggwistika", "Kung paano hinuhubog ng edad, kasarian, etnisidad, mobilidad, at panlipunang kahulugan ang pagbabago ng wika."],
+    "Hong Kong English": ["Hong Kong English", "Mga pagbabago sa tunog, sintaks, at diskurso sa mga multilinggwal na espasyo sa kontemporaryong Hong Kong."],
+    "Language contact": ["Ugnayan ng mga Wika", "Pagtatagpo ng estruktura, paghahalo, at gramatikalisasyon kapag nagkakaugnay ang iba't ibang komunidad ng wika."],
+    "Lánnang-uè": ["Lánnang-uè", "Natatanging contact variety ng komunidad ng Chinese Filipino (Lannang) na pinagsasama ang Hokkien, Tagalog, Ingles, at Espanyol."],
+    "Variation": ["Baryasyon ng Wika", "Kwantitatibong pagsusuri sa mga katangiang ponolohikal, morposintaktikal, at pragmatiko ng wika."],
+    "Philippine languages": ["Mga Wika sa Pilipinas", "Tipolohikal na dibersidad, ekolohiya ng ugnayan ng wika, at pagbabago ng mga wika sa Pilipinas."],
+    "Multilingualism": ["Multilinggwalismo", "Aktwal na multilinggwal na repertoir sa mga lungsod sa Asya, unibersidad, at digital na komunikasyon."],
+    "Corpus": ["Korpus (Corpus)", "Malalaking dataset ng pasalitang, pasulat, at online na wika (kabilang ang CoSEM at TCOPE) para sa empirikal na pananaliksik."],
+    "Identity": ["Identidad", "Indeksikalidad, pakikiisa, at panlipunang posisyon na ipinapakita sa pang-araw-araw na pagpili ng wika."],
+    "Philippine English": ["Philippine English", "Estruktural na natibisasyon, pagtanggap, at panrehiyong baryasyon ng mga barayti ng Ingles sa Pilipinas."],
+    "Translanguaging": ["Translanguaging", "Malayang paggamit at paglipat-lipat sa iba't ibang wika sa silid-aralan, mall, at online na komunidad."],
+    "Applied linguistics": ["Applied Linguistics", "Pag-uugnay ng teoryang sosyolinggwistiko sa edukasyong pangwika, pagkakapantay-pantay, at praktikal na komunikasyon."],
+    "Singapore English": ["Singapore English", "Mga padron ayon sa etnisidad at kasarian sa paggamit ng discourse particles at sintaks sa Colloquial Singapore English."],
+    "Sociophonetics": ["Sosyoponetika", "Mga akustiko at perseptwal na padron tulad ng English (r) at uptalk sa mga urban na komunidad."],
+    "Code-switching": ["Code-switching", "Bilinggwal at trilinggwal na pagpapalit-wika, kabilang ang Hokaglish sa diskurso ng mga Chinese Filipino."],
+    "Linguistic landscape": ["Linguistic Landscape", "Mga pampublikong karatula, biswal na multilinggwalismo, at semiotika ng espasyo sa Hong Kong at Timog-Silangang Asya."],
+    "Discourse particles": ["Discourse Particles", "Mga pragmatikong partikulo na nagpapahayag ng paninindigan, pakikiisa, at identidad sa Asian Englishes."],
+    "Gender": ["Kasarian at Wika", "Pagsusuri sa wika, kasarian, at sekswalidad mula sa variationist at discourse-analytic na perspektiba."],
+    "Hokaglish": ["Hokaglish", "Trilinggwal na paghahalo ng Hokkien, Tagalog, at Ingles sa Maynila at mga komunidad sa diaspora."],
+    "Cantonese": ["Cantonese", "Ugnayan ng Cantonese at Ingles at paglilipat ng tunog at pragmatika sa Hong Kong."],
+    "Hokkien": ["Hokkien", "Mga heritage variety ng Southern Min at ang ebolusyon nito sa pakikipag-ugnayan sa Timog-Silangang Asya."],
+    "Digital discourse": ["Digital na Diskurso", "Multimodal at online na komunikasyon sa social media, messaging corpus, at GenAI literacy."],
+    "Language change": ["Pagbabago ng Wika", "Mga trajektori ng gramatikalisasyon at pagbabago ng tunog sa paglipas ng panahon."],
+    "Pragmatics": ["Pragmatika", "Kahulugan sa konteksto, paninindigan, at estruktura ng interaksyon sa pang-araw-araw na usapan."]
+  };
+
   function kwLabel(enName) {
     if (currentLang === "en") return enName;
+    if (currentLang === "yue") {
+      const yhit = KW_YUE[enName] || KW_YUE[Object.keys(KW_YUE).find(k => k.toLowerCase() === (enName || "").toLowerCase())];
+      return yhit ? yhit[0] : enName;
+    }
+    if (currentLang === "fil") {
+      const fhit = KW_FIL[enName] || KW_FIL[Object.keys(KW_FIL).find(k => k.toLowerCase() === (enName || "").toLowerCase())];
+      return fhit ? fhit[0] : enName;
+    }
     if (currentLang === "lnu") {
       const lhit = KW_LNU[enName] || KW_LNU[Object.keys(KW_LNU).find(k => k.toLowerCase() === (enName || "").toLowerCase())];
       return lhit ? lhit[0] : enName;
@@ -340,6 +405,26 @@
       kickerDefault: "论文摘要关键词共现网络 // 79 篇著作与摘要",
       textDefault: "悬停查看摘要中的共现研究主题，点击任一词汇即可筛选下方学术著作。",
       filtering: t => `已筛选主题：“${t}”`
+    },
+    yue: {
+      leadCloud: "撳任何一個主題嚟 filter 著作 · 轉去「3D 網絡」睇吓摘要入面啲詞彙點樣連埋一齊",
+      leadNet: "拉郁嚟轉個 3D 網絡 · 撳任何一個關鍵詞睇關聯主題同埋 filter 著作",
+      cloud: "文字雲", net: "3D 網絡", idx: "索引", clear: "清除 Filter ×",
+      spinOn: "自動轉", spinOff: "暫停咗", reset3d: "重設 3D",
+      legend: "拉郁嚟轉 3D · 條線越粗即係摘要一齊出現得越多 · 撳圓點 filter 著作",
+      kickerDefault: "論文摘要關鍵詞共現圖 // 79 篇著作同摘要",
+      textDefault: "指住任何一個研究主題，就可以睇到摘要入面相關嘅詞彙；撳落去仲可以即刻 filter 下邊啲著作。",
+      filtering: t => `而家 filter 緊主題：「${t}」`
+    },
+    fil: {
+      leadCloud: "I-CLICK ANG ANUMANG TEMA PARA I-FILTER · LUMIPAT SA 3D NETWORK PARA SA MGA KAUGNAY NA KONSEPTO",
+      leadNet: "I-DRAG PARA PAIKUTIN SA 3D · I-CLICK ANG ANUMANG KEYWORD PARA I-FILTER ANG MGA PUBLIKASYON",
+      cloud: "Word Cloud", net: "3D Network", idx: "Indise", clear: "Alisin ang Filter ×",
+      spinOn: "Auto-Spin", spinOff: "Naka-pause", reset3d: "I-reset 3D",
+      legend: "I-DRAG PARA PAIKUTIN ANG 3D · MAS MAKAPAL NA LINYA = MAS MADALAS MAGKASAMA SA ABSTRAK · I-CLICK PARA I-FILTER",
+      kickerDefault: "MGA TEMA NG PANANALIKSIK // 79 PUBLIKASYON AT ABSTRAK",
+      textDefault: "Itutok sa alinmang tema para makita ang mga kaugnay na paksa sa mga abstrak, o i-click ito para i-filter ang mga publikasyon sa ibaba.",
+      filtering: t => `NAKA-FILTER SA TEMANG “${t.toUpperCase()}”`
     },
     lnu: {
       leadCloud: "CLÎCK TSI-GE TOPÎC PARA FILTÈR · UÂⁿ KHÎ 3D NETWÔRK KHUÂⁿ ABSTRACT COLLOCATIÒNS",
@@ -404,6 +489,14 @@
   }
 
   function getNote(name) {
+    if (currentLang === "yue") {
+      const yhit = KW_YUE[name] || KW_YUE[Object.keys(KW_YUE).find(k => k.toLowerCase() === (name || "").toLowerCase())];
+      if (yhit) return yhit[1];
+    }
+    if (currentLang === "fil") {
+      const fhit = KW_FIL[name] || KW_FIL[Object.keys(KW_FIL).find(k => k.toLowerCase() === (name || "").toLowerCase())];
+      if (fhit) return fhit[1];
+    }
     if (currentLang === "lnu") {
       const lhit = KW_LNU[name] || KW_LNU[Object.keys(KW_LNU).find(k => k.toLowerCase() === (name || "").toLowerCase())];
       if (lhit) return lhit[1];
@@ -454,7 +547,7 @@
         const weight = t > 0.62 ? 800 : (t > 0.32 ? 700 : 600);
 
         const disp = kwLabel(item.text);
-        measureCtx.font = `${weight} ${fSize}px "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif`;
+        measureCtx.font = `${weight} ${fSize}px "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif`;
         const rawW = measureCtx.measureText(disp).width * 1.03;
         const bw = rawW + padX * 2;
         const bh = fSize * 1.12 + padY * 2;
@@ -566,8 +659,20 @@
     const count = nodeObj ? nodeObj.value : 0;
     const peers = getNeighbors(focusName).slice(0, 6);
     const dispFocus = kwLabel(focusName);
-    const activeSuffix = selectedText === focusName ? (currentLang === "zh-Hant" ? " // 篩選中" : (currentLang === "zh-Hans" ? " // 筛选中" : (currentLang === "lnu" ? " // SAĪ-SUÁN--TIÓH" : " // FILTER ACTIVE"))) : "";
-    const worksLbl = currentLang === "zh-Hant" ? `${count} 篇相關著作與摘要` : (currentLang === "zh-Hans" ? `${count} 篇相关著作与摘要` : (currentLang === "lnu" ? `${count} PHIĒN TÎ-TSÔ'K` : `${count} WORKS & ABSTRACTS`));
+    const activeSuffix = selectedText === focusName ? ({
+      "zh-Hant": " // 篩選中",
+      "zh-Hans": " // 筛选中",
+      yue: " // Filter 緊",
+      fil: " // NAKA-FILTER",
+      lnu: " // SAĪ-SUÁN--TIÓH"
+    }[currentLang] || " // FILTER ACTIVE") : "";
+    const worksLbl = ({
+      "zh-Hant": `${count} 篇相關著作與摘要`,
+      "zh-Hans": `${count} 篇相关著作与摘要`,
+      yue: `${count} 篇相關著作同摘要`,
+      fil: `${count} PUBLIKASYON AT ABSTRAK`,
+      lnu: `${count} PHIĒN TÎ-TSÔ'K`
+    }[currentLang] || `${count} WORKS & ABSTRACTS`);
     dosKicker.textContent = `${dispFocus.toUpperCase()} // ${worksLbl}${activeSuffix}`;
     dosText.innerHTML = `<strong>${dispFocus}:</strong> ${getNote(focusName)}`;
     dosPeers.innerHTML = peers.map(pr =>
@@ -879,7 +984,7 @@
       const alpha = isDim ? (0.14 + p.depth * 0.14) : (0.34 + p.depth * 0.66);
       const dispLbl = kwLabel(p.node.text);
       const fSize = Math.round((isFocus || isSel ? 13 : 10.5) + p.depth * 2.5);
-      ctx.font = `${(isFocus || isSel || p.depth > 0.65) ? 700 : 600} ${fSize}px "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      ctx.font = `${(isFocus || isSel || p.depth > 0.65) ? 700 : 600} ${fSize}px "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif`;
       const tw = ctx.measureText(dispLbl).width;
       const padX = 6, boxH = fSize + 7, boxW = tw + padX * 2;
       const bx = p.sx - boxW / 2;
@@ -1009,16 +1114,20 @@
 
   svg.addEventListener("click", () => { if (selectedText) selectTopic(null); });
 
+  function applyLang(lang) {
+    currentLang = ["en", "zh-Hant", "zh-Hans", "yue", "lnu", "fil"].includes(lang) ? lang : "en";
+    document.documentElement.lang = currentLang === "lnu" ? "nan-Latn" : currentLang;
+    refreshChromeText();
+    packCloud();
+    renderListDOM();
+    reportHeight();
+  }
+
   window.addEventListener("message", ev => {
     const d = ev.data || {};
     if (d.type === "clearSelection") { hoveredText = null; selectedText = null; updateVisualState(null); refreshChromeText(); return; }
-    if (d.type === "setLang" && d.lang) {
-      currentLang = (d.lang === "zh-Hant" || d.lang === "zh-Hans" || d.lang === "lnu") ? d.lang : "en";
-      document.documentElement.lang = currentLang === "lnu" ? "nan-Latn" : currentLang;
-      refreshChromeText();
-      packCloud();
-      renderListDOM();
-      reportHeight();
+    if ((d.type === "setLang" || d.type === "wdwg-lang") && d.lang) {
+      applyLang(d.lang);
     }
     if (d.type === "wordCloudData" && Array.isArray(d.words) && d.words.length) {
       const seen = new Set(d.words.map(w => (w.text || "").toLowerCase()));
@@ -1044,8 +1153,11 @@
   }
   window.addEventListener("resize", () => { clearTimeout(rTimer); rTimer = setTimeout(() => { if (mode === "cloud") packCloud(); reportHeight(); }, 120); });
   if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.querySelector(".wc-wrap"));
-  packCloud();
-  const initMode = new URLSearchParams(location.search).get("mode");
+  const urlParams = new URLSearchParams(location.search);
+  const initLang = urlParams.get("lang");
+  if (initLang) applyLang(initLang);
+  else packCloud();
+  const initMode = urlParams.get("mode");
   if (initMode === "network" || initMode === "list") setMode(initMode);
   reportHeight();
   try { window.parent.postMessage({ type: "wordCloudReady" }, "*"); } catch (_) {}

@@ -6,12 +6,12 @@
 <title>RP — Recommendation Portal</title>
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; }
   button, input, select, textarea { color: var(--ink, #0a0a0a); -webkit-appearance: none; appearance: none; }
   a { color: inherit; }
   :root {
-    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
     --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
     --ink: #0a0a0a;
     --ink-2: #2b2b2b;
@@ -23,8 +23,9 @@
   }
   html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
-  html[lang="zh-Hant"] .step-h, html[lang="zh-Hans"] .step-h { line-height: 1.24 !important; letter-spacing: -0.01em !important; }
-  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2 { display: inline; padding-left: 0 !important; margin-left: 0 !important; }
+  html[lang="yue"] { --sans: "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="zh-Hant"] .step-h, html[lang="zh-Hans"] .step-h, html[lang="yue"] .step-h { line-height: 1.24 !important; letter-spacing: -0.01em !important; }
+  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2, html[lang="yue"] .step-h .s2 { display: inline; padding-left: 0 !important; margin-left: 0 !important; }
   html, body {
     margin: 0; padding: 0; width: 100%; background: transparent; color: var(--ink);
     font-family: var(--sans); font-size: 14.5px; line-height: 1.58;
@@ -261,6 +262,18 @@
       ug: "<strong>每个年度周期最多可申请 3 个目标机构</strong>，适用于曾在 Gonzales 教授指导下参与研究的本科生。请至少预留七个工作日审核及可能的补充修改时间。",
       other: "<strong>每个年度周期最多可申请 1 个目标机构</strong>，适用于所有其他申请人。所有申请均须经审核决定是否接纳，并视所提交支持材料的充实程度而定。"
     },
+    yue: {
+      phd: "<strong>每年最多可以申請 10 間目標機構</strong>（由你第一次交申請嗰日起計滿一年重設，例如 2026 年 9 月 → 2027 年 9 月）。草稿唔計配額；取消咗嘅申請會退返配額；唔批嘅就唔會退返。如果真係要多啲，可以先存草稿，再喺系統揀<strong>「申請增加推薦信配額」</strong>。",
+      ma: "<strong>每年最多可以申請 4 間目標機構</strong>，適合跟過 Gonzales 教授做過 research 嘅 MA 同學。年度配額由第一次交申請滿一年重設，有需要亦可以喺系統入面按情況申請加額。",
+      ug: "<strong>每年最多可以申請 3 間目標機構</strong>，適合跟過 Gonzales 教授做過 research 嘅本科生。記得預最少七個工作天畀教授審核，仲要留啲時間做可能要補交嘅修改。",
+      other: "<strong>每年最多可以申請 1 間目標機構</strong>，適合所有其他申請人。所有申請都要經審核先決定接唔接納，亦會睇返你交嘅材料夠唔夠充實。"
+    },
+    fil: {
+      phd: "<strong>Hanggang 10 destinasyon bawat taunang siklo</strong> (magre-reset sa anibersaryo ng unang pag-submit, hal., Set 2026 → Set 2027). Walang bawas sa quota ang mga draft; ibinabalik ang quota kapag kinansela; hindi ibinabalik kapag hindi naaprubahan. Kailangan ng dagdag? I-save ang draft at magpasa ng <strong>Appeal and request more letters</strong>.",
+      ma: "<strong>Hanggang 4 na destinasyon bawat taunang siklo</strong> para sa mga estudyanteng MA na may naitalang karanasan sa pananaliksik sa ilalim ni Prof. Gonzales. Maaaring mag-apela para sa dagdag na destinasyon sa loob mismo ng RP.",
+      ug: "<strong>Hanggang 3 destinasyon bawat taunang siklo</strong> para sa mga undergraduate na may naitalang karanasan sa pananaliksik sa ilalim ni Prof. Gonzales. Maglaan ng hindi bababa sa pitong araw ng trabaho para sa pagsusuri at mga posibleng rebisyon.",
+      other: "<strong>Hanggang 1 destinasyon bawat taunang siklo</strong> para sa lahat ng iba pang aplikante. Ang lahat ng kahilingan ay sasailalim pa rin sa pagsusuri at lakas ng mga isinumiteng dokumento."
+    },
     lnu: {
       phd: "<strong>Muí ní té tsuè 10 destinatiôns</strong> (uî thau-tsi-paí submît khí tsi-ní resêt). Drâfts bo coûnt; withdrawn ē credit bâck; declinêd buē credit bâck.",
       ma: "<strong>Muí ní té tsuè 4 destinatiôns</strong>, ho' pât kap Prof. Gonzales tsô gién-kiù e MA hak-seūng.",
@@ -289,6 +302,20 @@
       "<strong>未获接纳：</strong>此项申请将不会继续处理，并会附简要说明。未获接纳的申请仍会计入年度配额。",
       "<strong>已接纳，正在撰写推荐信：</strong>您的申请已获批准，Gonzales 教授正撰写保密推荐信（尚未寄出）。",
       "<strong>已接纳，推荐信已寄出：</strong>Gonzales 教授已完成并登记推荐信递交至相关院校、网申系统或雇主。"
+    ],
+    yue: [
+      "<strong>審核緊：</strong>已經收到你嘅材料，而家評估緊。唔該預最少七個工作天；交咗申請唔代表一定會接納㗎。",
+      "<strong>需要補交或者修改材料：</strong>請上系統睇返審核意見，執好啲資料或者附件再交多次（以前所有版本都會幫你留返低）。",
+      "<strong>唔獲接納：</strong>呢個申請唔會繼續跟進，系統會寫明原因。唔獲接納嘅申請一樣會計入年度配額。",
+      "<strong>已接納，寫緊推薦信：</strong>批咗啦！Gonzales 教授而家寫緊你封保密 reference letter（未寄出住）。",
+      "<strong>已接納，已經寄出推薦信：</strong>Gonzales 教授已經遞交並登記咗封推薦信去目標院校、網申系統或者僱主嗰度。"
+    ],
+    fil: [
+      "<strong>Sinusuri pa:</strong> Natanggap na ang iyong mga dokumento at kasalukuyang sinusuri. Maglaan ng hindi bababa sa pitong araw ng trabaho. Hindi garantiya ng pagtanggap ang pag-submit.",
+      "<strong>Kailangan ng pagwawasto / dagdag:</strong> Tingnan ang puna sa dashboard, ayusin ang iyong mga sagot o upload, at mag-submit ng malinis na rebisyon (nananatiling naka-save ang mga naunang bersyon).",
+      "<strong>Hindi naaprubahan:</strong> Hindi na itutuloy ang kahilingan; may nakalakip na maikling paliwanag. Ibibilang pa rin ito sa iyong taunang quota.",
+      "<strong>Aprubado, isinusulat ang liham:</strong> Tinanggap ang iyong kahilingan at inihahanda na ni Prof. Gonzales ang kumpidensyal na reference letter (hindi pa naipapadala).",
+      "<strong>Aprubado, naipadala na ang liham:</strong> Naitala na ni Prof. Gonzales ang pagpapadala sa kaukulang unibersidad, portal, o employer."
     ],
     lnu: [
       "<strong>Under revièw:</strong> Î-kiēng siū-tióh dî e dossièr. Tshiáⁿ tán at leâst tshít-ge working dâys.",
@@ -320,120 +347,13 @@
     const lbl = document.getElementById("readyLabel");
     if (rpLang === "zh-Hant") lbl.textContent = n === boxes.length ? "已完成 4 / 4 · 可提交 ✓" : `已完成 ${n} / ${boxes.length} 項`;
     else if (rpLang === "zh-Hans") lbl.textContent = n === boxes.length ? "已完成 4 / 4 · 可提交 ✓" : `已完成 ${n} / ${boxes.length} 项`;
+    else if (rpLang === "yue") lbl.textContent = n === boxes.length ? "齊晒 4 / 4 · 交得啦 ✓" : `準備好 ${n} / ${boxes.length} 項`;
+    else if (rpLang === "fil") lbl.textContent = n === boxes.length ? "4 / 4 HANDA NANG MAG-SUBMIT ✓" : `${n} / ${boxes.length} NAKAHANDA`;
+    else if (rpLang === "lnu") lbl.textContent = n === boxes.length ? "4 / 4 READY TO SUBMÎT ✓" : `${n} / ${boxes.length} PREPARÊD`;
     else lbl.textContent = n === boxes.length ? "4 / 4 READY TO SUBMIT ✓" : `${n} / ${boxes.length} PREPARED`;
   };
   setQuota("phd");
   setStage(0);
-  window.addEventListener('message', e => {
-    const d = e.data || {};
-    if (d.type === 'setLang' && d.lang) {
-      rpLang = ["en", "zh-Hant", "zh-Hans", "lnu"].includes(d.lang) ? d.lang : "en";
-      document.documentElement.lang = rpLang;
-      const R = {
-        en: {
-          topL: "RP · 02 // RECOMMENDATION PORTAL", topR: "ALLOW ≥ 7 WORKING DAYS FOR REVIEW",
-          h1: ["Request, track", "& manage"],
-          lead: "One portal for further study, academic and non-academic employment, and award recommendations. Sign in with Google or an email verification code to save drafts, reuse prior materials, and track each destination through delivery.",
-          btns: ["Open RP / Sign in ↗", "Check Letter Allowance ↓"],
-          pts: ["Annual Letter Allowance", "Request Lifecycle", "Dossier Readiness"],
-          metas: ["SELECT YOUR APPLICANT CATEGORY", "5 TRANSPARENT STAGES"],
-          unit: "/yr",
-          qLbls: ["PhD or MPhil student under Prof. Gonzales", "MA student with research experience under him", "Undergraduate with research experience under him", "All other applicants"],
-          stages: ["01 · Under review", "02 · Correction / amendment required", "03 · Declined", "04 · Successful, drafting letter", "05 · Successful, letter sent"],
-          stTags: ["In progress", "Your action", "Closed", "Accepted", "Delivered"],
-          checks: [
-            "<strong>CV (Required)</strong> — plus your relationship with Prof. Gonzales, relevant coursework/research, and concrete examples of strengths.",
-            "<strong>Goals &amp; Program Fit</strong> — explain why you are applying and why each program, role, or award fits your trajectory.",
-            "<strong>Destinations &amp; Deadlines</strong> — exact institution, department, program/role, submission method, deadline, and timezone.",
-            "<strong>Research Proposal / Evidence</strong> — required proposal (or summary) for MPhil/PhD study; optional certificates or outputs beside claims."
-          ],
-          priv: "<strong>Record Verification &amp; Privacy:</strong> System-generated request PDFs include a unique QR code, record ID, revision ID, and fingerprint for authenticity checks without exposing private contacts, uploaded evidence, or confidential letters. Saved drafts can be resumed anytime and prior revisions are preserved.",
-          foot: 'RP · Recommendation Portal · Wilkinson Daniel Wong Gonzales · For course-use research ethics, visit <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.'
-        },
-        "zh-Hant": {
-          topL: "RP · 02 // 推薦信申請系統", topR: "請預留至少 7 個工作天審核",
-          h1: ["申請與管理", "推薦信"],
-          lead: "統一處理升學、學術與非學術職位及獎項推薦信申請。可使用 Google 或電郵驗證碼登入以儲存草稿、重用過往材料，並即時追蹤每一封推薦信之遞交進度。",
-          btns: ["開啟推薦信系統 ↗", "查閱年度配額 ↓"],
-          pts: ["年度推薦信配額", "申請處理進度", "申請材料自查清單"],
-          metas: ["選擇申請人身份類別", "五個透明審核階段"],
-          unit: "/年",
-          qLbls: ["Gonzales 教授指導之 PhD／MPhil 學生", "曾於其指導下參與研究之 MA 學生", "曾於其指導下參與研究之本科生", "其他申請人"],
-          stages: ["01 · 審核中", "02 · 需要補充或修改材料", "03 · 未獲接納", "04 · 已接納，正在撰寫推薦信", "05 · 已接納，推薦信已寄出"],
-          stTags: ["進行中", "待您操作", "已結束", "已接納", "已寄出"],
-          checks: [
-            "<strong>個人履歷（必填）</strong>—— 並說明與 Gonzales 教授之師生或研究關係、修讀課程／研究經歷，以及具體優勢實例。",
-            "<strong>申請目標與項目契合度</strong>—— 闡述申請動機，以及目標課程、職位或獎項如何配合您的學術與職涯規劃。",
-            "<strong>目標機構與截止日期</strong>—— 列明準確院校、學系、課程／職位名稱、提交方式、截止日期與所屬時區。",
-            "<strong>研究計劃書／佐證材料</strong>—— 申請 MPhil／PhD 必須提交研究計劃（或摘要）；可附證書或學術成果作為佐證。"
-          ],
-          priv: "<strong>紀錄驗證與私隱保護：</strong>系統自動生成之申請 PDF 附有專屬二維碼、紀錄編號、修訂編號及數碼指紋，可供真偽核驗，且絕不洩露個人聯絡資料、上載附件或保密推薦信內容。草稿可隨時續填，過往修訂版本亦會完整保存。",
-          foot: 'RP · 推薦信申請系統 · Wilkinson Daniel Wong Gonzales · 如需課程研究倫理審查，請前往 <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS 系統 ↗</a>。'
-        },
-        "zh-Hans": {
-          topL: "RP · 02 // 推荐信申请系统", topR: "请预留至少 7 个工作日审核",
-          h1: ["申请与管理", "推荐信"],
-          lead: "统一处理升学、学术与非学术职位及奖项推荐信申请。可使用 Google 或邮箱验证码登录以保存草稿、复用过往材料，并实时追踪每一封推荐信的递交进度。",
-          btns: ["打开推荐信系统 ↗", "查阅年度配额 ↓"],
-          pts: ["年度推荐信配额", "申请处理进度", "申请材料自查清单"],
-          metas: ["选择申请人身份类别", "五个透明审核阶段"],
-          unit: "/年",
-          qLbls: ["Gonzales 教授指导的 PhD／MPhil 学生", "曾在其指导下参与研究的 MA 学生", "曾在其指导下参与研究的本科生", "其他申请人"],
-          stages: ["01 · 审核中", "02 · 需要补充或修改材料", "03 · 未获接纳", "04 · 已接纳，正在撰写推荐信", "05 · 已接纳，推荐信已寄出"],
-          stTags: ["进行中", "待您操作", "已结束", "已接纳", "已寄出"],
-          checks: [
-            "<strong>个人简历（必填）</strong>—— 并说明与 Gonzales 教授的师生或研究关系、修读课程／研究经历，以及具体优势实例。",
-            "<strong>申请目标与项目契合度</strong>—— 阐述申请动机，以及目标课程、职位或奖项如何契合您的学术与职业规划。",
-            "<strong>目标机构与截止日期</strong>—— 列明准确院校、院系、课程／职位名称、提交方式、截止日期与所属时区。",
-            "<strong>研究计划书／佐证材料</strong>—— 申请 MPhil／PhD 必须提交研究计划（或摘要）；可附证书或学术成果作为佐证。"
-          ],
-          priv: "<strong>记录验证与隐私保护：</strong>系统自动生成的申请 PDF 附有专属二维码、记录编号、修订编号及数字指纹，可供真伪核验，且绝不泄露个人联系信息、上传附件或保密推荐信内容。草稿可随时续填，过往修订版本亦会完整保存。",
-          foot: 'RP · 推荐信申请系统 · Wilkinson Daniel Wong Gonzales · 如需课程研究伦理审查，请前往 <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS 系统 ↗</a>。'
-        },
-        lnu: {
-          topL: "RP · 02 // RECOMMENDATION PHUĒ PORTÀL", topR: "TSHIÁⁿ TÁN ≥ 7 WORKING DÂYS",
-          h1: ["Requêst, trâck", "& managê"],
-          lead: "Tsî-ge portàl para further studỳ, academic / non-academic jôbs kap award recommendation phuē. Iēng Googlè o email codê sign ìn to ē-tsuê savê drâfts kap trâck deliverỳ.",
-          btns: ["Khuī RP / Sign ìn ↗", "Khuâⁿ Annual Allowancê ↓"],
-          pts: ["Annual Letter Allowancê", "Request Lifecyclè", "Dossier Readinêss"],
-          metas: ["SUÁN DÎ E CATEGORỲ", "GŌ'-GE TRANSPARENT STAGÊS"],
-          unit: "/ní",
-          qLbls: ["Prof. Gonzales e PhD o MPhil hak-seūng", "Pât kap Prof. Gonzales tsô gién-kiù e MA hak-seūng", "Pât kap Prof. Gonzales tsô gién-kiù e undergraduatê", "Ló'ng-tsò'ng other applicânts"],
-          stages: ["01 · Under revièw", "02 · Need correctiòn / amendmênt", "03 · Declinêd", "04 · Successfùl, drafting lettèr", "05 · Successfùl, letter sênt"],
-          stTags: ["In progrêss", "Dî e actiòn", "Closêd", "Acceptêd", "Deliverêd"],
-          checks: [
-            "<strong>CV (Requirêd)</strong> — kap dî kap Prof. Gonzales e relationshîp, clâss / gién-kiù kap concrete examplês.",
-            "<strong>Goâls & Program Fît</strong> — explaìn ui-shammîh dî applỳ kap tsiûⁿ-wâ fît dî e trajectorỳ.",
-            "<strong>Destinatiôns & Deadlinês</strong> — exact tua-óh, departmênt, progràm, submission methôd, deadlinè kap timezonè.",
-            "<strong>Research Proposàl / Evidencê</strong> — MPhil/PhD aî u proposàl; optional certificatês o outpûts."
-          ],
-          priv: "<strong>Record Verificatiòn & Privacỳ:</strong> System-generated PDFs u QR codê, record ID kap fingerprînt para authenticity chêck — bo exposê private contâcts, uploâds o confidential lettêrs.",
-          foot: 'RP · Recommendation Phuē Portàl · Wilkinson Daniel Wong Gonzales · Para course-use ethîcs, khî <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.'
-        }
-      }[rpLang];
-      if (R) {
-        document.getElementById("rpTopLeft").textContent = R.topL;
-        document.getElementById("rpTopRight").textContent = R.topR;
-        const h1 = document.querySelector(".step-h"); if (h1) h1.innerHTML = `${R.h1[0]}<span class="s2">${R.h1[1]}</span>`;
-        const ld = document.querySelector(".lead"); if (ld) ld.textContent = R.lead;
-        const b1 = document.querySelector(".btn-dark"), b2 = document.querySelector(".btn-soft");
-        if (b1) b1.textContent = R.btns[0]; if (b2) b2.textContent = R.btns[1];
-        document.querySelectorAll(".panel-title").forEach((el, i) => { if (R.pts[i]) el.textContent = R.pts[i]; });
-        R.metas.forEach((m, i) => { const el = document.getElementById("rpMeta" + i); if (el) el.textContent = m; });
-        document.querySelectorAll(".q-unit").forEach(el => { el.textContent = R.unit; });
-        document.querySelectorAll(".q-lbl").forEach((el, i) => { if (R.qLbls[i]) el.textContent = R.qLbls[i]; });
-        document.querySelectorAll(".st-name").forEach((el, i) => { if (R.stages[i]) el.textContent = R.stages[i]; });
-        document.querySelectorAll(".st-tag").forEach((el, i) => { if (R.stTags[i]) el.textContent = R.stTags[i]; });
-        document.querySelectorAll(".chk-item span").forEach((el, i) => { if (R.checks[i]) el.innerHTML = R.checks[i]; });
-        document.getElementById("rpPrivacyNote").innerHTML = R.priv;
-        document.getElementById("rpFoot").innerHTML = R.foot;
-        setQuota(activeQ);
-        setStage(activeS);
-        updateReady();
-      }
-      reportH();
-    }
-  });
   let lastH = 0;
   function reportH() {
     const el = document.querySelector(".rp"); if (!el) return;
@@ -442,6 +362,161 @@
     lastH = h;
     try { window.parent.postMessage({ type: "embedHeight", id: "recs", height: h }, "*"); } catch (_) {}
   }
+  function applyRpLang(lang) {
+    rpLang = ["en", "zh-Hant", "zh-Hans", "yue", "lnu", "fil"].includes(lang) ? lang : "en";
+    document.documentElement.lang = rpLang === "lnu" ? "nan-Latn" : rpLang;
+    const R = {
+      en: {
+        topL: "RP · 02 // RECOMMENDATION PORTAL", topR: "ALLOW ≥ 7 WORKING DAYS FOR REVIEW",
+        h1: ["Request, track", "& manage"],
+        lead: "One portal for further study, academic and non-academic employment, and award recommendations. Sign in with Google or an email verification code to save drafts, reuse prior materials, and track each destination through delivery.",
+        btns: ["Open RP / Sign in ↗", "Check Letter Allowance ↓"],
+        pts: ["Annual Letter Allowance", "Request Lifecycle", "Dossier Readiness"],
+        metas: ["SELECT YOUR APPLICANT CATEGORY", "5 TRANSPARENT STAGES"],
+        unit: "/yr",
+        qLbls: ["PhD or MPhil student under Prof. Gonzales", "MA student with research experience under him", "Undergraduate with research experience under him", "All other applicants"],
+        stages: ["01 · Under review", "02 · Correction / amendment required", "03 · Declined", "04 · Successful, drafting letter", "05 · Successful, letter sent"],
+        stTags: ["In progress", "Your action", "Closed", "Accepted", "Delivered"],
+        checks: [
+          "<strong>CV (Required)</strong> — plus your relationship with Prof. Gonzales, relevant coursework/research, and concrete examples of strengths.",
+          "<strong>Goals &amp; Program Fit</strong> — explain why you are applying and why each program, role, or award fits your trajectory.",
+          "<strong>Destinations &amp; Deadlines</strong> — exact institution, department, program/role, submission method, deadline, and timezone.",
+          "<strong>Research Proposal / Evidence</strong> — required proposal (or summary) for MPhil/PhD study; optional certificates or outputs beside claims."
+        ],
+        priv: "<strong>Record Verification &amp; Privacy:</strong> System-generated request PDFs include a unique QR code, record ID, revision ID, and fingerprint for authenticity checks without exposing private contacts, uploaded evidence, or confidential letters. Saved drafts can be resumed anytime and prior revisions are preserved.",
+        foot: 'RP · Recommendation Portal · Wilkinson Daniel Wong Gonzales · For course-use research ethics, visit <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.'
+      },
+      "zh-Hant": {
+        topL: "RP · 02 // 推薦信申請系統", topR: "請預留至少 7 個工作天審核",
+        h1: ["申請與管理", "推薦信"],
+        lead: "統一處理升學、學術與非學術職位及獎項推薦信申請。可使用 Google 或電郵驗證碼登入以儲存草稿、重用過往材料，並即時追蹤每一封推薦信之遞交進度。",
+        btns: ["開啟推薦信系統 ↗", "查閱年度配額 ↓"],
+        pts: ["年度推薦信配額", "申請處理進度", "申請材料自查清單"],
+        metas: ["選擇申請人身份類別", "五個透明審核階段"],
+        unit: "/年",
+        qLbls: ["Gonzales 教授指導之 PhD／MPhil 學生", "曾於其指導下參與研究之 MA 學生", "曾於其指導下參與研究之本科生", "其他申請人"],
+        stages: ["01 · 審核中", "02 · 需要補充或修改材料", "03 · 未獲接納", "04 · 已接納，正在撰寫推薦信", "05 · 已接納，推薦信已寄出"],
+        stTags: ["進行中", "待您操作", "已結束", "已接納", "已寄出"],
+        checks: [
+          "<strong>個人履歷（必填）</strong>—— 並說明與 Gonzales 教授之師生或研究關係、修讀課程／研究經歷，以及具體優勢實例。",
+          "<strong>申請目標與項目契合度</strong>—— 闡述申請動機，以及目標課程、職位或獎項如何配合您的學術與職涯規劃。",
+          "<strong>目標機構與截止日期</strong>—— 列明準確院校、學系、課程／職位名稱、提交方式、截止日期與所屬時區。",
+          "<strong>研究計劃書／佐證材料</strong>—— 申請 MPhil／PhD 必須提交研究計劃（或摘要）；可附證書或學術成果作為佐證。"
+        ],
+        priv: "<strong>紀錄驗證與私隱保護：</strong>系統自動生成之申請 PDF 附有專屬二維碼、紀錄編號、修訂編號及數碼指紋，可供真偽核驗，且絕不洩露個人聯絡資料、上載附件或保密推薦信內容。草稿可隨時續填，過往修訂版本亦會完整保存。",
+        foot: 'RP · 推薦信申請系統 · Wilkinson Daniel Wong Gonzales · 如需課程研究倫理審查，請前往 <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS 系統 ↗</a>。'
+      },
+      "zh-Hans": {
+        topL: "RP · 02 // 推荐信申请系统", topR: "请预留至少 7 个工作日审核",
+        h1: ["申请与管理", "推荐信"],
+        lead: "统一处理升学、学术与非学术职位及奖项推荐信申请。可使用 Google 或邮箱验证码登录以保存草稿、复用过往材料，并实时追踪每一封推荐信的递交进度。",
+        btns: ["打开推荐信系统 ↗", "查阅年度配额 ↓"],
+        pts: ["年度推荐信配额", "申请处理进度", "申请材料自查清单"],
+        metas: ["选择申请人身份类别", "五个透明审核阶段"],
+        unit: "/年",
+        qLbls: ["Gonzales 教授指导的 PhD／MPhil 学生", "曾在其指导下参与研究的 MA 学生", "曾在其指导下参与研究的本科生", "其他申请人"],
+        stages: ["01 · 审核中", "02 · 需要补充或修改材料", "03 · 未获接纳", "04 · 已接纳，正在撰写推荐信", "05 · 已接纳，推荐信已寄出"],
+        stTags: ["进行中", "待您操作", "已结束", "已接纳", "已寄出"],
+        checks: [
+          "<strong>个人简历（必填）</strong>—— 并说明与 Gonzales 教授的师生或研究关系、修读课程／研究经历，以及具体优势实例。",
+          "<strong>申请目标与项目契合度</strong>—— 阐述申请动机，以及目标课程、职位或奖项如何契合您的学术与职业规划。",
+          "<strong>目标机构与截止日期</strong>—— 列明准确院校、院系、课程／职位名称、提交方式、截止日期与所属时区。",
+          "<strong>研究计划书／佐证材料</strong>—— 申请 MPhil／PhD 必须提交研究计划（或摘要）；可附证书或学术成果作为佐证。"
+        ],
+        priv: "<strong>记录验证与隐私保护：</strong>系统自动生成的申请 PDF 附有专属二维码、记录编号、修订编号及数字指纹，可供真伪核验，且绝不泄露个人联系信息、上传附件或保密推荐信内容。草稿可随时续填，过往修订版本亦会完整保存。",
+        foot: 'RP · 推荐信申请系统 · Wilkinson Daniel Wong Gonzales · 如需课程研究伦理审查，请前往 <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS 系统 ↗</a>。'
+      },
+      yue: {
+        topL: "RP · 02 // 推薦信申請系統", topR: "唔該預最少 7 個工作天審核",
+        h1: ["申請、追蹤", "同管理推薦信"],
+        lead: "無論你報升學、搵學術定非學術工，定係報獎項需要 reference letter，都係喺呢個系統一次過搞掂。用 Google 或者 email 驗證碼登入，就可以存草稿、重用舊材料，仲可以睇實每一封信寄咗未。",
+        btns: ["開推薦信系統／登入 ↗", "睇吓年度配額 ↓"],
+        pts: ["每年推薦信配額", "申請處理階段", "申請材料自查清單"],
+        metas: ["揀返你嘅申請身份", "五個清晰階段"],
+        unit: "/年",
+        qLbls: ["Gonzales 教授指導嘅 PhD／MPhil 學生", "跟過佢做 research 嘅 MA 同學", "跟過佢做 research 嘅本科生", "其他所有申請人"],
+        stages: ["01 · 審核緊", "02 · 要補交或者修改材料", "03 · 唔獲接納", "04 · 已接納，寫緊推薦信", "05 · 已接納，已經寄出推薦信"],
+        stTags: ["處理緊", "等你跟進", "已完結", "已接納", "已寄出"],
+        checks: [
+          "<strong>CV（必填）</strong>—— 仲要寫清楚同 Gonzales 教授嘅關係、讀過嘅 course／做過嘅 research，同埋具體優點例子。",
+          "<strong>目標同課程／職位契合度</strong>—— 講清楚你點解報呢個課程、職位或者獎項，同你嘅發展方向點樣夾。",
+          "<strong>目標機構同 deadline</strong>—— 寫準確院校、學系、課程／職位名稱、交信方式、deadline 同埋所屬時區。",
+          "<strong>研究 proposal／證明材料</strong>—— 報 MPhil／PhD 一定要交 proposal（或者摘要）；可以附埋證書或者作品做證明。"
+        ],
+        priv: "<strong>紀錄驗證同私隱保障：</strong>系統自動出嘅申請 PDF 會附有專屬 QR code、紀錄編號、修訂編號同數碼指紋，方便核對真偽，絕對唔會公開你嘅私人聯絡方法、附件或者保密推薦信內容。草稿隨時可以再入去填，舊版紀錄亦會保留晒。",
+        foot: 'RP · 推薦信申請系統 · Wilkinson Daniel Wong Gonzales · 如果要搞課程研究倫理審查，請去 <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS 系統 ↗</a>。'
+      },
+      fil: {
+        topL: "RP · 02 // PORTAL NG REKOMENDASYON", topR: "MAGLAAN NG ≥ 7 ARAW NG TRABAHO",
+        h1: ["Mag-request, subaybayan", "at pamahalaan"],
+        lead: "Isang portal para sa rekomendasyon sa pag-aaral, trabaho sa akademya o industriya, at mga parangal. Mag-sign in gamit ang Google o email verification code para mag-save ng draft, gumamit muli ng naunang dokumento, at subaybayan ang bawat destinasyon hanggang maipadala.",
+        btns: ["Buksan ang RP / Mag-sign in ↗", "Tingnan ang Quota ↓"],
+        pts: ["Taunang Quota ng Rekomendasyon", "Proseso ng Kahilingan", "Tseklist ng mga Dokumento"],
+        metas: ["PILIIN ANG KATEGORYA MO", "5 MALINAW NA YUGTO"],
+        unit: "/taon",
+        qLbls: ["Estudyanteng PhD o MPhil sa ilalim ni Prof. Gonzales", "Estudyanteng MA na may research sa ilalim niya", "Undergraduate na may research sa ilalim niya", "Lahat ng iba pang aplikante"],
+        stages: ["01 · Sinusuri pa", "02 · Kailangan ng pagwawasto / dagdag", "03 · Hindi naaprubahan", "04 · Aprubado, isinusulat ang liham", "05 · Aprubado, naipadala na ang liham"],
+        stTags: ["Pinoproseso", "Kilos mo", "Sarado", "Tinanggap", "Naipadala"],
+        checks: [
+          "<strong>CV (Kailangan)</strong> — kasama ang ugnayan mo kay Prof. Gonzales, kaugnay na kurso/pananaliksik, at konkretong halimbawa ng kakayahan.",
+          "<strong>Mga Layunin at Pagkakaangkop</strong> — ipaliwanag kung bakit ka nag-aapply at bakit akma ang programa, posisyon, o parangal sa direksyon mo.",
+          "<strong>Mga Destinasyon at Deadline</strong> — eksaktong institusyon, departamento, programa/posisyon, paraan ng pagsusumite, deadline, at timezone.",
+          "<strong>Research Proposal / Patunay</strong> — kailangan ang proposal (o buod) para sa MPhil/PhD; opsyonal ang mga sertipiko o publikasyon bilang patunay."
+        ],
+        priv: "<strong>Beripikasyon at Pribasiya:</strong> Ang mga PDF na ginagawa ng sistema ay may natatanging QR code, record ID, revision ID, at fingerprint para sa beripikasyon nang hindi inilalantad ang pribadong kontak, uploaded na patunay, o kumpidensyal na reference letter. Maaaring ipagpatuloy ang naka-save na draft anumang oras at pinapanatili ang mga naunang bersyon.",
+        foot: 'RP · Portal ng Rekomendasyon · Wilkinson Daniel Wong Gonzales · Para sa etika sa pananaliksik sa kurso, bisitahin ang <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.'
+      },
+      lnu: {
+        topL: "RP · 02 // RECOMMENDATION PHUĒ PORTÀL", topR: "TSHIÁⁿ TÁN ≥ 7 WORKING DÂYS",
+        h1: ["Requêst, trâck", "& managê"],
+        lead: "Tsî-ge portàl para further studỳ, academic / non-academic jôbs kap award recommendation phuē. Iēng Googlè o email codê sign ìn to ē-tsuê savê drâfts kap trâck deliverỳ.",
+        btns: ["Khuī RP / Sign ìn ↗", "Khuâⁿ Annual Allowancê ↓"],
+        pts: ["Annual Letter Allowancê", "Request Lifecyclè", "Dossier Readinêss"],
+        metas: ["SUÁN DÎ E CATEGORỲ", "GŌ'-GE TRANSPARENT STAGÊS"],
+        unit: "/ní",
+        qLbls: ["Prof. Gonzales e PhD o MPhil hak-seūng", "Pât kap Prof. Gonzales tsô gién-kiù e MA hak-seūng", "Pât kap Prof. Gonzales tsô gién-kiù e undergraduatê", "Ló'ng-tsò'ng other applicânts"],
+        stages: ["01 · Under revièw", "02 · Need correctiòn / amendmênt", "03 · Declinêd", "04 · Successfùl, drafting lettèr", "05 · Successfùl, letter sênt"],
+        stTags: ["In progrêss", "Dî e actiòn", "Closêd", "Acceptêd", "Deliverêd"],
+        checks: [
+          "<strong>CV (Requirêd)</strong> — kap dî kap Prof. Gonzales e relationshîp, clâss / gién-kiù kap concrete examplês.",
+          "<strong>Goâls & Program Fît</strong> — explaìn ui-shammîh dî applỳ kap tsiûⁿ-wâ fît dî e trajectorỳ.",
+          "<strong>Destinatiôns & Deadlinês</strong> — exact tua-óh, departmênt, progràm, submission methôd, deadlinè kap timezonè.",
+          "<strong>Research Proposàl / Evidencê</strong> — MPhil/PhD aî u proposàl; optional certificatês o outpûts."
+        ],
+        priv: "<strong>Record Verificatiòn & Privacỳ:</strong> System-generated PDFs u QR codê, record ID kap fingerprînt para authenticity chêck — bo exposê private contâcts, uploâds o confidential lettêrs.",
+        foot: 'RP · Recommendation Phuē Portàl · Wilkinson Daniel Wong Gonzales · Para course-use ethîcs, khî <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.'
+      }
+    }[rpLang];
+    if (R) {
+      document.getElementById("rpTopLeft").textContent = R.topL;
+      document.getElementById("rpTopRight").textContent = R.topR;
+      const h1 = document.querySelector(".step-h"); if (h1) h1.innerHTML = `${R.h1[0]}<span class="s2">${R.h1[1]}</span>`;
+      const ld = document.querySelector(".lead"); if (ld) ld.textContent = R.lead;
+      const b1 = document.querySelector(".btn-dark"), b2 = document.querySelector(".btn-soft");
+      if (b1) b1.textContent = R.btns[0]; if (b2) b2.textContent = R.btns[1];
+      document.querySelectorAll(".panel-title").forEach((el, i) => { if (R.pts[i]) el.textContent = R.pts[i]; });
+      R.metas.forEach((m, i) => { const el = document.getElementById("rpMeta" + i); if (el) el.textContent = m; });
+      document.querySelectorAll(".q-unit").forEach(el => { el.textContent = R.unit; });
+      document.querySelectorAll(".q-lbl").forEach((el, i) => { if (R.qLbls[i]) el.textContent = R.qLbls[i]; });
+      document.querySelectorAll(".st-name").forEach((el, i) => { if (R.stages[i]) el.textContent = R.stages[i]; });
+      document.querySelectorAll(".st-tag").forEach((el, i) => { if (R.stTags[i]) el.textContent = R.stTags[i]; });
+      document.querySelectorAll(".chk-item span").forEach((el, i) => { if (R.checks[i]) el.innerHTML = R.checks[i]; });
+      document.getElementById("rpPrivacyNote").innerHTML = R.priv;
+      document.getElementById("rpFoot").innerHTML = R.foot;
+      setQuota(activeQ);
+      setStage(activeS);
+      updateReady();
+    }
+    reportH();
+  }
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ((d.type === 'setLang' || d.type === 'wdwg-lang') && d.lang) {
+      applyRpLang(d.lang);
+    }
+  });
+  const initLang = new URLSearchParams(location.search).get('lang');
+  if (initLang) applyRpLang(initLang);
   if (window.ResizeObserver) new ResizeObserver(reportH).observe(document.querySelector(".rp"));
   window.addEventListener("resize", reportH);
   reportH();

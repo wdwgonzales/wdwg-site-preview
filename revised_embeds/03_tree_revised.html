@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Academic Tree — Wilkinson Daniel Wong Gonzales</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; }
   button, input, select, textarea { color: var(--ink, #0a0a0a); -webkit-appearance: none; appearance: none; }
   a { color: inherit; }
   :root {
-    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
     --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
     --ink: #0a0a0a;
     --ink-2: #2c2c2c;
@@ -20,6 +20,9 @@
     --surface: rgba(255, 255, 255, 0.88);
     --pill: rgba(10, 10, 10, 0.068);
   }
+  html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="yue"] { --sans: "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%;
     background: transparent; color: var(--ink); font-family: var(--sans);
@@ -271,7 +274,7 @@
       <button class="ctrl" id="btnDepth7" onclick="setDepth(7)">Full (7)</button>
       <button class="ctrl" onclick="zoomBy(1.22)">+</button>
       <button class="ctrl" onclick="zoomBy(0.82)">−</button>
-      <button class="ctrl" onclick="fitView(true)">Fit</button>
+      <button class="ctrl" id="btnFit" onclick="fitView(true)">Fit</button>
     </div>
   </header>
 
@@ -646,9 +649,188 @@
   let activeSupervisee = null;
   let activeBranchFilter = "all";
   let viewMode = "tree";
+  let treeLang = "en";
   let tf = { x: 0, y: 0, k: 1 };
   let targetTf = null;
   let laidOut = { nodes: [], edges: [], nodeByKey: new Map(), bounds: { minX: 0, maxX: 1, minY: 0, maxY: 1 } };
+
+  const TREE_I18N = {
+    en: {
+      tabs: ["Organic Tree", "Lineage Index"],
+      stuStrip: "FIND SUPERVISEE LINEAGE:",
+      spotLbl: "LINEAGE SPOTLIGHT:",
+      allBtn: "All",
+      searchPh: "Search scholar...",
+      depths: ["2 Gen", "3 Gen", "5 Gen", "Full (7)"],
+      fitBtn: "Fit",
+      resetBtn: "Reset View ×",
+      genAxis: ["00 · CENTER", "−01 · ADVISORS", "−02 · GRAND-ADVISORS", "+01 · CUHK SUPERVISEES"],
+      defaultRole: "CLICK ANY SCHOLAR OR SUPERVISEE ABOVE TO OPEN PROFILE & ANIMATE LINEAGE ARROWS",
+      defaultBody: "<strong>Wilkinson Daniel Wong Gonzales</strong> — 5 Direct Advisors · 6 CUHK Supervisees · 7 Documented Generations",
+      centerRole: "CENTER NODE · GEN 00 · CUHK / UNIVERSITY OF MICHIGAN",
+      supRole: (nm, aff) => `SUPERVISEE FULL LINEAGE · ${nm.toUpperCase()} (${aff.toUpperCase()})`,
+      supBody: nm => `All 5 advisor lineages (Saussure / Labov · Boas / Fillmore · Jakobson / Halle · Kuno / Baptista · Thomason) → <strong>Wilkinson Daniel Wong Gonzales</strong> → <strong>${nm}</strong>`,
+      ancRole: (d, aff) => `${d === 1 ? "DIRECT ADVISOR" : "ACADEMIC ANCESTOR"} · GEN −0${d} · ${aff.toUpperCase()}`,
+      bubRoles: { root: "CENTER · GEN 00", down: "CUHK SUPERVISEE · GEN +01", d1: "DIRECT ADVISOR · GEN −01", anc: d => `ACADEMIC ANCESTOR · GEN −0${d}` },
+      bubYourGen: "// Your Intellectual Genealogy",
+      bubSupGen: "Direct advisee of <strong>Wilkinson Daniel Wong Gonzales</strong> — making you <strong>5th gen</strong> from William Labov, <strong>6th gen</strong> from Roman Jakobson, <strong>7th gen</strong> from Franz Boas &amp; Edward Sapir, and <strong>9th gen</strong> from Ferdinand de Saussure.",
+      bubPath: "// Mentorship Path",
+      links: { orcid: "ORCID Profile ↗", bio: "Biography ↗", web: "Personal Website ↗", scholar: "Scholar Page ↗", profile: "Scholar Profile ↗", find: "Find Current Page ↗", copy: "Copy Lineage", copied: "Copied ✓", verified: "Live verified" },
+      spotRoles: { Labov: "SOCIOLINGUISTICS & STRUCTURALISM LINEAGE", Fillmore: "ANTHROPOLOGICAL & CONSTRUCTION LINGUISTICS LINEAGE", Halle: "PHONOLOGY & PRAGUE / MIT LINEAGE", Kuno: "CONTACT LINGUISTICS & HARVARD LINEAGE" },
+      mobAdv: "↑ DIRECT ADVISORS (TAP ANY SCHOLAR FOR PROFILE & LINEAGE)",
+      mobRootSub: "CENTER · CUHK · PHD UNIVERSITY OF MICHIGAN",
+      mobSup: "↓ CUHK SUPERVISEES (TAP YOUR NAME FOR FULL GENEALOGY)",
+      idxCols: ["01 · DIRECT ADVISORS", "02 · CUHK SUPERVISEES", "03 · FOUNDATIONAL LINEAGES"],
+      idxAdvisedBy: "Advised by:",
+      idxTapSup: "Tap to trace full 7-generation intellectual lineage →"
+    },
+    "zh-Hant": {
+      tabs: ["學術譜系圖", "師承名錄"],
+      stuStrip: "查詢指導學生譜系：",
+      spotLbl: "譜系聚焦：",
+      allBtn: "全部",
+      searchPh: "搜尋學者姓名（Labov, Boas, Hiramoto...）",
+      depths: ["2 代", "3 代", "5 代", "全部 (7)"],
+      fitBtn: "置中",
+      resetBtn: "重設視圖 ×",
+      genAxis: ["00 · 本人核心", "−01 · 導師", "−02 · 師祖", "+01 · 中大指導學生"],
+      defaultRole: "點擊任一學者或上方指導學生即可開啟簡介並動畫演示師承脈絡",
+      defaultBody: "<strong>Wilkinson Daniel Wong Gonzales</strong> — 5 位直系導師 · 6 位中大指導學生 · 7 代學術傳承",
+      centerRole: "核心節點 · 第 00 代 · 香港中文大學／密歇根大學",
+      supRole: (nm, aff) => `指導學生完整師承 · ${nm}（${aff}）`,
+      supBody: nm => `全部 5 條導師脈絡（Saussure / Labov · Boas / Fillmore · Jakobson / Halle · Kuno / Baptista · Thomason）→ <strong>Wilkinson Daniel Wong Gonzales</strong> → <strong>${nm}</strong>`,
+      ancRole: (d, aff) => `${d === 1 ? "直系導師" : "學術先賢"} · 第 −0${d} 代 · ${aff}`,
+      bubRoles: { root: "核心學者 · 第 00 代", down: "中大指導學生 · 第 +01 代", d1: "直系導師 · 第 −01 代", anc: d => `學術先賢 · 第 −0${d} 代` },
+      bubYourGen: "// 您的學術師承譜系",
+      bubSupGen: "<strong>Wilkinson Daniel Wong Gonzales</strong> 直系指導學生 — 屬 William Labov 第 <strong>5 代</strong>、Roman Jakobson 第 <strong>6 代</strong>、Franz Boas 與 Edward Sapir 第 <strong>7 代</strong>、Ferdinand de Saussure 第 <strong>9 代</strong>傳人。",
+      bubPath: "// 師承傳承路徑",
+      links: { orcid: "ORCID 檔案 ↗", bio: "學者生平 ↗", web: "個人網站 ↗", scholar: "學者專頁 ↗", profile: "學者檔案 ↗", find: "搜尋最新主頁 ↗", copy: "複製譜系", copied: "已複製 ✓", verified: "即時核驗" },
+      spotRoles: { Labov: "社會語言學與結構主義師承脈絡", Fillmore: "人類語言學與構式語法師承脈絡", Halle: "音系學與布拉格／MIT 師承脈絡", Kuno: "語言接觸與哈佛師承脈絡" },
+      mobAdv: "↑ 直系導師（點擊學者檢視簡介與譜系）",
+      mobRootSub: "核心 · 香港中文大學 · 密歇根大學博士",
+      mobSup: "↓ 中大指導學生（點擊姓名追蹤完整譜系）",
+      idxCols: ["01 · 直系導師", "02 · 中大指導學生", "03 · 奠基學術先賢"],
+      idxAdvisedBy: "導師：",
+      idxTapSup: "點擊追蹤完整 7 代學術師承 →"
+    },
+    "zh-Hans": {
+      tabs: ["学术谱系图", "师承名录"],
+      stuStrip: "查询指导学生谱系：",
+      spotLbl: "谱系聚焦：",
+      allBtn: "全部",
+      searchPh: "搜索学者姓名（Labov, Boas, Hiramoto...）",
+      depths: ["2 代", "3 代", "5 代", "全部 (7)"],
+      fitBtn: "居中",
+      resetBtn: "重设视图 ×",
+      genAxis: ["00 · 本人核心", "−01 · 导师", "−02 · 师祖", "+01 · 港中大指导学生"],
+      defaultRole: "点击任一学者或上方指导学生即可打开简介并动画演示师承脉络",
+      defaultBody: "<strong>Wilkinson Daniel Wong Gonzales</strong> — 5 位直系导师 · 6 位港中大指导学生 · 7 代学术传承",
+      centerRole: "核心节点 · 第 00 代 · 香港中文大学／密歇根大学",
+      supRole: (nm, aff) => `指导学生完整师承 · ${nm}（${aff}）`,
+      supBody: nm => `全部 5 条导师脉络（Saussure / Labov · Boas / Fillmore · Jakobson / Halle · Kuno / Baptista · Thomason）→ <strong>Wilkinson Daniel Wong Gonzales</strong> → <strong>${nm}</strong>`,
+      ancRole: (d, aff) => `${d === 1 ? "直系导师" : "学术先贤"} · 第 −0${d} 代 · ${aff}`,
+      bubRoles: { root: "核心学者 · 第 00 代", down: "港中大指导学生 · 第 +01 代", d1: "直系导师 · 第 −01 代", anc: d => `学术先贤 · 第 −0${d} 代` },
+      bubYourGen: "// 您的学术师承谱系",
+      bubSupGen: "<strong>Wilkinson Daniel Wong Gonzales</strong> 直系指导学生 — 属 William Labov 第 <strong>5 代</strong>、Roman Jakobson 第 <strong>6 代</strong>、Franz Boas 与 Edward Sapir 第 <strong>7 代</strong>、Ferdinand de Saussure 第 <strong>9 代</strong>传人。",
+      bubPath: "// 师承传承路径",
+      links: { orcid: "ORCID 档案 ↗", bio: "学者生平 ↗", web: "个人网站 ↗", scholar: "学者主页 ↗", profile: "学者档案 ↗", find: "搜索最新主页 ↗", copy: "复制谱系", copied: "已复制 ✓", verified: "实时核验" },
+      spotRoles: { Labov: "社会语言学与结构主义师承脉络", Fillmore: "人类语言学与构式语法师承脉络", Halle: "音系学与布拉格／MIT 师承脉络", Kuno: "语言接触与哈佛师承脉络" },
+      mobAdv: "↑ 直系导师（点击学者查看简介与谱系）",
+      mobRootSub: "核心 · 香港中文大学 · 密歇根大学博士",
+      mobSup: "↓ 港中大指导学生（点击姓名追踪完整谱系）",
+      idxCols: ["01 · 直系导师", "02 · 港中大指导学生", "03 · 奠基学术先贤"],
+      idxAdvisedBy: "导师：",
+      idxTapSup: "点击追踪完整 7 代学术师承 →"
+    },
+    yue: {
+      tabs: ["學術譜系圖", "師承名錄"],
+      stuStrip: "搵指導學生嘅師承：",
+      spotLbl: "重點師承路線：",
+      allBtn: "全部",
+      searchPh: "搵學者個名（Labov, Boas, Hiramoto...）",
+      depths: ["2 代", "3 代", "5 代", "全部 (7)"],
+      fitBtn: "置中",
+      resetBtn: "重設視角 ×",
+      genAxis: ["00 · 本人核心", "−01 · 導師", "−02 · 師祖", "+01 · 中大學生"],
+      defaultRole: "撳任何一位學者或者上面嘅學生，即刻開簡介同埋睇師承箭嘴動畫",
+      defaultBody: "<strong>Wilkinson Daniel Wong Gonzales</strong> — 5 位直系導師 · 6 位中大指導學生 · 7 代學術傳承",
+      centerRole: "核心節點 · 第 00 代 · 中大／密歇根大學",
+      supRole: (nm, aff) => `學生完整師承路線 · ${nm}（${aff}）`,
+      supBody: nm => `全部 5 條導師師承線（Saussure / Labov · Boas / Fillmore · Jakobson / Halle · Kuno / Baptista · Thomason）→ <strong>Wilkinson Daniel Wong Gonzales</strong> → <strong>${nm}</strong>`,
+      ancRole: (d, aff) => `${d === 1 ? "直系導師" : "學術前輩"} · 第 −0${d} 代 · ${aff}`,
+      bubRoles: { root: "核心學者 · 第 00 代", down: "中大指導學生 · 第 +01 代", d1: "直系導師 · 第 −01 代", anc: d => `學術前輩 · 第 −0${d} 代` },
+      bubYourGen: "// 你嘅學術師承譜系",
+      bubSupGen: "<strong>Wilkinson Daniel Wong Gonzales</strong> 嘅直系學生 — 即係話你係 William Labov 第 <strong>5 代</strong>、Roman Jakobson 第 <strong>6 代</strong>、Franz Boas 同 Edward Sapir 第 <strong>7 代</strong>，仲係 Ferdinand de Saussure 第 <strong>9 代</strong>傳人！",
+      bubPath: "// 師承路線",
+      links: { orcid: "ORCID 檔案 ↗", bio: "學者簡介 ↗", web: "個人網站 ↗", scholar: "學者專頁 ↗", profile: "學者檔案 ↗", find: "搵最新主頁 ↗", copy: "複製師承", copied: "複製咗 ✓", verified: "即時核對咗" },
+      spotRoles: { Labov: "社會語言學同結構主義師承線", Fillmore: "人類語言學同構式語法師承線", Halle: "音系學同布拉格／MIT 師承線", Kuno: "語言接觸同哈佛師承線" },
+      mobAdv: "↑ 直系導師（撳任何一位睇簡介同師承）",
+      mobRootSub: "核心 · 中大 · 密歇根大學 PhD",
+      mobSup: "↓ 中大指導學生（撳個名睇完整師承譜系）",
+      idxCols: ["01 · 直系導師", "02 · 中大指導學生", "03 · 經典學術前輩"],
+      idxAdvisedBy: "導師：",
+      idxTapSup: "撳落去睇晒完整 7 代學術師承 →"
+    },
+    fil: {
+      tabs: ["Talaangkanan", "Indise ng Linya"],
+      stuStrip: "HANAPIN ANG LINYA NG ESTUDYANTE:",
+      spotLbl: "POKUS SA LINYA:",
+      allBtn: "Lahat",
+      searchPh: "Maghanap ng iskolar...",
+      depths: ["2 Hen.", "3 Hen.", "5 Hen.", "Buo (7)"],
+      fitBtn: "I-fit",
+      resetBtn: "I-reset ×",
+      genAxis: ["00 · SENTRO", "−01 · MGA TAGAPAYO", "−02 · MGA TAGAPAYO NG TAGAPAYO", "+01 · MGA ESTUDYANTE SA CUHK"],
+      defaultRole: "I-CLICK ANG SINUMANG ISKOLAR O ESTUDYANTE SA ITAAS PARA BUKSAN ANG PROPAYL AT LINYA NG PAGGABAY",
+      defaultBody: "<strong>Wilkinson Daniel Wong Gonzales</strong> — 5 Direktang Tagapayo · 6 Estudyante sa CUHK · 7 Dokumentadong Henerasyon",
+      centerRole: "SENTRO · HEN. 00 · CUHK / UNIVERSITY OF MICHIGAN",
+      supRole: (nm, aff) => `BUONG LINYA NG ESTUDYANTE · ${nm.toUpperCase()} (${aff.toUpperCase()})`,
+      supBody: nm => `Lahat ng 5 linya ng tagapayo (Saussure / Labov · Boas / Fillmore · Jakobson / Halle · Kuno / Baptista · Thomason) → <strong>Wilkinson Daniel Wong Gonzales</strong> → <strong>${nm}</strong>`,
+      ancRole: (d, aff) => `${d === 1 ? "DIREKTANG TAGAPAYO" : "NAUNANG ISKOLAR SA LINYA"} · HEN. −0${d} · ${aff.toUpperCase()}`,
+      bubRoles: { root: "SENTRO · HEN. 00", down: "ESTUDYANTE SA CUHK · HEN. +01", d1: "DIREKTANG TAGAPAYO · HEN. −01", anc: d => `NAUNANG ISKOLAR · HEN. −0${d}` },
+      bubYourGen: "// Ang Iyong Talaangkanan ng Akademya",
+      bubSupGen: "Direktang estudyante ni <strong>Wilkinson Daniel Wong Gonzales</strong> — kaya ikaw ay <strong>ika-5 henerasyon</strong> mula kay William Labov, <strong>ika-6</strong> mula kay Roman Jakobson, <strong>ika-7</strong> mula kina Franz Boas at Edward Sapir, at <strong>ika-9</strong> mula kay Ferdinand de Saussure.",
+      bubPath: "// Linya ng Paggabay",
+      links: { orcid: "Propayl sa ORCID ↗", bio: "Talambuhay ↗", web: "Personal na Website ↗", scholar: "Pahina ng Iskolar ↗", profile: "Propayl ng Iskolar ↗", find: "Hanapin ang Pahina ↗", copy: "I-copy ang Linya", copied: "Na-copy ✓", verified: "Live na beripikado" },
+      spotRoles: { Labov: "LINYA NG SOSYOLINGGWISTIKA AT ESTRUKTURALISMO", Fillmore: "LINYA NG ANTROPOLOHIKAL AT CONSTRUCTION LINGUISTICS", Halle: "LINYA NG PONOLOHIYA AT PRAGUE / MIT", Kuno: "LINYA NG LANGUAGE CONTACT AT HARVARD" },
+      mobAdv: "↑ MGA DIREKTANG TAGAPAYO (I-TAP PARA SA PROPAYL AT LINYA)",
+      mobRootSub: "SENTRO · CUHK · PHD UNIVERSITY OF MICHIGAN",
+      mobSup: "↓ MGA ESTUDYANTE SA CUHK (I-TAP ANG PANGALAN PARA SA BUONG LINYA)",
+      idxCols: ["01 · MGA DIREKTANG TAGAPAYO", "02 · MGA ESTUDYANTE SA CUHK", "03 · MGA PUNDASYONG LINYA"],
+      idxAdvisedBy: "Tagapayo:",
+      idxTapSup: "I-tap para sundan ang buong 7-henerasyong talaangkanan →"
+    },
+    lnu: {
+      tabs: ["Organic Treè", "Lineage Indêx"],
+      stuStrip: "TSHÈ HAK-SEŪNG E LINEAGÊ:",
+      spotLbl: "LINEAGE SPOTLÎGHT:",
+      allBtn: "Ló'ng-tsò'ng",
+      searchPh: "Tshè scholàr...",
+      depths: ["2 Gên", "3 Gên", "5 Gên", "Fûll (7)"],
+      fitBtn: "Fît",
+      resetBtn: "Resêt ×",
+      genAxis: ["00 · CENTÈR", "−01 · ADVISÔRS", "−02 · GRAND-ADVISÔRS", "+01 · CUHK HAK-SEŪNG"],
+      defaultRole: "CLÎCK JIM-HO SCHOLÀR O HAK-SEŪNG TÍNG-BÌN LAI KHUĪ PROFILÈ KAP LINEAGE ARRÔWS",
+      defaultBody: "<strong>Wilkinson Daniel Wong Gonzales</strong> — 5 Direct Advisôrs · 6 CUHK Hak-seūng · 7 Documented Generatiôns",
+      centerRole: "CENTER NODÊ · GEN 00 · CUHK / UNIVERSITY OF MICHIGAN",
+      supRole: (nm, aff) => `HAK-SEŪNG FULL LINEAGÊ · ${nm.toUpperCase()} (${aff.toUpperCase()})`,
+      supBody: nm => `Ló'ng-tsò'ng 5 advisor lineagês (Saussure / Labov · Boas / Fillmore · Jakobson / Halle · Kuno / Baptista · Thomason) → <strong>Wilkinson Daniel Wong Gonzales</strong> → <strong>${nm}</strong>`,
+      ancRole: (d, aff) => `${d === 1 ? "DIRECT ADVISÒR" : "ACADEMIC ANCESTÒR"} · GEN −0${d} · ${aff.toUpperCase()}`,
+      bubRoles: { root: "CENTÈR · GEN 00", down: "CUHK HAK-SEŪNG · GEN +01", d1: "DIRECT ADVISÒR · GEN −01", anc: d => `ACADEMIC ANCESTÒR · GEN −0${d}` },
+      bubYourGen: "// Dî e Intellectual Genealogỳ",
+      bubSupGen: "Direct adviseè of <strong>Wilkinson Daniel Wong Gonzales</strong> — <strong>5th gên</strong> uî William Labov, <strong>6th gên</strong> uî Roman Jakobson, <strong>7th gên</strong> uî Franz Boas kap Edward Sapir, kap <strong>9th gên</strong> uî Ferdinand de Saussure.",
+      bubPath: "// Mentorship Pâth",
+      links: { orcid: "ORCID Profilè ↗", bio: "Biographỳ ↗", web: "Personal Websitê ↗", scholar: "Scholar Pagê ↗", profile: "Scholar Profilè ↗", find: "Tshè Current Pagê ↗", copy: "Copỳ Lineagê", copied: "Copiêd ✓", verified: "Live verifiêd" },
+      spotRoles: { Labov: "SOCIOLINGUISTICS & STRUCTURALISM LINEAGÊ", Fillmore: "ANTHROPOLOGICAL & CONSTRUCTION LINGUISTICS LINEAGÊ", Halle: "PHONOLOGY & PRAGUE / MIT LINEAGÊ", Kuno: "CONTACT LINGUISTICS & HARVARD LINEAGÊ" },
+      mobAdv: "↑ DIRECT ADVISÔRS (TAP SCHOLÀR PARA PROFILÈ KAP LINEAGÊ)",
+      mobRootSub: "CENTÈR · CUHK · PHD UNIVERSITY OF MICHIGAN",
+      mobSup: "↓ CUHK HAK-SEŪNG (TAP DÎ E MIÁ PARA FULL GENEALOGỲ)",
+      idxCols: ["01 · DIRECT ADVISÔRS", "02 · CUHK HAK-SEŪNG", "03 · FOUNDATIONAL LINEAGÊS"],
+      idxAdvisedBy: "Advisêd by:",
+      idxTapSup: "Tap lai tracê full 7-generation lineagê →"
+    }
+  };
+  function TL() { return TREE_I18N[treeLang] || TREE_I18N.en; }
 
   function isCompact() { return (window.innerWidth || 720) < 520; }
   function initials(name) {
@@ -763,7 +945,7 @@
           live = {
             inst: latestInst,
             profileUrl: prof.url && prof.url.includes("wdwgonzales.com") ? prof.url : (orcidUrl || oaUrl || prof.url),
-            profileLabel: prof.url && prof.url.includes("wdwgonzales.com") ? "Personal Website ↗" : (orcidUrl ? "ORCID Profile ↗" : "Scholar Profile ↗"),
+            profileKind: prof.url && prof.url.includes("wdwgonzales.com") ? "web" : (orcidUrl ? "orcid" : "profile"),
             topics: (au.topics || []).slice(0, 4).map(t => t.display_name).filter(Boolean)
           };
         } else {
@@ -775,20 +957,22 @@
       liveProfileCache.set(cacheKey, live);
     }
     if (!live || bubbleEl.dataset.token !== String(openToken)) return;
+    const tl = TL();
     const affEl = document.getElementById("bubLiveAff");
     if (affEl && live.inst && !affEl.textContent.toLowerCase().includes(live.inst.toLowerCase())) {
-      affEl.textContent = `${live.inst} · Live verified`;
+      affEl.textContent = `${live.inst} · ${tl.links.verified}`;
     }
     const linkEl = document.getElementById("bubPrimaryLink");
     if (linkEl && live.profileUrl) {
       linkEl.href = live.profileUrl;
-      linkEl.textContent = live.profileLabel;
+      linkEl.textContent = tl.links[live.profileKind] || tl.links.profile;
     }
   }
 
   let bubbleOpenCounter = 0;
   function openBubble(rec) {
     if (!rec) { bubbleEl.classList.remove("open"); return; }
+    const tl = TL();
     const token = ++bubbleOpenCounter;
     bubbleEl.dataset.token = String(token);
     const dynamicSearchUrl = `https://scholar.google.com/scholar?q=author:%22${encodeURIComponent(rec.name)}%22+linguistics`;
@@ -800,8 +984,8 @@
       url: dynamicSearchUrl
     };
     const roleTag = rec.dir === "root"
-      ? "CENTER · GEN 00"
-      : (rec.dir === "down" ? "CUHK SUPERVISEE · GEN +01" : (rec.depth === 1 ? "DIRECT ADVISOR · GEN −01" : `ACADEMIC ANCESTOR · GEN −0${rec.depth}`));
+      ? tl.bubRoles.root
+      : (rec.dir === "down" ? tl.bubRoles.down : (rec.depth === 1 ? tl.bubRoles.d1 : tl.bubRoles.anc(rec.depth)));
 
     const imgTag = prof.photo
       ? `<img src="${prof.photo}" alt="${rec.name}" onerror="this.remove()"/>`
@@ -811,18 +995,18 @@
     if (rec.dir === "down") {
       lineageHTML = `
         <div class="bub-lineage-box">
-          <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;color:#444;margin-bottom:4px;">// Your Intellectual Genealogy</div>
-          Direct advisee of <strong>Wilkinson Daniel Wong Gonzales</strong> — making you <strong>5th gen</strong> from William Labov, <strong>6th gen</strong> from Roman Jakobson, <strong>7th gen</strong> from Franz Boas &amp; Edward Sapir, and <strong>9th gen</strong> from Ferdinand de Saussure.
+          <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;color:#444;margin-bottom:4px;">${tl.bubYourGen}</div>
+          ${tl.bubSupGen}
         </div>`;
     } else if (rec.chain && rec.chain.length > 1) {
-      lineageHTML = `<div class="bub-lineage-box"><div style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;color:#444;margin-bottom:4px;">// Mentorship Path</div>${rec.chain.join(" → ")}</div>`;
+      lineageHTML = `<div class="bub-lineage-box"><div style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;color:#444;margin-bottom:4px;">${tl.bubPath}</div>${rec.chain.join(" → ")}</div>`;
     }
 
     const copyStr = rec.dir === "down"
       ? `${rec.name} (CUHK) — mentored by Wilkinson Daniel Wong Gonzales (PhD Michigan; advisors: Mie Hiramoto, Leslie Lee, Marlyse Baptista, Sarah Thomason, Andries Coetzee) → lineages to William Labov, Ferdinand de Saussure, Franz Boas, Edward Sapir, Charles Fillmore, Roman Jakobson, and Susumu Kuno.`
       : `${rec.name}: ${(rec.chain || []).join(" → ")}`;
 
-    const primaryLabel = prof.orcid ? "ORCID Profile ↗" : (prof.url.includes("wikipedia.org") ? "Biography ↗" : (prof.url.includes("wdwgonzales.com") ? "Personal Website ↗" : "Scholar Page ↗"));
+    const primaryLabel = prof.orcid ? tl.links.orcid : (prof.url.includes("wikipedia.org") ? tl.links.bio : (prof.url.includes("wdwgonzales.com") ? tl.links.web : tl.links.scholar));
     const latestPageUrl = `https://www.google.com/search?q=${encodeURIComponent(prof.searchQuery || (`"${rec.name}" linguistics`))}`;
 
     bubbleEl.innerHTML = `
@@ -840,15 +1024,15 @@
       ${lineageHTML}
       <div class="bub-actions">
         <a class="bub-btn" id="bubPrimaryLink" href="${prof.url}" target="_blank" rel="noopener">${primaryLabel}</a>
-        <a class="bub-btn soft" href="${latestPageUrl}" target="_blank" rel="noopener">Find Current Page ↗</a>
-        <button class="bub-btn soft" type="button" id="copyLinBtn">Copy Lineage</button>
+        <a class="bub-btn soft" href="${latestPageUrl}" target="_blank" rel="noopener">${tl.links.find}</a>
+        <button class="bub-btn soft" type="button" id="copyLinBtn">${tl.links.copy}</button>
       </div>
     `;
     bubbleEl.classList.add("open");
     document.getElementById("copyLinBtn").addEventListener("click", function() {
       navigator.clipboard?.writeText(copyStr).catch(() => {});
-      this.textContent = "Copied ✓";
-      setTimeout(() => { this.textContent = "Copy Lineage"; }, 1800);
+      this.textContent = TL().links.copied;
+      setTimeout(() => { this.textContent = TL().links.copy; }, 1800);
     });
     // Live background check via OpenAlex/ORCID so current affiliation & ORCID stay up to date even after job changes!
     resolveScholarLive(rec, prof, token);
@@ -870,13 +1054,7 @@
     vp.innerHTML = "";
     const { nodes, edges, bounds } = laidOut;
 
-    const curL = document.documentElement.lang === "nan-Latn" ? "lnu" : document.documentElement.lang;
-    const genMap = {
-      en: ["00 · CENTER", "−01 · ADVISORS", "−02 · GRAND-ADVISORS", "+01 · CUHK SUPERVISEES"],
-      "zh-Hant": ["00 · 本人核心", "−01 · 導師", "−02 · 師祖", "+01 · 中大指導學生"],
-      "zh-Hans": ["00 · 本人核心", "−01 · 导师", "−02 · 师祖", "+01 · 港中大指导学生"],
-      lnu: ["00 · CENTÈR", "−01 · ADVISÔRS", "−02 · GRAND-ADVISÔRS", "+01 · CUHK HAK-SEŪNG"]
-    }[curL] || ["00 · CENTER", "−01 · ADVISORS", "−02 · GRAND-ADVISORS", "+01 · CUHK SUPERVISEES"];
+    const genMap = TL().genAxis;
     const genLevels = [
       { y: 0, label: genMap[0] },
       { y: -148, label: genMap[1] },
@@ -1063,21 +1241,22 @@
       if (n) el.classList.toggle("dim", Boolean(litSet && !litSet.has(n.key)));
     });
 
+    const tl = TL();
     if (customTitle) {
       dossierRoleEl.textContent = customTitle.role;
       tracePathEl.innerHTML = customTitle.body;
     } else if (nodeRec && nodeRec.dir === "down") {
-      dossierRoleEl.textContent = `SUPERVISEE FULL LINEAGE · ${nodeRec.name.toUpperCase()} (${nodeRec.affiliation.toUpperCase()})`;
-      tracePathEl.innerHTML = `All 5 advisor lineages (Saussure / Labov · Boas / Fillmore · Jakobson / Halle · Kuno / Baptista · Thomason) → <strong>Wilkinson Daniel Wong Gonzales</strong> → <strong>${nodeRec.name}</strong>`;
+      dossierRoleEl.textContent = tl.supRole(nodeRec.name, nodeRec.affiliation);
+      tracePathEl.innerHTML = tl.supBody(nodeRec.name);
     } else if (nodeRec && nodeRec.dir === "root") {
-      dossierRoleEl.textContent = "CENTER NODE · GEN 00 · CUHK / UNIVERSITY OF MICHIGAN";
-      tracePathEl.innerHTML = `<strong>${ROOT.name}</strong> — 5 Direct Advisors · 6 CUHK Supervisees · 7 Documented Generations`;
+      dossierRoleEl.textContent = tl.centerRole;
+      tracePathEl.innerHTML = tl.defaultBody;
     } else if (nodeRec && nodeRec.chain) {
-      dossierRoleEl.textContent = `${nodeRec.depth === 1 ? "DIRECT ADVISOR" : "ACADEMIC ANCESTOR"} · GEN −0${nodeRec.depth} · ${nodeRec.affiliation.toUpperCase()}`;
+      dossierRoleEl.textContent = tl.ancRole(nodeRec.depth, nodeRec.affiliation);
       tracePathEl.innerHTML = nodeRec.chain.map(nm => nm === ROOT.name || nm === nodeRec.name ? `<strong>${nm}</strong>` : nm).join(" &nbsp;→&nbsp; ");
     } else {
-      dossierRoleEl.textContent = "CLICK ANY SCHOLAR OR SUPERVISEE ABOVE TO OPEN PROFILE & ANIMATE LINEAGE ARROWS";
-      tracePathEl.innerHTML = `<strong>Wilkinson Daniel Wong Gonzales</strong> — 5 Direct Advisors · 6 CUHK Supervisees · 7 Documented Generations`;
+      dossierRoleEl.textContent = tl.defaultRole;
+      tracePathEl.innerHTML = tl.defaultBody;
     }
   }
 
@@ -1216,11 +1395,12 @@
     document.querySelectorAll(".bchip").forEach(b => b.classList.toggle("act", b.dataset.b === tag));
     if (viewMode !== "tree") setView("tree");
     if (maxAncestorDepth < 7) setDepth(7);
+    const sr = TL().spotRoles;
     const map = {
-      Labov: { match: n => n.name.includes("Saussure") || n.name.includes("Labov"), role: "SOCIOLINGUISTICS & STRUCTURALISM LINEAGE", body: "<strong>Ferdinand de Saussure</strong> → Antoine Meillet → André Martinet → Uriel Weinreich → <strong>William Labov</strong> → Penny Eckert → Andrew D. W. Wong → Mie Hiramoto → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "William Labov" },
-      Fillmore: { match: n => n.name.includes("Boas") || n.name.includes("Fillmore"), role: "ANTHROPOLOGICAL & CONSTRUCTION LINGUISTICS LINEAGE", body: "<strong>Franz Boas</strong> → Edward Sapir → Kenneth Pike → <strong>Charles Fillmore</strong> → Farrell Ackerman → Leslie Lee → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "Franz Boas" },
-      Halle: { match: n => n.name.includes("Jakobson") || n.name.includes("Halle"), role: "PHONOLOGY & PRAGUE / MIT LINEAGE", body: "<strong>Roman Jakobson</strong> → <strong>Morris Halle</strong> → John McCarthy → Andries W. Coetzee → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "Roman Jakobson" },
-      Kuno: { match: n => n.name.includes("Kuno") || n.name.includes("Baptista"), role: "CONTACT LINGUISTICS & HARVARD LINEAGE", body: "Howard Aiken → Anthony Oettinger → <strong>Susumu Kuno</strong> → <strong>Marlyse Baptista</strong> → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "Marlyse Baptista" }
+      Labov: { match: n => n.name.includes("Saussure") || n.name.includes("Labov"), role: sr.Labov, body: "<strong>Ferdinand de Saussure</strong> → Antoine Meillet → André Martinet → Uriel Weinreich → <strong>William Labov</strong> → Penny Eckert → Andrew D. W. Wong → Mie Hiramoto → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "William Labov" },
+      Fillmore: { match: n => n.name.includes("Boas") || n.name.includes("Fillmore"), role: sr.Fillmore, body: "<strong>Franz Boas</strong> → Edward Sapir → Kenneth Pike → <strong>Charles Fillmore</strong> → Farrell Ackerman → Leslie Lee → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "Franz Boas" },
+      Halle: { match: n => n.name.includes("Jakobson") || n.name.includes("Halle"), role: sr.Halle, body: "<strong>Roman Jakobson</strong> → <strong>Morris Halle</strong> → John McCarthy → Andries W. Coetzee → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "Roman Jakobson" },
+      Kuno: { match: n => n.name.includes("Kuno") || n.name.includes("Baptista"), role: sr.Kuno, body: "Howard Aiken → Anthony Oettinger → <strong>Susumu Kuno</strong> → <strong>Marlyse Baptista</strong> → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "Marlyse Baptista" }
     };
     const cfg = map[tag];
     if (cfg) {
@@ -1233,11 +1413,12 @@
   };
 
   function renderMobileTree(filterText = "") {
+    const tl = TL();
     const q = filterText.trim().toLowerCase();
     const advisors = ROOT.parents.filter(a => !q || a.name.toLowerCase().includes(q) || a.affiliation.toLowerCase().includes(q));
     const advisees = ROOT.children.filter(c => !q || c.name.toLowerCase().includes(q));
     mobileView.innerHTML = `
-      <div class="mt-lbl">↑ DIRECT ADVISORS (TAP ANY SCHOLAR FOR PROFILE &amp; LINEAGE)</div>
+      <div class="mt-lbl">${tl.mobAdv}</div>
       <div class="mt-group">
         ${advisors.map(a => `<div class="mt-card" onclick="openMobileScholar('${a.name.replace(/'/g, "\\'")}', 'up')">
           <div class="mt-name">${a.name}</div><div class="mt-aff">${a.affiliation} · GEN −01</div>
@@ -1245,9 +1426,9 @@
       </div>
       <div class="mt-root" onclick="openMobileScholar('Wilkinson Daniel Wong Gonzales', 'root')">
         <div class="mt-root-name">Wilkinson Daniel<br/>Wong Gonzales</div>
-        <div class="mt-root-sub">CENTER · CUHK · PHD UNIVERSITY OF MICHIGAN</div>
+        <div class="mt-root-sub">${tl.mobRootSub}</div>
       </div>
-      <div class="mt-lbl">↓ CUHK SUPERVISEES (TAP YOUR NAME FOR FULL GENEALOGY)</div>
+      <div class="mt-lbl">${tl.mobSup}</div>
       <div class="mt-group">
         ${advisees.map(c => `<div class="mt-card" onclick="openMobileScholar('${c.name.replace(/'/g, "\\'")}', 'down')">
           <div class="mt-name">${c.name}</div><div class="mt-aff">${c.affiliation} · GEN +01</div>
@@ -1262,6 +1443,7 @@
   };
 
   function renderIndex() {
+    const tl = TL();
     const full = computeLayout(7);
     const notableNames = ["William Labov", "Penny Eckert", "Uriel Weinreich", "Ferdinand de Saussure", "Franz Boas", "Edward Sapir", "Charles Fillmore", "Roman Jakobson", "Morris Halle", "Susumu Kuno"];
     const notables = [], seen = new Set();
@@ -1269,21 +1451,21 @@
     indexView.innerHTML = `
       <div class="idx-grid">
         <div>
-          <div class="idx-col-title">01 · DIRECT ADVISORS (${ROOT.parents.length})</div>
+          <div class="idx-col-title">${tl.idxCols[0]} (${ROOT.parents.length})</div>
           ${ROOT.parents.map(a => `<div class="idx-item" onclick="jumpToScholar('${a.name.replace(/'/g, "\\'")}')">
             <div class="idx-name">${a.name}</div><div class="idx-aff">${a.affiliation}</div>
-            <div class="idx-chain">Advised by: ${(a.parents || []).map(p => p.name).join(", ")}</div>
+            <div class="idx-chain">${tl.idxAdvisedBy} ${(a.parents || []).map(p => p.name).join(", ")}</div>
           </div>`).join("")}
         </div>
         <div>
-          <div class="idx-col-title">02 · CUHK SUPERVISEES (${ROOT.children.length})</div>
+          <div class="idx-col-title">${tl.idxCols[1]} (${ROOT.children.length})</div>
           ${ROOT.children.map(c => `<div class="idx-item" onclick="traceSupervisee('${c.name.replace(/'/g, "\\'")}')">
             <div class="idx-name">${c.name}</div><div class="idx-aff">${c.affiliation}</div>
-            <div class="idx-chain">Tap to trace full 7-generation intellectual lineage →</div>
+            <div class="idx-chain">${tl.idxTapSup}</div>
           </div>`).join("")}
         </div>
         <div>
-          <div class="idx-col-title">03 · FOUNDATIONAL LINEAGES</div>
+          <div class="idx-col-title">${tl.idxCols[2]}</div>
           ${notables.map(n => `<div class="idx-item" onclick="jumpToScholar('${n.name.replace(/'/g, "\\'")}')">
             <div class="idx-name">${n.name}</div><div class="idx-aff">${n.affiliation} · GEN −${n.depth}</div>
             <div class="idx-chain">${n.chain.join(" → ")}</div>
@@ -1321,37 +1503,46 @@
     if (viewMode === "tree") { renderTree(); fitView(false); }
   });
 
+  function applyTreeLang(lang) {
+    treeLang = ["en", "zh-Hant", "zh-Hans", "yue", "lnu", "fil"].includes(lang) ? lang : "en";
+    document.documentElement.lang = treeLang === "lnu" ? "nan-Latn" : treeLang;
+    const tl = TL();
+    const t1 = document.getElementById("tabTree"), t2 = document.getElementById("tabIndex");
+    if (t1) t1.textContent = tl.tabs[0];
+    if (t2) t2.textContent = tl.tabs[1];
+    const sLbl = document.querySelector(".strip-lbl");
+    if (sLbl) sLbl.textContent = tl.stuStrip;
+    const bLbl = document.getElementById("branchSpotLbl");
+    if (bLbl) bLbl.textContent = tl.spotLbl;
+    const bAll = document.getElementById("branchAllBtn");
+    if (bAll) bAll.textContent = tl.allBtn;
+    const inp = document.getElementById("scholarSearch");
+    if (inp) inp.placeholder = tl.searchPh;
+    [2, 3, 5, 7].forEach((d, idx) => { const b = document.getElementById(`btnDepth${d}`); if (b && tl.depths[idx]) b.textContent = tl.depths[idx]; });
+    const bf = document.getElementById("btnFit"); if (bf) bf.textContent = tl.fitBtn;
+    if (btnReset) btnReset.textContent = tl.resetBtn;
+    if (viewMode === "index") renderIndex();
+    else renderTree();
+    if (!activeKey && !activeSupervisee && activeBranchFilter === "all") {
+      dossierRoleEl.textContent = tl.defaultRole;
+      tracePathEl.innerHTML = tl.defaultBody;
+    }
+  }
+
   window.addEventListener("message", ev => {
     const d = ev.data || {};
-    if (d.type === "setLang" && d.lang) {
-      document.documentElement.lang = d.lang === "lnu" ? "nan-Latn" : d.lang;
-      const T = {
-        en: ["Organic Tree", "Lineage Index", "FIND SUPERVISEE LINEAGE:", "LINEAGE SPOTLIGHT:", "All", "Search scholar..."],
-        "zh-Hant": ["學術譜系圖", "師承名錄", "查詢指導學生譜系：", "譜系聚焦：", "全部", "搜尋學者姓名（Labov, Boas, Hiramoto...）"],
-        "zh-Hans": ["学术谱系图", "师承名录", "查询指导学生谱系：", "谱系聚焦：", "全部", "搜索学者姓名（Labov, Boas, Hiramoto...）"],
-        lnu: ["Organic Treè", "Lineage Indêx", "TSHÈ HAK-SEŪNG E LINEAGÊ:", "LINEAGE SPOTLÎGHT:", "Ló'ng-tsò'ng", "Tshè scholàr..."]
-      }[d.lang];
-      if (T) {
-        const t1 = document.getElementById("tabTree"), t2 = document.getElementById("tabIndex");
-        if (t1) t1.textContent = T[0];
-        if (t2) t2.textContent = T[1];
-        const sLbl = document.querySelector(".strip-lbl");
-        if (sLbl) sLbl.textContent = T[2];
-        const bLbl = document.getElementById("branchSpotLbl");
-        if (bLbl) bLbl.textContent = T[3];
-        const bAll = document.getElementById("branchAllBtn");
-        if (bAll) bAll.textContent = T[4];
-        const inp = document.getElementById("scholarSearch");
-        if (inp) inp.placeholder = T[5];
-        if (viewMode === "tree") renderTree();
-      }
+    if ((d.type === "setLang" || d.type === "wdwg-lang") && d.lang) {
+      applyTreeLang(d.lang);
     }
   });
-  renderTree();
+  const urlParams = new URLSearchParams(location.search);
+  const initLang = urlParams.get("lang");
+  if (initLang) applyTreeLang(initLang);
+  else renderTree();
   requestAnimationFrame(() => {
     fitView(false);
     // Optional preview param (?stu=Arius%20Tse%20Wing%20Yan)
-    const st = new URLSearchParams(location.search).get("stu");
+    const st = urlParams.get("stu");
     if (st) traceSupervisee(st);
   });
 })();

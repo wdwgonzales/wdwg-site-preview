@@ -6,13 +6,13 @@
   <title>Wilkinson Daniel Wong Gonzales — Applied English Linguistics, CUHK</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
     button, input, select, textarea { color: #0a0a0a; -webkit-appearance: none; appearance: none; }
     a { color: inherit; }
     :root {
-      --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+      --sans: "Helvetica Neue", "SF Pro Display", "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
       --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
       /* UNIFIED TYPOGRAPHIC RHYTHM LOCKED IDENTICALLY ACROSS DESKTOP, IPAD & IPHONE */
       --ls-display: -0.042em;
@@ -36,27 +36,44 @@
       --ls-display: -0.02em; --lh-body: 1.74; --ls-body: 0.01em;
       font-feature-settings: "palt" 1;
     }
+    html[lang="yue"] {
+      --sans: "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      --ls-display: -0.02em; --lh-body: 1.74; --ls-body: 0.01em;
+      font-feature-settings: "palt" 1;
+    }
 
-    /* Subtle Swiss Monochrome Language Switcher (EN · 繁 · 简, default EN) */
+    /* Subtle Swiss Monochrome Language Switcher (EN · 繁 · 简 · 廣 · LNU · FIL, default EN) */
     .lang-switch {
-      display: inline-flex; align-items: center; gap: 2px;
+      display: inline-flex; align-items: center; gap: 2px; flex-wrap: nowrap; white-space: nowrap; flex-shrink: 0;
       background: rgba(255,255,255,0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(10,10,10,0.11); border-radius: 3px; padding: 2px;
       font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em;
     }
     .lang-switch button {
       background: transparent; color: #595959; border: none; border-radius: 2px;
-      padding: 4px 8px; cursor: pointer; font-family: inherit; font-size: 10.5px; font-weight: 600;
+      padding: 4px 7.5px; cursor: pointer; font-family: inherit; font-size: 10.5px; font-weight: 600;
+      white-space: nowrap; flex-shrink: 0;
       transition: background 0.16s ease, color 0.16s ease;
     }
     .lang-switch button:hover { color: #0a0a0a; background: rgba(10,10,10,0.06); }
     .lang-switch button.act { background: #0a0a0a; color: #ffffff; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .mob-drawer .lang-switch { background: rgba(255,255,255,0.10); border: none; }
+    .mob-drawer .lang-switch button { color: #cfcfcf; padding: 4px 6px; font-size: 10px; }
+    .mob-drawer .lang-switch button:hover { color: #ffffff; background: rgba(255,255,255,0.12); }
+    .mob-drawer .lang-switch button.act { background: #ffffff; color: #0a0a0a; }
     .landing-lang-pos {
       position: absolute; top: 22px; right: clamp(28px, 4vw, 96px); z-index: 12; display: none;
     }
     .site-frame.is-landing .landing-lang-pos { display: block; }
-    @media (max-width: 640px) { .landing-lang-pos { top: max(16px, calc(env(safe-area-inset-top) + 8px)); right: 20px; } }
-    body.vp-mobile .landing-lang-pos { top: max(16px, calc(env(safe-area-inset-top) + 8px)); right: 20px; }
+    @media (max-width: 640px) {
+      .landing-lang-pos { top: max(16px, calc(env(safe-area-inset-top) + 8px)); right: 16px; max-width: calc(100% - 32px); }
+      .landing-lang-pos .lang-switch { gap: 1px; }
+      .landing-lang-pos .lang-switch button { padding: 4px 5.5px; font-size: 9.5px; }
+    }
+    body.vp-mobile .landing-lang-pos { top: max(16px, calc(env(safe-area-inset-top) + 8px)); right: 16px; max-width: calc(100% - 32px); }
+    body.vp-mobile .landing-lang-pos .lang-switch { gap: 1px; }
+    body.vp-mobile .landing-lang-pos .lang-switch button { padding: 4px 5.5px; font-size: 9.5px; }
 
     /* Publication Quartile & Journal Indexing Badges (Q1 · SSCI · AHCI · ESCI · WoS · Scopus) */
     .pub-idx-strip {
@@ -207,8 +224,8 @@
       padding: 15px 42px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       font-size: 12px;
     }
-    .bottom-links { display: flex; flex-wrap: wrap; gap: 14px 20px; }
-    .bottom-links a { color: #d8d8d8; text-decoration: none; }
+    .bottom-links { display: flex; flex-wrap: wrap; gap: 14px 20px; font-weight: 400; }
+    .bottom-links a { color: #d8d8d8; text-decoration: none; font-weight: 400; }
     .bottom-links a:hover { color: #fff; text-decoration: underline; }
 
     /* =====================================================================
@@ -219,15 +236,15 @@
     }
     .idx-row {
       display: flex; align-items: baseline; gap: 15px;
-      padding: 4.5px 0; border-bottom: 1px solid rgba(10,10,10,0.09);
-      font-size: 13.8px; font-weight: 600; line-height: var(--lh-nav);
+      padding: 5.5px 0; border-bottom: 1px solid rgba(10,10,10,0.09);
+      font-size: 15.4px; font-weight: 600; line-height: var(--lh-nav);
       letter-spacing: var(--ls-nav); color: #0a0a0a; cursor: pointer;
       transition: padding-left 0.18s cubic-bezier(0.16,1,0.3,1), border-color 0.18s ease;
     }
     .idx-row:hover { padding-left: 6px; border-bottom-color: rgba(10,10,10,0.34); }
     .idx-row .n {
-      font-family: var(--mono); font-size: 11px; font-weight: 500;
-      color: #767676; width: 20px; flex-shrink: 0;
+      font-family: var(--mono); font-size: 12.4px; font-weight: 500;
+      color: #767676; width: 23px; flex-shrink: 0;
     }
     .idx-row.act .n { color: #0a0a0a; font-weight: 700; }
 
@@ -239,18 +256,18 @@
       display: flex; flex-direction: column; position: relative; z-index: 4; margin-bottom: 14px;
     }
     .step-word {
-      font-size: clamp(42px, 4.9vw, 78px); font-weight: 700;
+      font-size: clamp(48px, 5.5vw, 88px); font-weight: 700;
       letter-spacing: var(--ls-display); line-height: 0.94; color: #0a0a0a;
     }
     .step-w2 { padding-left: clamp(74px, 8.8vw, 126px); }
     .step-aff {
-      font-size: clamp(12px, 0.90vw, 12.8px); line-height: 1.44;
+      font-size: clamp(12.2px, 0.92vw, 13.2px); line-height: 1.44;
       letter-spacing: var(--ls-body); color: #222; margin-bottom: 10px;
     }
     .step-aff strong { display: block; font-weight: 700; color: #0a0a0a; }
     /* Layout 07 Grid: Left 01-10 Numbered Hairline Index | Center-Right Affiliation + Bio over Portrait */
     .hero-lower {
-      display: grid; grid-template-columns: clamp(210px, 19vw, 244px) clamp(265px, 24vw, 326px);
+      display: grid; grid-template-columns: clamp(232px, 20.5vw, 276px) clamp(268px, 24.5vw, 340px);
       gap: clamp(28px, 3.2vw, 48px); align-items: end; flex: 1; margin-top: 10px;
     }
     .hero-nav-col {
@@ -262,104 +279,108 @@
       gap: 16px; height: 100%; align-self: stretch;
     }
     .bio-text {
-      font-size: clamp(12.4px, 0.92vw, 13.2px); line-height: var(--lh-body);
+      font-size: clamp(12.6px, 0.94vw, 13.5px); line-height: var(--lh-body);
       letter-spacing: var(--ls-body); color: #1a1a1a; margin: 0;
     }
     .vprofiles {
-      font-size: 11.8px; font-weight: 600; color: #111;
+      font-size: 12px; font-weight: 400; color: #333;
       line-height: var(--lh-prof); letter-spacing: var(--ls-prof);
     }
-    .vprofiles a { color: #111; text-decoration: none; }
-    .vprofiles a:hover { text-decoration: underline; }
+    .vprofiles a { color: #222; font-weight: 400; text-decoration: none; }
+    .vprofiles a:hover { color: #0a0a0a; text-decoration: underline; }
     .portrait-slot {
       display: flex; align-items: flex-end; justify-content: flex-start; flex: 1;
     }
     .portrait-slot img {
-      width: auto; max-width: 100%; height: clamp(248px, 36.5vh, 354px);
+      width: auto; max-width: 100%; height: clamp(242px, 35.5vh, 344px);
       object-fit: contain; object-position: bottom left; display: block;
     }
 
 
     /* =====================================================================
-       IPAD / TABLET FRONT PAGE (768px–960px — GENEROUS TOP AIR + BALANCED LAYOUT 07!)
+       IPAD / TABLET FRONT PAGE (768px–1024px — GENEROUS TOP AIR + BALANCED LAYOUT 07!)
        ===================================================================== */
     .hero-tablet { display: none; flex-direction: column; flex: 1; }
     .tab-step-lockup {
-      display: flex; flex-direction: column; position: relative; z-index: 4; margin-bottom: clamp(22px, 3.4vh, 38px);
+      display: flex; flex-direction: column; position: relative; z-index: 4; margin-bottom: clamp(20px, 3vh, 34px);
     }
     .tab-step-word {
-      font-size: clamp(44px, 5.8vw, 52px); font-weight: 700; letter-spacing: var(--ls-display);
-      line-height: 0.94; color: #0a0a0a;
+      font-size: clamp(58px, 8.4vw, 74px); font-weight: 700; letter-spacing: var(--ls-display);
+      line-height: 0.96; color: #0a0a0a;
     }
-    .tab-step-w2 { padding-left: clamp(64px, 9.5vw, 88px); }
+    .tab-step-w2 { padding-left: clamp(52px, 7.5vw, 74px); }
     .tab-step-aff {
-      font-size: 12.6px; line-height: 1.46; letter-spacing: var(--ls-body);
+      font-size: 13px; line-height: 1.46; letter-spacing: var(--ls-body);
       color: #222; margin-bottom: 8px;
     }
     .tab-step-aff strong { display: block; font-weight: 700; color: #0a0a0a; }
     .tab-lower {
-      display: grid; grid-template-columns: clamp(210px, 30vw, 250px) minmax(240px, 320px); gap: clamp(24px, 3.6vw, 42px);
+      display: grid; grid-template-columns: clamp(244px, 33.5vw, 282px) minmax(244px, 336px); gap: clamp(22px, 3.2vw, 38px);
       align-items: end; flex: 1; margin-top: 4px;
     }
     .tab-nav-col {
       display: flex; flex-direction: column; justify-content: space-between;
       align-self: stretch; padding-top: 4px; padding-bottom: 24px;
     }
-    .tab-nav-col .idx-row { padding: 6.5px 0; }
+    .tab-nav-col .idx-row { font-size: 16px; gap: 15px; padding: 7px 0; }
+    .tab-nav-col .idx-row .n { font-size: 12.8px; width: 24px; }
     .tab-bio-port-col {
       display: flex; flex-direction: column; justify-content: space-between;
       gap: 14px; height: 100%; align-self: stretch;
     }
+    .tab-bio-port-col .bio-text { font-size: 13.2px; }
     .tab-portrait { display: flex; align-items: flex-end; justify-content: flex-start; flex: 1; margin-bottom: 0; }
-    .tab-portrait img { height: clamp(270px, 40dvh, 440px); width: auto; max-width: 100%; object-fit: contain; object-position: bottom left; display: block; }
+    .tab-portrait img { height: clamp(270px, 39dvh, 430px); width: auto; max-width: 100%; object-fit: contain; object-position: bottom left; display: block; }
 
     /* =====================================================================
        IPHONE / MOBILE FRONT PAGE (<= 640px — GENEROUS TOP AIR + ZERO BOTTOM GAP!)
        ===================================================================== */
     .hero-mobile {
-      display: none; flex-direction: column; flex: 1; gap: clamp(7px, 1.3dvh, 13px);
+      display: none; flex-direction: column; flex: 1; gap: clamp(6px, 1.05dvh, 11px);
       width: 100%; max-width: 100%;
-      padding-top: clamp(64px, 10dvh, 92px);
+      padding-top: clamp(50px, 7.6dvh, 72px);
       padding-bottom: 0;
     }
-    .mob-name-block { margin-bottom: clamp(3px, 0.6vh, 8px); }
+    .mob-name-block { margin-bottom: clamp(2px, 0.5vh, 6px); }
     .mob-name-block .m-word {
-      font-size: clamp(31px, 8.4vw, 37px); font-weight: 700; letter-spacing: var(--ls-display);
-      line-height: 0.93; color: #0a0a0a;
+      font-size: clamp(44px, 12.2vw, 50px); font-weight: 700; letter-spacing: var(--ls-display);
+      line-height: 0.94; color: #0a0a0a;
     }
-    .mob-name-block .m-indent { padding-left: clamp(26px, 7.6vw, 38px); }
+    .mob-name-block .m-indent { padding-left: clamp(18px, 5.8vw, 26px); }
     .mob-role-sub {
-      font-size: 11.5px; line-height: 1.40; letter-spacing: var(--ls-body); color: #222; margin-top: 1px;
+      font-size: 11.6px; line-height: 1.40; letter-spacing: var(--ls-body); color: #222; margin-top: 1px;
     }
     .mob-role-sub strong { display: block; font-weight: 700; color: #0a0a0a; }
     .mob-bio-copy {
-      font-size: 11.5px; line-height: 1.46; letter-spacing: var(--ls-body); color: #1a1a1a; margin: 0;
+      font-size: 11.6px; line-height: 1.44; letter-spacing: var(--ls-body); color: #1a1a1a; margin: 0;
     }
     .mob-mid-split {
-      display: grid; grid-template-columns: minmax(0, 1fr) clamp(154px, 43vw, 198px); gap: 8px;
-      align-items: end; flex: 1; margin-top: clamp(14px, 2.4dvh, 26px); width: 100%;
+      display: grid; grid-template-columns: minmax(0, 1fr) clamp(144px, 41vw, 186px); gap: 8px;
+      align-items: end; flex: 1; margin-top: clamp(10px, 1.8dvh, 20px); width: 100%;
     }
     .mob-nav-col {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
       align-self: stretch; padding-top: 0; padding-bottom: max(16px, env(safe-area-inset-bottom)); min-width: 0;
     }
     .mob-nav-col .idx-row {
-      gap: 8px; padding: clamp(3px, 0.58dvh, 5px) 0; font-size: 11.8px; white-space: nowrap; line-height: 1.24;
+      gap: 8px; padding: clamp(3.5px, 0.6dvh, 5.2px) 0; font-size: 13.4px; white-space: nowrap; line-height: 1.24;
     }
-    .mob-nav-col .idx-row .n { font-size: 9.5px; width: 15px; }
+    html[lang="fil"] .mob-nav-col .idx-row { font-size: 12.4px; gap: 6.5px; }
+    .mob-nav-col .idx-row .n { font-size: 11px; width: 18px; }
     .mob-portrait-free {
       display: flex; align-items: flex-end; justify-content: flex-end;
       height: 100%; align-self: end; margin-bottom: 0;
     }
     .mob-portrait-free img {
-      width: 100%; max-width: 198px; max-height: clamp(220px, 38dvh, 330px); height: auto; object-fit: contain; object-position: bottom right; display: block;
+      width: 100%; max-width: 188px; max-height: clamp(218px, 37dvh, 324px); height: auto; object-fit: contain; object-position: bottom right; display: block;
     }
     .mob-profiles-inline {
-      font-size: 9.8px; font-weight: 600; color: #111;
-      line-height: 1.42; letter-spacing: var(--ls-prof);
+      font-size: 10.2px; font-weight: 400; color: #333;
+      line-height: 1.45; letter-spacing: var(--ls-prof);
       padding-top: 4px;
     }
-    .mob-profiles-inline a { color: #111; text-decoration: none; }
+    .mob-profiles-inline a { color: #222; font-weight: 400; text-decoration: none; }
+    .mob-profiles-inline a:hover { color: #0a0a0a; text-decoration: underline; }
 
     /* =====================================================================
        SUBPAGES + FULL REVISED HTML EMBEDS (IRONCLAD READABILITY OVER WAVE!)
@@ -371,10 +392,10 @@
       line-height: 1.05; margin-bottom: 16px; color: #0a0a0a; overflow: visible;
     }
     .sub-step-head .l2 { padding-left: clamp(36px, 7vw, 104px); overflow: visible; }
-    html[lang="zh-Hant"] .sub-step-head, html[lang="zh-Hans"] .sub-step-head {
+    html[lang="zh-Hant"] .sub-step-head, html[lang="zh-Hans"] .sub-step-head, html[lang="yue"] .sub-step-head {
       line-height: 1.26; letter-spacing: -0.012em;
     }
-    html[lang="zh-Hant"] .sub-step-head .l2, html[lang="zh-Hans"] .sub-step-head .l2 {
+    html[lang="zh-Hant"] .sub-step-head .l2, html[lang="zh-Hans"] .sub-step-head .l2, html[lang="yue"] .sub-step-head .l2 {
       padding-left: clamp(28px, 5vw, 72px); margin-top: 2px;
     }
     .sub-intro { font-size: 14px; line-height: 1.65; color: #1a1a1a; margin: 0 0 16px 0; max-width: 680px; }
@@ -704,8 +725,9 @@
       .subcol, .subcol.wide-embed { width: 86%; max-width: 100%; min-width: 0; box-sizing: border-box; background: rgba(248,248,248,0.88); backdrop-filter: blur(10px); padding: 20px 22px 36px; overflow-x: clip; }
       .course-grid, .grant-kpis { grid-template-columns: repeat(2, 1fr); }
       .two-col-grid, .ps-steps, .grant-grid { grid-template-columns: 1fr; }
-      .topbar { padding: max(16px, calc(env(safe-area-inset-top) + 10px)) 44px 16px; }
-      .top-nav { gap: 10px 14px; font-size: 11.5px; }
+      .topbar { padding: max(16px, calc(env(safe-area-inset-top) + 10px)) 32px 16px; gap: 10px; }
+      .top-nav { gap: 10px 13px; font-size: 11.5px; }
+      .topbar .lang-switch button { padding: 4px 6px; font-size: 9.8px; }
     }
     body.vp-tablet .site-wrap { padding: 0; }
     body.vp-tablet .stage { padding: 72px 48px 0; }
@@ -715,8 +737,9 @@
     body.vp-tablet .subcol, body.vp-tablet .subcol.wide-embed { width: 82%; background: rgba(248,248,248,0.88); backdrop-filter: blur(10px); padding: 20px 24px 36px; }
     body.vp-tablet .course-grid, body.vp-tablet .grant-kpis { grid-template-columns: repeat(2, 1fr); }
     body.vp-tablet .two-col-grid, body.vp-tablet .ps-steps, body.vp-tablet .grant-grid { grid-template-columns: 1fr; }
-    body.vp-tablet .topbar { padding: 16px 44px; }
-    body.vp-tablet .top-nav { gap: 10px 14px; font-size: 11.5px; }
+    body.vp-tablet .topbar { padding: 16px 32px; gap: 10px; }
+    body.vp-tablet .top-nav { gap: 10px 13px; font-size: 11.5px; }
+    body.vp-tablet .topbar .lang-switch button { padding: 4px 6px; font-size: 9.8px; }
 
     /* iPhone / Mobile (<= 640px) — Generous editorial margins + continuous background! */
     @media (max-width: 640px) {
@@ -730,11 +753,13 @@
       #physics-wave-canvas { display: block; }
       .mobile-wave-band { display: none; }
       .site-frame.is-landing .topbar { display: none; }
-      .topbar { padding: max(46px, calc(env(safe-area-inset-top) + 12px)) 16px 14px; border-bottom: 1px solid rgba(10,10,10,0.08); gap: 8px; }
-      .top-brand { display: inline-block; font-size: 12px; letter-spacing: -0.02em; white-space: nowrap; }
-      .topbar .lang-switch button { padding: 4px 6px; font-size: 9.8px; }
+      .topbar { padding: max(46px, calc(env(safe-area-inset-top) + 12px)) 12px 12px; border-bottom: 1px solid rgba(10,10,10,0.08); gap: 6px; }
+      .topbar-actions { gap: 5px; }
+      .top-brand { display: inline-block; font-size: 10.5px; letter-spacing: -0.025em; white-space: nowrap; flex-shrink: 1; min-width: 0; }
+      .topbar .lang-switch { gap: 1px; padding: 1.5px; }
+      .topbar .lang-switch button { padding: 3.5px 4.5px; font-size: 8.8px; letter-spacing: 0.01em; }
       .top-nav, .top-site-tag { display: none; }
-      .mob-menu-btn { display: inline-block; padding: 6px 10px; font-size: 10px; white-space: nowrap; }
+      .mob-menu-btn { display: inline-block; padding: 5px 7.5px; font-size: 9px; letter-spacing: 0.04em; white-space: nowrap; }
       .stage { padding: max(22px, calc(env(safe-area-inset-top) + 10px)) 20px 0; width: 100%; }
       .site-frame:not(.is-landing) .stage { padding-top: 20px; }
       .hero-desktop, .hero-tablet { display: none; }
@@ -749,6 +774,7 @@
       .filter-strip input[type="search"], .pub-search { width: 100% !important; max-width: 100% !important; font-size: 16px !important; }
       .embed-shell { padding: 6px 4px 6px; max-width: 100%; overflow: hidden; }
       .sub-step-head { font-size: clamp(26px, 7.2vw, 33px); line-height: 1.06; max-width: 100%; overflow-wrap: break-word; }
+      html[lang="zh-Hant"] .sub-step-head, html[lang="zh-Hans"] .sub-step-head, html[lang="yue"] .sub-step-head { line-height: 1.24; }
       .sub-step-head .l2 { padding-left: clamp(14px, 4.5vw, 24px); }
       .course-grid, .two-col-grid, .ps-pillars, .ps-steps, .grant-grid { grid-template-columns: 1fr; }
       .grant-kpis { grid-template-columns: repeat(2, 1fr); }
@@ -759,11 +785,13 @@
     body.vp-mobile #physics-wave-canvas { display: block; }
     body.vp-mobile .mobile-wave-band { display: none; }
     body.vp-mobile .site-frame.is-landing .topbar { display: none; }
-    body.vp-mobile .topbar { padding: 46px 16px 14px; border-bottom: 1px solid rgba(10,10,10,0.08); gap: 8px; }
-    body.vp-mobile .top-brand { display: inline-block; font-size: 12px; letter-spacing: -0.02em; white-space: nowrap; }
-    body.vp-mobile .topbar .lang-switch button { padding: 4px 6px; font-size: 9.8px; }
+    body.vp-mobile .topbar { padding: 46px 12px 12px; border-bottom: 1px solid rgba(10,10,10,0.08); gap: 6px; }
+    body.vp-mobile .topbar-actions { gap: 5px; }
+    body.vp-mobile .top-brand { display: inline-block; font-size: 10.5px; letter-spacing: -0.025em; white-space: nowrap; flex-shrink: 1; min-width: 0; }
+    body.vp-mobile .topbar .lang-switch { gap: 1px; padding: 1.5px; }
+    body.vp-mobile .topbar .lang-switch button { padding: 3.5px 4.5px; font-size: 8.8px; letter-spacing: 0.01em; }
     body.vp-mobile .top-nav, body.vp-mobile .top-site-tag { display: none; }
-    body.vp-mobile .mob-menu-btn { display: inline-block; padding: 6px 10px; font-size: 10px; white-space: nowrap; }
+    body.vp-mobile .mob-menu-btn { display: inline-block; padding: 5px 7.5px; font-size: 9px; letter-spacing: 0.04em; white-space: nowrap; }
     body.vp-mobile .stage { padding: 22px 20px 0; width: 100%; }
     body.vp-mobile .site-frame:not(.is-landing) .stage { padding-top: 22px; }
     body.vp-mobile .hero-desktop, body.vp-mobile .hero-tablet { display: none; }
@@ -776,6 +804,7 @@
     body.vp-mobile .pub-row .chip-sm { grid-column: 2; justify-self: start; margin-top: 4px; }
     body.vp-mobile .embed-shell { padding: 6px 4px 6px; max-width: 100%; overflow: hidden; }
     body.vp-mobile .sub-step-head { font-size: clamp(26px, 7.2vw, 33px); line-height: 1.06; max-width: 100%; overflow-wrap: break-word; }
+    html[lang="zh-Hant"] body.vp-mobile .sub-step-head, html[lang="zh-Hans"] body.vp-mobile .sub-step-head, html[lang="yue"] body.vp-mobile .sub-step-head { line-height: 1.24; }
     body.vp-mobile .sub-step-head .l2 { padding-left: clamp(14px, 4.5vw, 24px); }
     body.vp-mobile .course-grid, body.vp-mobile .two-col-grid, body.vp-mobile .ps-pillars, body.vp-mobile .ps-steps, body.vp-mobile .grant-grid { grid-template-columns: 1fr; }
     body.vp-mobile .grant-kpis { grid-template-columns: repeat(2, 1fr); }
@@ -826,25 +855,29 @@
         <header class="topbar">
           <span class="top-brand" onclick="setPage('/')">W. D. W. GONZALES</span>
           <nav id="top-nav" class="top-nav"></nav>
-          <div style="display:flex;align-items:center;gap:10px;">
+          <div class="topbar-actions">
             <div class="lang-switch" data-lang-bar aria-label="Language switcher">
               <button data-lang="en" class="act" onclick="setLang('en')">EN</button>
-              <button data-lang="zh-Hant" onclick="setLang('zh-Hant')">繁</button>
-              <button data-lang="zh-Hans" onclick="setLang('zh-Hans')">简</button>
+              <button data-lang="zh-Hant" onclick="setLang('zh-Hant')" title="繁體中文 (Traditional Chinese)">繁</button>
+              <button data-lang="zh-Hans" onclick="setLang('zh-Hans')" title="简体中文 (Simplified Chinese)">简</button>
+              <button data-lang="yue" onclick="setLang('yue')" title="香港粵語 (Hong Kong Cantonese)">廣</button>
               <button data-lang="lnu" onclick="setLang('lnu')" title="Lánnang-uè (Lannang Orthography)">LNU</button>
+              <button data-lang="fil" onclick="setLang('fil')" title="Filipino (Modern Academic Filipino)">FIL</button>
             </div>
             <button class="mob-menu-btn" onclick="toggleDrawer(true)">MENU ≡</button>
             <span class="tiny-meta top-site-tag" style="white-space:nowrap;">CUHK · ENGLISH</span>
           </div>
         </header>
 
-        <!-- LANDING PAGE SUBTLE LANGUAGE SWITCHER (EN · 繁 · 简) -->
+        <!-- LANDING PAGE SUBTLE LANGUAGE SWITCHER (EN · 繁 · 简 · 廣 · LNU · FIL) -->
         <div class="landing-lang-pos">
           <div class="lang-switch" data-lang-bar aria-label="Language switcher">
             <button data-lang="en" class="act" onclick="setLang('en')">EN</button>
-            <button data-lang="zh-Hant" onclick="setLang('zh-Hant')">繁</button>
-            <button data-lang="zh-Hans" onclick="setLang('zh-Hans')">简</button>
+            <button data-lang="zh-Hant" onclick="setLang('zh-Hant')" title="繁體中文 (Traditional Chinese)">繁</button>
+            <button data-lang="zh-Hans" onclick="setLang('zh-Hans')" title="简体中文 (Simplified Chinese)">简</button>
+            <button data-lang="yue" onclick="setLang('yue')" title="香港粵語 (Hong Kong Cantonese)">廣</button>
             <button data-lang="lnu" onclick="setLang('lnu')" title="Lánnang-uè (Lannang Orthography)">LNU</button>
+            <button data-lang="fil" onclick="setLang('fil')" title="Filipino (Modern Academic Filipino)">FIL</button>
           </div>
         </div>
 
@@ -877,13 +910,15 @@
       </div>
       <div id="mob-drawer-links" class="mob-drawer-links"></div>
     </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
       <span style="font-family:var(--mono);font-size:10px;color:#888;">CUHK · APPLIED ENGLISH LINGUISTICS</span>
-      <div class="lang-switch" data-lang-bar style="background:rgba(255,255,255,0.10);border:none;">
-        <button data-lang="en" class="act" onclick="setLang('en')" style="color:#fff;">EN</button>
-        <button data-lang="zh-Hant" onclick="setLang('zh-Hant')" style="color:#ccc;">繁</button>
-        <button data-lang="zh-Hans" onclick="setLang('zh-Hans')" style="color:#ccc;">简</button>
-        <button data-lang="lnu" onclick="setLang('lnu')" style="color:#ccc;">LNU</button>
+      <div class="lang-switch" data-lang-bar aria-label="Language switcher">
+        <button data-lang="en" class="act" onclick="setLang('en')">EN</button>
+        <button data-lang="zh-Hant" onclick="setLang('zh-Hant')" title="繁體中文">繁</button>
+        <button data-lang="zh-Hans" onclick="setLang('zh-Hans')" title="简体中文">简</button>
+        <button data-lang="yue" onclick="setLang('yue')" title="香港粵語">廣</button>
+        <button data-lang="lnu" onclick="setLang('lnu')" title="Lánnang-uè">LNU</button>
+        <button data-lang="fil" onclick="setLang('fil')" title="Filipino">FIL</button>
       </div>
     </div>
   </div>
@@ -960,12 +995,70 @@
       { amount: "HK$ 200,000", hkd: 200000, note: "Indicative FITE-IICA Funding · Co-Supervisor / Co-Investigator (Lead University: HKBU; Leads: P. Mengoni & K. Li)", scope: "External", roleType: "COI", model: "Co-Supervisor / Co-Investigator · UGC FITE IICA", cat: "Teaching", location: "Hong Kong SAR", period: "2026–2029", scheme: "Fund for Innovative Technology-in-Education (FITE) 2026–29 — IICA (UGC)", title: "Adaptive AI Ethics Learning: Using ML-Enabled Simulations to Practise Responsible AI Decisions" },
       { amount: "Visiting Fellowship", hkd: 0, note: "State-sponsored visiting professorship · Germany", scope: "External", roleType: "PI", model: "Visiting Professor · Bavarian State Fellowship", cat: "Impact", location: "Regensburg, Germany", period: "2023", scheme: "Bavarian State Ministry of Science and the Arts — Visiting Professor Fellowship", title: "Visiting Professor Fellowship in Language, Gender, Sexuality, and Multilingual Variation at University of Regensburg" }
     ];
+    const GRANTS_I18N = {
+      yue: {
+        loc: { "Hong Kong SAR": "香港特別行政區", "Philippines & Hong Kong": "菲律賓及香港", "Beijing & Hong Kong": "北京及香港", "Ann Arbor, USA": "美國安娜堡", "Regensburg, Germany": "德國雷根斯堡" },
+        visitingAmt: "訪問教授獎助金",
+        items: [
+          ["項目負責人／首席督導 · UGC FITE IICA", "中大直接獲批份額 · 項目負責人（跨校 IICA 聯盟總資助額：HK$ 1,966,450）"],
+          ["首席研究員（PI）· 中大策略性知識轉移基金（SIEF）", "24 個月 · 校內競爭性知識轉移計劃"],
+          ["首席督導（牽頭）· UGC TDLEG CDGS", "18 個月 · 項目編號 316-CDG-S5 · 首席督導"],
+          ["中大首席督導及預算負責人 · UGC FITE / TDLEG", "項目編號 4171225 · 中大首席督導及預算負責人"],
+          ["首席研究員（PI）· 知識轉移項目加碼資助", "第一期（HK$ 100k）＋第二期（HK$ 173k）· 唯一首席研究員"],
+          ["共同研究員及中大預算負責人 · UGC FITE", "24 個月 · 中大統籌及預算負責人"],
+          ["項目負責人 · 社群讀寫能力知識轉移", "約 HK$ 125,452 / US$ 16,000 · 帳戶 #6908128 · 項目負責人"],
+          ["首席研究員（PI）· 直接研究資助", "項目編號 #4051228 · 唯一首席研究員"],
+          ["首席研究員（PI）· 直接研究資助", "12 個月 · 唯一首席研究員"],
+          ["首席研究員（PI）· 直接研究資助", "項目編號 4051270 · 24 個月 · 唯一首席研究員"],
+          ["子項目負責人 · 中大文學院知識轉移項目", "直接子項目資助（屬 HK$ 412,683 五位文學院學者知識轉移項目群）"],
+          ["中大子項目 PI · 教育局及教資會京港大學聯盟基金（BHUA）", "中大子項目份額（總資助額 HK$ 94,000，由張悅教授牽頭）"],
+          ["首席研究員（PI）· Rackham 研究資助", "約 HK$ 23,400 · 競爭性博士田野研究獎助金"],
+          ["共同督導（團隊項目）· UGC TDLEG", "團隊總資助額 · 共同督導（PI：M. Sajjad）"],
+          ["共同研究員（團隊項目）· UGC TDLEG", "團隊總資助額 · 共同研究員（PI：S. Yeung）"],
+          ["共同督導（團隊項目）· UGC TDLEG", "團隊總資助額 · 共同督導（PI：M. P. M. Wong）"],
+          ["共同督導／共同研究員 · UGC FITE IICA", "指示性 FITE-IICA 資助 · 共同督導／共同研究員（牽頭大學：浸大；負責人：P. Mengoni & K. Li）"],
+          ["訪問教授 · 德國巴伐利亞州政府獎助金", "德國州政府資助訪問教授席位"]
+        ]
+      },
+      fil: {
+        loc: { "Hong Kong SAR": "Hong Kong SAR", "Philippines & Hong Kong": "Pilipinas at Hong Kong", "Beijing & Hong Kong": "Beijing at Hong Kong", "Ann Arbor, USA": "Ann Arbor, USA", "Regensburg, Germany": "Regensburg, Alemanya" },
+        visitingAmt: "Visiting Fellowship",
+        items: [
+          ["Project Leader / Principal Supervisor · UGC FITE IICA", "Direktang Bahagi ng CUHK · Project Leader (Kabuuang budget ng IICA consortium: HK$ 1,966,450)"],
+          ["Principal Investigator (PI) · CUHK SIEF", "24 buwan · Competitive Institutional Impact Scheme"],
+          ["Principal Supervisor (Lead) · UGC TDLEG CDGS", "18 buwan · Project ID 316-CDG-S5 · Lead Principal Supervisor"],
+          ["Principal Supervisor at Budget Holder (CUHK) · UGC FITE / TDLEG", "Project code 4171225 · CUHK Principal Supervisor at Budget Holder"],
+          ["Principal Investigator (PI) · Impact Case Top-Up", "Unang bahagi (HK$ 100k) + Ikalawang bahagi (HK$ 173k) · Nag-iisang PI"],
+          ["Co-Investigator at CUHK Budget Holder · UGC FITE", "24 buwan · CUHK Coordinator at Budget Holder"],
+          ["Project Leader · Community Literacy Impact", "≈ HK$ 125,452 / US$ 16,000 · Account #6908128 · Project Leader"],
+          ["Principal Investigator (PI) · Direct Grant", "Project code #4051228 · Nag-iisang PI"],
+          ["Principal Investigator (PI) · Direct Grant", "12 buwan · Nag-iisang PI"],
+          ["Principal Investigator (PI) · Direct Grant", "Project code 4051270 · 24 buwan · Nag-iisang PI"],
+          ["Sub-Project Lead · CUHK Faculty Impact Case", "Direktang Sub-Allocation Lead (bahagi ng HK$ 412,683 na 5-faculty Arts impact cluster)"],
+          ["CUHK Sub-Project PI · EDB at UGC BHUA", "Bahagi ng CUHK Sub-Project (mula sa HK$ 94,000 BHUA grant na pinamumunuan ni Prof. Yue Zhang)"],
+          ["Principal Investigator (PI) · Rackham Grant", "≈ HK$ 23,400 · Competitive Doctoral Fieldwork Award"],
+          ["Co-Supervisor (Team Grant) · UGC TDLEG", "Kabuuang Team Grant · Co-Supervisor (PI: M. Sajjad)"],
+          ["Co-Investigator (Team Grant) · UGC TDLEG", "Kabuuang Team Grant · Co-Investigator (PI: S. Yeung)"],
+          ["Co-Supervisor (Team Grant) · UGC TDLEG", "Kabuuang Team Grant · Co-Supervisor (PI: M. P. M. Wong)"],
+          ["Co-Supervisor / Co-Investigator · UGC FITE IICA", "Indicative FITE-IICA Funding · Co-Supervisor / Co-Investigator (Lead University: HKBU; Leads: P. Mengoni & K. Li)"],
+          ["Visiting Professor · Bavarian State Fellowship", "Visiting professorship na pinondohan ng estado · Alemanya"]
+        ]
+      }
+    };
     const COURSES = [["AU06", "FA 2025", "CUHK", "Undergraduate", "Foundations in Filipino for Beginners", "Practical Filipino language, sociolinguistic variation, and cultural understanding for beginners."], ["ENGE 5450", "WN 2026", "CUHK", "Graduate", "Corpus Linguistics", "Authentic spoken, written, and digital text corpora; concordancing, collocation, and frequency analysis."], ["ENGE 3690", "WN 2026 · WN 2024 · FA 2022", "CUHK", "Undergraduate", "Gender and Language", "Critical sociolinguistic inquiry into gender, sexuality, and discourse across communities."], ["ENGE 2600 / UGEC 2189", "FA 2026 · FA 2023 · FA 2022", "CUHK", "Undergraduate", "World Englishes and Their Cultures", "Global varieties of English, postcolonial contact ecologies, and contemporary language ideologies."], ["ENGE 5420", "FA 2026 · FA 2025 · WN 2025 · WN 2024 · WN 2023", "CUHK", "Graduate", "Sociolinguistics", "Graduate seminar on variationist sociolinguistics, language change, multilingualism, and identity."], ["ENGE 2630", "SU 2026 · WN 2025 · WN 2023", "CUHK", "Undergraduate", "Language and Society", "Foundational undergraduate course on speech communities, linguistic diversity, and multilingual interaction."], ["ARTS 0001", "SU 2025 · SU 2024 · SU 2023", "CUHK", "Undergraduate", "Language and Society 101", "CUHK Summer Institute foundation introduction to how language reflects and shapes culture and society."], ["ENGE 5540", "FA 2025 · FA 2024 · FA 2023", "CUHK", "Graduate", "Research Methods in Applied Linguistics", "Empirical research design covering quantitative, qualitative, and mixed methods in applied linguistics."], ["ENGE 3780", "FA 2024", "CUHK", "Undergraduate", "Methods in Applied Linguistics Research", "Undergraduate practicum in fieldwork ethics, data collection, and statistical reasoning."], ["SEMINAR", "SU 2023", "University of Regensburg", "Graduate", "Language, Gender, and Sexuality", "Invited graduate seminar examining how language constructs gender and sexuality across multilingual settings."]];
-    const COURSES_ZH = {"zh-Hant": [["菲律賓語基礎（初級）", "面向初學者的實用菲律賓語、語言變異與文化理解課程。", "香港中文大學", "本科生"], ["語料庫語言學", "剖析真實口語、書面及數位語料庫，涵蓋檢索、搭配與頻率統計分析。", "香港中文大學", "研究生"], ["性別與語言", "從批判社會語言學視角探討不同社群中的性別、性向與話語實踐。", "香港中文大學", "本科生"], ["世界英語與文化", "探討全球英語變體、後殖民語言接觸生態及當代語言意識形態。", "香港中文大學", "本科生"], ["社會語言學", "研究生研討課，涵蓋變異社會語言學、語言變化、多語現象與身份建構。", "香港中文大學", "研究生"], ["語言與社會", "導論課程，介紹言語社群、語言多樣性與多語互動的基礎理論。", "香港中文大學", "本科生"], ["語言與社會導論 101", "中大暑期學院通識導論，探討語言如何反映並塑造文化與社群。", "香港中文大學", "本科生"], ["應用語言學研究方法", "研究生實證研究設計課程，涵蓋量化、質性與混合研究方法。", "香港中文大學", "研究生"], ["應用語言學研究實務", "本科生田野倫理、數據收集與統計推理實作工作坊。", "香港中文大學", "本科生"], ["語言、性別與性向", "特邀專題研討課，探討多語環境下語言如何建構性別與性向意義。", "德國雷根斯堡大學", "研究生"]], "zh-Hans": [["菲律宾语基础（初级）", "面向初学者的实用菲律宾语、语言变异与文化理解课程。", "香港中文大学", "本科生"], ["语料库语言学", "剖析真实口语、书面及数字语料库，涵盖检索、搭配与频率统计分析。", "香港中文大学", "研究生"], ["性别与语言", "从批判社会语言学视角探讨不同社群中的性别、性向与话语实践。", "香港中文大学", "本科生"], ["世界英语与文化", "探讨全球英语变体、后殖民语言接触生态及当代语言意识形态。", "香港中文大学", "本科生"], ["社会语言学", "研究生研讨课，涵盖变异社会语言学、语言变化、多语现象与身份建构。", "香港中文大学", "研究生"], ["语言与社会", "导论课程，介绍言语社群、语言多样性与多语互动的基础理论。", "香港中文大学", "本科生"], ["语言与社会导论 101", "港中大暑期学院通识导论，探讨语言如何反映并塑造文化与社群。", "香港中文大学", "本科生"], ["应用语言学研究方法", "研究生实证研究设计课程，涵盖量化、质性与混合研究方法。", "香港中文大学", "研究生"], ["应用语言学研究实务", "本科生田野伦理、数据收集与统计推理实作工作坊。", "香港中文大学", "本科生"], ["语言、性别与性向", "特邀专题研讨课，探讨多语环境下语言如何建构性别与性向意义。", "德国雷根斯堡大学", "研究生"]], "lnu": [["Foundations in Filipinò", "Practical Filipino uè, sociolinguistic variatiòn kap culture para beginnêrs.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Corpus Linguistîcs", "Gién-kiû tsīn-sit e spoken, written kap digital corporà; óh tsiûⁿ-wâ iēng computèr tshê sû, khuâⁿ collocatiòn kap frequencỳ.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"], ["Gendèr kap Uè", "Iēng sociolinguistic e kak-tò' khuâⁿ bo-káng communitỳ lai-tê e gendèr, sexualitỳ kap uè e kuān-hè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["World Englishês", "Khuâⁿ tsuan-se-kaì bo-káng só-tsai e Englîsh, language contâct kap láng tuî Englîsh e kám-kâk.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Sociolinguistîcs", "Graduate seminàr na lê thó-dùn uè e piên-huà, multilingualìsm kap sīn-hun identitỳ.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"], ["Uè kap Sia-huè", "Introductiòn e clâss, kaî-siau speech communitỳ, language diversitỳ kap to-gí sia-huè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Uè kap Sia-huè 101", "CUHK Summer Institute foundation clâss, khuâⁿ uè tsiûⁿ-wâ shapê dân e culturè kap sia-huè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Research Methods ti Applied Linguistîcs", "Graduate research design clâss — óh quantitativê, qualitativê kap mixed methôds.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"], ["Applied Linguistics Research in Practicê", "Undergraduate workshôp para fieldwork ethîcs, data collectiòn kap statistical analysîs.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Uè, Gendèr kap Sexualitỳ", "Invited graduate seminàr na lê khuâⁿ to-gí sia-huè lai-tê uè tsiûⁿ-wâ shòw gendèr kap sexualitỳ.", "University of Regensburg", "Graduatê"]]};
+    const COURSES_ZH = {
+      "zh-Hant": [["菲律賓語基礎（初級）", "面向初學者的實用菲律賓語、語言變異與文化理解課程。", "香港中文大學", "本科生"], ["語料庫語言學", "剖析真實口語、書面及數位語料庫，涵蓋檢索、搭配與頻率統計分析。", "香港中文大學", "研究生"], ["性別與語言", "從批判社會語言學視角探討不同社群中的性別、性向與話語實踐。", "香港中文大學", "本科生"], ["世界英語與文化", "探討全球英語變體、後殖民語言接觸生態及當代語言意識形態。", "香港中文大學", "本科生"], ["社會語言學", "研究生研討課，涵蓋變異社會語言學、語言變化、多語現象與身份建構。", "香港中文大學", "研究生"], ["語言與社會", "導論課程，介紹言語社群、語言多樣性與多語互動的基礎理論。", "香港中文大學", "本科生"], ["語言與社會導論 101", "中大暑期學院通識導論，探討語言如何反映並塑造文化與社群。", "香港中文大學", "本科生"], ["應用語言學研究方法", "研究生實證研究設計課程，涵蓋量化、質性與混合研究方法。", "香港中文大學", "研究生"], ["應用語言學研究實務", "本科生田野倫理、數據收集與統計推理實作工作坊。", "香港中文大學", "本科生"], ["語言、性別與性向", "特邀專題研討課，探討多語環境下語言如何建構性別與性向意義。", "德國雷根斯堡大學", "研究生"]],
+      "zh-Hans": [["菲律宾语基础（初级）", "面向初学者的实用菲律宾语、语言变异与文化理解课程。", "香港中文大学", "本科生"], ["语料库语言学", "剖析真实口语、书面及数字语料库，涵盖检索、搭配与频率统计分析。", "香港中文大学", "研究生"], ["性别与语言", "从批判社会语言学视角探讨不同社群中的性别、性向与话语实践。", "香港中文大学", "本科生"], ["世界英语与文化", "探讨全球英语变体、后殖民语言接触生态及当代语言意识形态。", "香港中文大学", "本科生"], ["社会语言学", "研究生研讨课，涵盖变异社会语言学、语言变化、多语现象与身份建构。", "香港中文大学", "研究生"], ["语言与社会", "导论课程，介绍言语社群、语言多样性与多语互动的基础理论。", "香港中文大学", "本科生"], ["语言与社会导论 101", "港中大暑期学院通识导论，探讨语言如何反映并塑造文化与社群。", "香港中文大学", "本科生"], ["应用语言学研究方法", "研究生实证研究设计课程，涵盖量化、质性与混合研究方法。", "香港中文大学", "研究生"], ["应用语言学研究实务", "本科生田野伦理、数据收集与统计推理实作工作坊。", "香港中文大学", "本科生"], ["语言、性别与性向", "特邀专题研讨课，探讨多语环境下语言如何建构性别与性向意义。", "德国雷根斯堡大学", "研究生"]],
+      yue: [["菲律賓語基礎（初級）", "畀初學者嘅實用菲律賓語 course，仲會睇吓社會語言變異同文化理解。", "香港中文大學", "本科生"], ["語料庫語言學", "分析真實嘅口語、書面同數碼語料庫，學埋語料檢索、詞語搭配同頻率統計。", "香港中文大學", "研究生"], ["性別同語言", "用批判社會語言學角度，探討唔同社群入面嘅性別、性向同話語實踐。", "香港中文大學", "本科生"], ["世界英語同文化", "睇吓全球唔同地方嘅英語變體、後殖民語言接觸生態，同當代嘅語言意識形態。", "香港中文大學", "本科生"], ["社會語言學", "研究生研討課，深入傾變異社會語言學、語言變化、多語現象同身份建構。", "香港中文大學", "研究生"], ["語言同社會", "本科入門 course，介紹言語社群、語言多樣性同多語互動嘅基礎概念。", "香港中文大學", "本科生"], ["語言同社會 101", "中大暑期學院基礎課，帶大家睇語言點樣反映同塑造文化與社會。", "香港中文大學", "本科生"], ["應用語言學研究方法", "研究生實證研究設計 course，涵蓋量化、質性同混合研究方法。", "香港中文大學", "研究生"], ["應用語言學研究實務", "本科生實戰工作坊，學田野研究 ethics、數據收集同統計推理。", "香港中文大學", "本科生"], ["語言、性別同性向", "特邀研究生專題研討課，探討多語環境入面語言點樣建構性別同性向意義。", "德國雷根斯堡大學", "研究生"]],
+      lnu: [["Foundations in Filipinò", "Practical Filipino uè, sociolinguistic variatiòn kap culture para beginnêrs.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Corpus Linguistîcs", "Gién-kiû tsīn-sit e spoken, written kap digital corporà; óh tsiûⁿ-wâ iēng computèr tshê sû, khuâⁿ collocatiòn kap frequencỳ.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"], ["Gendèr kap Uè", "Iēng sociolinguistic e kak-tò' khuâⁿ bo-káng communitỳ lai-tê e gendèr, sexualitỳ kap uè e kuān-hè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["World Englishês", "Khuâⁿ tsuan-se-kaì bo-káng só-tsai e Englîsh, language contâct kap láng tuî Englîsh e kám-kâk.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Sociolinguistîcs", "Graduate seminàr na lê thó-dùn uè e piên-huà, multilingualìsm kap sīn-hun identitỳ.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"], ["Uè kap Sia-huè", "Introductiòn e clâss, kaî-siau speech communitỳ, language diversitỳ kap to-gí sia-huè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Uè kap Sia-huè 101", "CUHK Summer Institute foundation clâss, khuâⁿ uè tsiûⁿ-wâ shapê dân e culturè kap sia-huè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Research Methods ti Applied Linguistîcs", "Graduate research design clâss — óh quantitativê, qualitativê kap mixed methôds.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"], ["Applied Linguistics Research in Practicê", "Undergraduate workshôp para fieldwork ethîcs, data collectiòn kap statistical analysîs.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"], ["Uè, Gendèr kap Sexualitỳ", "Invited graduate seminàr na lê khuâⁿ to-gí sia-huè lai-tê uè tsiûⁿ-wâ shòw gendèr kap sexualitỳ.", "University of Regensburg", "Graduatê"]],
+      fil: [["Panimulang Filipino para sa mga Baguhan", "Praktikal na wikang Filipino, sociolinguistic variation, at pag-unawa sa kultura para sa mga nagsisimula.", "The Chinese University of Hong Kong", "Undergraduate"], ["Corpus Linguistics", "Mga autentikong pasalitang, pasulat, at digital na corpus ng teksto; concordancing, collocation, at frequency analysis.", "The Chinese University of Hong Kong", "Graduate"], ["Kasarian at Wika", "Kritikal na pagsusuring sociolinguistic tungkol sa kasarian, seksuwalidad, at diskurso sa iba't ibang komunidad.", "The Chinese University of Hong Kong", "Undergraduate"], ["World Englishes at ang Kanilang mga Kultura", "Mga pandaigdigang barayti ng Ingles, postkolonyal na ekolohiya ng language contact, at kontemporaryong ideolohiya sa wika.", "The Chinese University of Hong Kong", "Undergraduate"], ["Sociolinguistics", "Graduate seminar tungkol sa variationist sociolinguistics, pagbabago ng wika, multilingguwalismo, at identidad.", "The Chinese University of Hong Kong", "Graduate"], ["Wika at Lipunan", "Panimulang kursong undergraduate tungkol sa mga speech community, pagkakaiba-iba ng wika, at multilingguwal na pakikipag-ugnayan.", "The Chinese University of Hong Kong", "Undergraduate"], ["Wika at Lipunan 101", "Panimulang kurso ng CUHK Summer Institute kung paano sinasalamin at hinuhubog ng wika ang kultura at lipunan.", "The Chinese University of Hong Kong", "Undergraduate"], ["Mga Metodo ng Pananaliksik sa Applied Linguistics", "Disenyo ng empirikal na pananaliksik na sumasaklaw sa quantitative, qualitative, at mixed methods sa applied linguistics.", "The Chinese University of Hong Kong", "Graduate"], ["Praktikum sa Pananaliksik sa Applied Linguistics", "Praktikum para sa undergraduate sa etika ng fieldwork, pangangalap ng data, at pagsusuring estadistikal.", "The Chinese University of Hong Kong", "Undergraduate"], ["Wika, Kasarian, at Seksuwalidad", "Imbitadong graduate seminar na nagsusuri kung paano binubuo ng wika ang kasarian at seksuwalidad sa mga multilingguwal na konteksto.", "University of Regensburg", "Graduate"]]
+    };
     const FILTER_ZH = {
-      "zh-Hant": { "All": "全部", "Q1": "Q1 頂尖期刊", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "專著", "Book Chapter": "書章", "Conference Paper": "會議論文", "Newest": "最新優先", "Top Quartile": "頂級分區優先", "External": "外部資助", "Internal": "校內資助", "PI / CUHK Lead": "主持／中大負責", "Co-I / Team": "合作參與", "Research": "研究", "Impact": "知識轉移", "Teaching": "教學創新", "Graduate": "研究生", "Undergraduate": "本科生", "CUHK": "香港中文大學", "Regensburg": "雷根斯堡大學", "2022 & Earlier": "2022 及以前", "Plenary & Invited": "大會及特邀演講", "Poster": "海報報告", "Plenary": "大會演講", "Invited": "特邀演講", "Conference": "學術會議", "Media": "媒體專訪" },
-      "zh-Hans": { "All": "全部", "Q1": "Q1 顶尖期刊", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "专著", "Book Chapter": "书章", "Conference Paper": "会议论文", "Newest": "最新优先", "Top Quartile": "顶级分区优先", "External": "外部资助", "Internal": "校内资助", "PI / CUHK Lead": "主持／港中大负责", "Co-I / Team": "合作参与", "Research": "研究", "Impact": "知识转移", "Teaching": "教学创新", "Graduate": "研究生", "Undergraduate": "本科生", "CUHK": "香港中文大学", "Regensburg": "雷根斯堡大学", "2022 & Earlier": "2022 及以前", "Plenary & Invited": "大会及特邀演讲", "Poster": "海报报告", "Plenary": "大会演讲", "Invited": "特邀演讲", "Conference": "学术会议", "Media": "媒体专访" },
-      lnu: { "All": "Ló'ng-tsò'ng", "Q1": "Q1 Top Journâls", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "Tshêh (Boôk)", "Book Chapter": "Book Chaptèr", "Conference Paper": "Conference Papèr", "Newest": "Té Sīn", "Top Quartile": "Top Quartilè", "External": "Externàl", "Internal": "Internàl", "PI / CUHK Lead": "PI / CUHK Leâd", "Co-I / Team": "Co-I / Teàm", "Research": "Gién-kiù", "Impact": "Community Impâct", "Teaching": "Kâ-tshêh", "Graduate": "Graduatê", "Undergraduate": "Undergraduatê", "CUHK": "CUHK", "Regensburg": "Regensburg", "2022 & Earlier": "2022 kap Í-tsuín", "Plenary & Invited": "Plenarỳ & Invitêd", "Poster": "Postèr", "Plenary": "Plenarỳ", "Invited": "Invitêd", "Conference": "Conferencê", "Media": "Medià" }
+      "zh-Hant": { "All": "全部", "Q1": "Q1 頂尖期刊", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "專著", "Book Chapter": "書章", "Conference Paper": "會議論文", "Book Review": "書評", "Editorial": "編者按", "Other": "其他", "Peer-Reviewed": "同行評審", "Newest": "最新優先", "Top Quartile": "頂級分區優先", "External": "外部資助", "Internal": "校內資助", "PI / CUHK Lead": "主持／中大負責", "Co-I / Team": "合作參與", "Research": "研究", "Impact": "知識轉移", "Teaching": "教學創新", "Graduate": "研究生", "Undergraduate": "本科生", "CUHK": "香港中文大學", "Regensburg": "雷根斯堡大學", "2022 & Earlier": "2022 及以前", "Plenary & Invited": "大會及特邀演講", "Poster": "海報報告", "Plenary": "大會演講", "Invited": "特邀演講", "Conference": "學術會議", "Media": "媒體專訪" },
+      "zh-Hans": { "All": "全部", "Q1": "Q1 顶尖期刊", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "专著", "Book Chapter": "书章", "Conference Paper": "会议论文", "Book Review": "书评", "Editorial": "编者按", "Other": "其他", "Peer-Reviewed": "同行评审", "Newest": "最新优先", "Top Quartile": "顶级分区优先", "External": "外部资助", "Internal": "校内资助", "PI / CUHK Lead": "主持／港中大负责", "Co-I / Team": "合作参与", "Research": "研究", "Impact": "知识转移", "Teaching": "教学创新", "Graduate": "研究生", "Undergraduate": "本科生", "CUHK": "香港中文大学", "Regensburg": "雷根斯堡大学", "2022 & Earlier": "2022 及以前", "Plenary & Invited": "大会及特邀演讲", "Poster": "海报报告", "Plenary": "大会演讲", "Invited": "特邀演讲", "Conference": "学术会议", "Media": "媒体专访" },
+      yue: { "All": "全部", "Q1": "Q1 頂尖期刊", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "專著", "Book Chapter": "書章", "Conference Paper": "會議論文", "Book Review": "書評", "Editorial": "編者按", "Other": "其他", "Peer-Reviewed": "同行評審", "Newest": "最新優先", "Top Quartile": "頂級分區優先", "External": "校外資助", "Internal": "校內資助", "PI / CUHK Lead": "PI／中大主導", "Co-I / Team": "合作團隊", "Research": "研究", "Impact": "知識轉移", "Teaching": "教學創新", "Graduate": "研究生", "Undergraduate": "本科生", "CUHK": "中大", "Regensburg": "雷根斯堡大學", "2022 & Earlier": "2022 及以前", "Plenary & Invited": "大會同特邀演講", "Poster": "海報報告", "Plenary": "大會演講", "Invited": "特邀演講", "Conference": "學術會議", "Media": "媒體訪問" },
+      lnu: { "All": "Ló'ng-tsò'ng", "Q1": "Q1 Top Journâls", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "Tshêh (Boôk)", "Book Chapter": "Book Chaptèr", "Conference Paper": "Conference Papèr", "Book Review": "Book Revièw", "Editorial": "Editoriàl", "Other": "Kî-thā", "Peer-Reviewed": "Peer-Reviewêd", "Newest": "Té Sīn", "Top Quartile": "Top Quartilè", "External": "Externàl", "Internal": "Internàl", "PI / CUHK Lead": "PI / CUHK Leâd", "Co-I / Team": "Co-I / Teàm", "Research": "Gién-kiù", "Impact": "Community Impâct", "Teaching": "Kâ-tshêh", "Graduate": "Graduatê", "Undergraduate": "Undergraduatê", "CUHK": "CUHK", "Regensburg": "Regensburg", "2022 & Earlier": "2022 kap Í-tsuín", "Plenary & Invited": "Plenarỳ & Invitêd", "Poster": "Postèr", "Plenary": "Plenarỳ", "Invited": "Invitêd", "Conference": "Conferencê", "Media": "Medià" },
+      fil: { "All": "Lahat", "Q1": "Q1 Top Journals", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "Monograph", "Book Chapter": "Kabanata ng Aklat", "Conference Paper": "Conference Paper", "Book Review": "Rebyu ng Aklat", "Editorial": "Editoryal", "Other": "Iba pa", "Peer-Reviewed": "Peer-Reviewed", "Newest": "Pinakabago", "Top Quartile": "Pinakamataas na Quartile", "External": "External", "Internal": "Internal", "PI / CUHK Lead": "PI / CUHK Lead", "Co-I / Team": "Co-I / Team", "Research": "Pananaliksik", "Impact": "Epekto sa Komunidad", "Teaching": "Pagtuturo", "Graduate": "Graduate", "Undergraduate": "Undergraduate", "CUHK": "CUHK", "Regensburg": "Regensburg", "2022 & Earlier": "2022 at Mas Maaga", "Plenary & Invited": "Plenary at Imbitado", "Poster": "Poster", "Plenary": "Plenary", "Invited": "Imbitado", "Conference": "Kumperensya", "Media": "Media" }
     };
     function FL(key) { return (FILTER_ZH[state.lang] && FILTER_ZH[state.lang][key]) || (key === "Q1" ? "Q1 Top Journals" : key); }
     // Complete archive of all 111 talks (2015–2026; managed via Wix CMS Content Manager)
@@ -1032,7 +1125,7 @@
       network: { collaboratorCount: 34, workCount: 55, countries: ["Hong Kong", "Philippines", "USA", "Germany", "Singapore", "UK", "China", "Australia"], collaborators: [] }
     };
 
-    // TRILINGUAL DICTIONARY: EN (default) -> 繁體中文 (zh-Hant) -> 简体中文 (zh-Hans)
+    // SIX-LANGUAGE DICTIONARY: EN (default) -> 繁體中文 (zh-Hant) -> 简体中文 (zh-Hans) -> 香港粵語 (yue) -> Lánnang-uè (lnu) -> Modern Filipino (fil)
     // Strictly preserves Wilkinson Daniel Wong Gonzales, English publication titles & reference names in English!
     const I18N = {
       en: {
@@ -1157,6 +1250,53 @@
           ["03", "核对港中大与 HKPFS 时程", "提前两至三个月查阅香港中文大学研究院资格要求及 HKPFS 奖学金截止时间。"]
         ]
       },
+      yue: {
+        nav: { "/": "主頁", "/research": "研究同資助", "/metrics": "學術指標", "/tree": "學術師承", "/teaching": "教書同課程", "/talks": "講座同訪問", "/prospective-students": "收生同指導", "/appointmentbooking": "約見面", "/ethics": "研究倫理", "/recommendations": "推薦信系統" },
+        affRole: "應用英語語言學助理教授",
+        affOrg: "香港中文大學（中大）· wdwgonzales.com",
+        bio: "我係一個語言學家，依家喺香港中文大學英文系做應用英語語言學助理教授。我嘅 research 主要睇語言喺多語社會入面點樣變異、演變同埋互相影響，特別係關注語言接觸、語言變化同埋應用語言學。我想了解唔同社群喺唔同場合點樣用語言，同埋呢啲轉變背後反映緊乜嘢社會現象同身份認同。",
+        stepped: { "/research": ["研究 /", "同資助"], "/metrics": ["學術 /", "指標"], "/tree": ["學術 /", "師承"], "/teaching": ["教書 /", "同課程"], "/talks": ["講座 /", "同訪問"], "/prospective-students": ["收生 /", "同指導"], "/appointmentbooking": ["約時間 /", "見面"], "/ethics": ["研究 /", "倫理"], "/recommendations": ["推薦信 /", "申請系統"] },
+        resTabs: ["學術著作", "獲批嘅 grant"],
+        resIntroPubs: "呢度收錄晒我經過同行評審嘅期刊 paper、編著同大學出版社專著。你可以撳下面文字雲或者 3D 網絡入面任何一個主題，嚟睇返相關議題同埋 filter 著作。",
+        resIntroGrants: "呢度淨係列出已經成功拎到嘅校外同校內競爭性 grant，用嚟支持研究、Lánnang-uè 社群知識轉移同埋教學創新。我自己做 PI／中大負責嘅直接資助，同埋跨校合作嘅團隊項目已經分得清清楚楚。",
+        pubKpis: [["Q1 頂尖期刊", "34"], ["SSCI 核心", "28"], ["WoS / Scopus", "39 / 44"], ["總發表數量", "69"]],
+        grantKpis: ["PI／中大直接資助", "拎到嘅 grant 數", "校外／校內資助", "合作團隊 grant"],
+        scopeExt: "校外資助", scopeInt: "校內資助",
+        metIntro: "互動睇晒我啲研究嘅引用增長、國際合作版圖、合著網絡同埋主要發表期刊分佈。",
+        treeIntro: "睇吓橫跨七代語言學家嘅學術師承脈絡。撳任何一位學者就可以睇佢嘅簡介同即時連結，或者喺下面揀我指導過嘅中大學生，追蹤佢哋成條學術譜系。",
+        teachIntro: "喺香港中文大學同德國雷根斯堡大學（University of Regensburg）教過嘅研究生同本科生 course，涵蓋社會語言學、世界英語、語料庫方法同埋研究設計。",
+        talksIntro: "呢度收錄咗我喺亞洲、歐洲同北美講過嘅大會演講、特邀講座、國際會議報告同媒體訪問（英文講題同合作學者姓名保留原文）。",
+        psHeading: "諗緊申請做我嘅學生？",
+        psP1: "如果你好有興趣了解語言、社會同科技點樣互相影響，好歡迎你搵我傾吓。我好鍾意同有好奇心、思想開放、想深入探討大家點樣用語言去表達身份、建立社群同理解世界嘅學生合作。",
+        psP2: "我嘅研究主要圍繞社會語言變異、多語現象，同埋日常生活同數碼空間入面嘅真實語言實踐——包括語言景觀、世界英語、語言接觸同紀錄，仲有邊緣群體、神經多樣性同感官多元社群嘅溝通。",
+        psFaqTitle: "常見問題（可以同時開幾個睇）", psExpand: "全部展開", psCollapse: "全部收埋",
+        psPillarsTitle: "指導方向同研究範疇", psStepsTitle: "寫 EMAIL 前 · 三個步驟",
+        psMentorTitle: "指導理念",
+        psMentorBody: "我哋組嘅指導方式注重合作同實證研究方法，亦都會按你嘅長遠目標去度身安排——無論你想行學術路線、做語言科技、公共政策定係社群工作都一樣幫到你。",
+        apptTitle: "想約時間傾吓？",
+        apptBody: "好歡迎你 book 個 Zoom 或者中大 in-person 見面，傾 course、研究指導或者合作都得。所有 booking 都要由我手動確認，你可以按需要揀 60 分鐘或者 30 分鐘時段。",
+        appt60: "一小時時段（60 分鐘）↗", appt30: "半小時時段（30 分鐘）↗",
+        faqs: [
+          ["我可以主動搵你做我嘅導師（supervisor）嗎？", '好歡迎你表達興趣，但所有研究生入學申請都一定要經 <a href="https://www.gs.cuhk.edu.hk" target="_blank" rel="noopener">香港中文大學研究院 ↗</a> 正式 submit。導師分配係要等正式收咗之後先會安排㗎。'],
+          ["你係咪會覆晒所有準學生嘅查詢或者研究構想？", "唔一定喎。如果封 email 睇得出冇乜心機、提議嘅題目同我嘅研究方向冇關（或者只係表面拉得上關係），又或者睇唔出你之前有了解過相關課題，我可能就唔會覆啦。<br><br>如果你想搵我，唔該先花啲時間睇吓我近期嘅論文，諗清楚你嘅諗法點樣真正同我嘅研究扣得埋，再寫一封有條理、有誠意嘅 email 或者 proposal。我好重視好奇心、批判思維同真誠——一定唔會係千篇一律嘅群發 template！"],
+          ["我可唔可以喺正式申請前，畀你睇吓份 research proposal 畀啲意見先？", "唔好意思呀，呢個就幫唔到啦。入學甄選本身就係要評估你獨立設計同表達研究計劃嘅能力；不過你可以善用網上嘅公開資源，或者問你而家嘅老師畀意見，幫自己改好份 proposal。"],
+          ["我可以唔可以直接向你申請做研究助理（RA）？", "如果你係自資，又對我依家做緊嘅研究項目有興趣，絕對歡迎一齊合作！不過如果你想搵有薪嘅 RA 職位，就淨係喺我拎到新 grant、正式出招聘公告嗰陣先會有位開放申請。"],
+          ["點樣先可以提高獲中大錄取或者同你合作嘅機會？", '一份有說服力嘅申請，要清清楚楚睇得出你嘅獨立研究能力、方法論意識，同埋你嘅題目同我專長領域（特別係社會語言學、多語研究同應用語言學）夾唔夾。表現突出嘅申請人，我都好鼓勵同時申請 <a href="https://www.gs.cuhk.edu.hk/admissions/scholarships-fees/hkpfs" target="_blank" rel="noopener">香港博士研究生獎學金計劃（HKPFS）↗</a>。'],
+          ["如果我跟過你做 RA，考 PhD 嘅機會會唔會大啲？", "喺中大，做研究助理同 PhD 收生結果係冇直接掛鉤㗎——做過 RA 唔會直接影響你份 PhD 申請過唔過。不過，你嘅熱誠、勤力同投入，的確會令你更加突出。"],
+          ["有關研究生課程嘅問題應該搵邊個問？", '如果有關於應用英語語言學（AEL）研究生課程嘅問題，唔該直接 email 聯絡課程協調人 Haerim Hwang 教授（<a href="mailto:haerimhwang@cuhk.edu.hk">haerimhwang@cuhk.edu.hk</a>）或者中大英文系（<a href="mailto:English@cuhk.edu.hk">English@cuhk.edu.hk</a>）。']
+        ],
+        pillars: [
+          ["01", "社會語言變異同變化", "睇亞洲英語同城市多語社群入面嘅語音、形態句法同語用變異規律。"],
+          ["02", "語言接觸同多語現象", "聚焦 Lánnang-uè、Hokaglish 等混合接觸語言、跨語實踐同埋社群語言紀錄。"],
+          ["03", "語料庫同量化實證方法", "結合口語、書面同數碼語料庫，用貝葉斯／混合效應模型同社會語音學做分析。"],
+          ["04", "身份認同、公平同數碼空間", "涵蓋語言景觀、性別同語言、網上話語，仲有神經多樣性同感官多元社群嘅溝通。"]
+        ],
+        steps: [
+          ["01", "先睇吓夾唔夾", "建議去「研究同資助」嗰頁睇兩三篇我近期嘅 paper，諗吓你嘅問題點樣同我現有嘅項目扣得埋。"],
+          ["02", "準備好簡單資料", "整理一份簡潔嘅 CV、非正式成績單、一頁研究構想，同埋一篇代表作（可選）。"],
+          ["03", "Check 吓中大同 HKPFS 嘅 deadline", "早兩三個月 check 清楚中大研究院嘅資格要求同 HKPFS 截止日期，預鬆啲時間。"]
+        ]
+      },
       lnu: {
         nav: { "/": "Homè", "/research": "Gién-kiù", "/metrics": "Metrîcs", "/tree": "Academic Treè", "/teaching": "Kâ-tshêh", "/talks": "Tâlks", "/prospective-students": "Sīn Hak-seūng", "/appointmentbooking": "I-iô'k", "/ethics": "Ethîcs", "/recommendations": "Recommendation Phuē" },
         affRole: "Assistant Professòr · Applied English Linguistîcs",
@@ -1202,6 +1342,53 @@
           ["01", "Sīng khuâⁿ research overlâp", "Sīng ti Gién-kiù iáh thak nng-sāⁿ phiēn tsuê-kūn e publicatiôns, khuâⁿ dî e bun-tué kap guâ e projêcts tsiûⁿ-wâ connêct."],
           ["02", "Tsún-pi brief dossièr", "Tsún-pi kán-tān e CV, unofficial transcrîpts, tsi-iáh research skêtch kap tsi-phiēn writing samplè."],
           ["03", "Chêck CUHK & HKPFS datês", "The-tsíng nng-sāⁿ ko-géh chêck ho' tshīng-tshô' CUHK Graduate Schoòl kap HKPFS deadlinês."]
+        ]
+      },
+      fil: {
+        nav: { "/": "pangunahin", "/research": "pananaliksik", "/metrics": "metrika", "/tree": "academic tree", "/teaching": "pagtuturo", "/talks": "mga panayam", "/prospective-students": "aplikanteng estudyante", "/appointmentbooking": "mag-book ng meeting", "/ethics": "etika", "/recommendations": "rekomendasyon" },
+        affRole: "Assistant Professor ng Applied English Linguistics",
+        affOrg: "The Chinese University of Hong Kong (CUHK) · wdwgonzales.com",
+        bio: "Isa akong linguist at Assistant Professor ng Applied English Linguistics sa The Chinese University of Hong Kong. Sinusuri ng aking pananaliksik kung paano nagbabago, nagkakaiba-iba, at nakikipag-ugnayan ang mga wika sa mga multilingguwal na lipunan, partikular sa language contact, pagbabago ng wika, at applied linguistics. Pinag-aaralan ko kung paano umaangkop ang mga anyo at gawi sa wika sa iba't ibang komunidad, at kung ano ang ipinapakita nito tungkol sa lipunan at identidad.",
+        stepped: { "/research": ["Pananaliksik /", "at mga Grant"], "/metrics": ["Metrika ng /", "Pananaliksik"], "/tree": ["Academic /", "Tree"], "/teaching": ["Pagtuturo /", "at mga Kurso"], "/talks": ["Mga Panayam /", "2015–26"], "/prospective-students": ["Mga Aplikanteng /", "Estudyante"], "/appointmentbooking": ["Mag-book ng /", "Appointment"], "/ethics": ["Etika sa /", "Pananaliksik"], "/recommendations": ["Mga Reference /", "Letter"] },
+        resTabs: ["Mga Publikasyon", "Mga Grant at Pondo"],
+        resIntroPubs: "Mga peer-reviewed na artikulo sa journal, edited volume, at monograph mula sa mga university press. Pumili ng anumang tema sa ibaba para makita ang mga kaugnay na paksa at i-filter ang mga publikasyon.",
+        resIntroGrants: "Mga aprubado at nakuhang external at internal competitive grant para sa pananaliksik, knowledge transfer sa komunidad ng Lánnang-uè, at inobasyon sa pagtuturo. Malinaw na nakahiwalay ang direktang pondo bilang PI / CUHK lead mula sa mga collaborative team grant.",
+        pubKpis: [["Q1 Top Journals", "34"], ["SSCI Core", "28"], ["WoS / Scopus", "39 / 44"], ["Kabuuang Publikasyon", "69"]],
+        grantKpis: ["Pondo bilang PI / CUHK", "Mga Nakuhang Grant", "External / Internal", "Co-I Team Grants"],
+        scopeExt: "External", scopeInt: "Internal",
+        metIntro: "Interactive na pangkalahatang-ideya ng paglago ng mga citation, pandaigdigang abot ng pananaliksik, network ng mga co-author, at mga pangunahing journal.",
+        treeIntro: "Tuklasin ang aking academic genealogy sa loob ng pitong dokumentadong henerasyon ng mga linguist. I-click ang sinumang iskolar para mabuksan ang kanilang profile at live na link, o pumili ng estudyante sa ibaba para masundan ang buong linya ng kanilang mentorship.",
+        teachIntro: "Mga kursong itinuro sa The Chinese University of Hong Kong at University of Regensburg sa sociolinguistics, World Englishes, corpus linguistics, at research design.",
+        talksIntro: "Mga piling plenary lecture, imbitadong panayam, refereed international conference presentation, at media feature sa Asya, Europa, at Hilagang Amerika.",
+        psHeading: "Nagbabalak ka bang maging estudyante ko?",
+        psP1: "Kung interesado kang unawain kung paano hinuhubog ng wika, lipunan, at teknolohiya ang isa't isa, ikalulugod kong marinig ang iyong mga ideya. Masaya akong nakikipagtulungan sa mga estudyanteng mausisa, bukas ang isip, at sabik na tuklasin kung paano ginagamit ng mga tao ang wika para ipahayag ang identidad, bumuo ng komunidad, at unawain ang mundo.",
+        psP2: "Nakatuon ang aking pananaliksik sa sociolinguistic variation, multilingguwalismo, at tunay na paggamit ng wika sa pang-araw-araw at digital na espasyo — kabilang ang linguistic landscapes, World Englishes, language contact at dokumentasyon, at ang komunikasyon sa mga marginalized, neurodivergent, at sensory-diverse na komunidad.",
+        psFaqTitle: "MGA MADALAS ITANONG (FAQS)", psExpand: "Buksan lahat", psCollapse: "Isara lahat",
+        psPillarsTitle: "SUPERVISION AT MGA LARANGAN NG PANANALIKSIK", psStepsTitle: "BAGO MAG-EMAIL · 3 HAKBANG",
+        psMentorTitle: "Pilosopiya sa Mentorship",
+        psMentorBody: "Ang mentorship sa aking grupo ay collaborative, nakatuon sa matibay na metodo ng pananaliksik, at nakaayon sa iyong pangmatagalang layunin — maging sa akademya, language technology, polisiya, o gawaing pangkomunidad.",
+        apptTitle: "Kailangan mo ba ng appointment?",
+        apptBody: "Maaari kang mag-book ng Zoom o in-person meeting para sa konsultasyon, supervision, o talakayan. Ang lahat ng request ay kailangang manu-manong kumpirmahin ko muna. Pumili ng 60-minuto o 30-minutong slot depende sa iyong pag-uusapan.",
+        appt60: "1-oras na slot (60 min) ↗", appt30: "30-minutong slot (30 min) ↗",
+        faqs: [
+          ["Maaari ba kitang kontakin para maging supervisor ko?", 'Welcome kang magpahayag ng interes, pero lahat ng aplikasyon para sa postgraduate study ay kailangang dumaan sa <a href="https://www.gs.cuhk.edu.hk" target="_blank" rel="noopener">CUHK Graduate School ↗</a>. Ang pagtatalaga ng supervisor ay ginagawa lamang pagkatapos matanggap sa programa.'],
+          ["Sinasagot mo ba ang lahat ng inquiry o proposal mula sa mga aplikanteng estudyante?", "Hindi palagi. Maaaring hindi ako makasagot sa mga email na halatang minadali, nagmumungkahi ng mga paksang walang kinalaman (o mababaw lang ang koneksyon) sa aking mga larangan ng pananaliksik, o walang ipinapakitang paunang pagbabasa tungkol sa mga ito.<br><br>Kung mag-e-email ka, maglaan sana ng oras para basahin ang aking mga kamakailang publikasyon, pag-isipan kung paano talaga kumokonekta ang iyong mga ideya sa mga ito, at magsulat ng malinaw at pinag-isipang email o proposal. Pinahahalagahan ko ang pagiging mausisa, kritikal na pag-iisip, at sinseridad — hindi ang mga generic na aplikasyon!"],
+          ["Maaari ka bang magbigay ng feedback sa aking research proposal bago ako mag-apply?", "Sa kasamaang-palad, hindi. Sinusuri ng proseso ng aplikasyon ang iyong sariling kakayahan na magdisenyo at maglahad ng malinaw na plano sa pananaliksik. Gayunpaman, maaari kang gumamit ng mga pampublikong sanggunian at humingi ng feedback mula sa iyong kasalukuyang mga mentor para mas mapaganda ang iyong proposal."],
+          ["Maaari ba akong mag-apply nang direkta sa iyo bilang research assistant?", "Kung self-financing ka at interesado kang makilahok sa mga proyektong tugma sa aking kasalukuyang research agenda, oo — welcome ang ganitong kolaborasyon. Pero kung naghahanap ka ng may bayad na posisyon bilang research assistant, tandaan na bukas lamang ito sa pamamagitan ng pormal na recruitment call na inaanunsyo ko kapag may nakalaang pondo."],
+          ["Paano ko mapapataas ang tsansa kong matanggap o makatrabaho ka?", 'Ang matibay na aplikasyon ay malinaw na nagpapakita ng iyong kakayahang magsaliksik nang nakapag-iisa, pag-unawa sa mga metodo, at pagkakatugma sa aking mga larangan — lalo na sa sociolinguistics, multilingguwalismo, at applied linguistics. Hinihikayat din ang mga natatanging aplikante na mag-apply para sa <a href="https://www.gs.cuhk.edu.hk/admissions/scholarships-fees/hkpfs" target="_blank" rel="noopener">Hong Kong PhD Fellowship Scheme (HKPFS) ↗</a>.'],
+          ["Mas tataas ba ang tsansa kong matanggap sa PhD kung magiging research assistant mo ako?", "Hindi nakakonekta ang pagiging research assistant sa resulta ng PhD admission sa CUHK — hindi nakakaapekto ang pagiging assistant sa pagtanggap ng iyong PhD application. Gayunpaman, ang dedikasyon, kasipagan, at tunay na interes ay makakatulong para mapansin ang iyong aplikasyon."],
+          ["Sino ang dapat kong kontakin para sa mga tanong tungkol sa programa?", 'Para sa mga tanong tungkol sa Applied English Linguistics postgraduate program, mangyaring makipag-ugnayan kay Prof. Haerim Hwang (AEL Postgraduate Coordinator, <a href="mailto:haerimhwang@cuhk.edu.hk">haerimhwang@cuhk.edu.hk</a>) o mag-email sa <a href="mailto:English@cuhk.edu.hk">English@cuhk.edu.hk</a>.']
+        ],
+        pillars: [
+          ["01", "Sociolinguistic Variation at Pagbabago", "Pagbabagong ponetiko, morposintaktiko, at pragmatiko sa mga Asian Englishes at mga multilingguwal na komunidad sa lungsod."],
+          ["02", "Language Contact at Multilingguwalismo", "Mga hybrid contact language tulad ng Lánnang-uè at Hokaglish, translanguaging, at dokumentasyon ng wika sa komunidad."],
+          ["03", "Corpus at Quantitative Methods", "Mga pasalitang, pasulat, at digital na corpus na sinamahan ng Bayesian / mixed-effects modeling at acoustic sociophonetics."],
+          ["04", "Identidad, Equity, at Digital Spaces", "Linguistic landscapes, kasarian at wika, diskurso online, at komunikasyon sa mga neurodivergent at sensory-diverse na komunidad."]
+        ],
+        steps: [
+          ["01", "Suriin ang pagkakatugma", "Magbasa ng dalawa hanggang tatlong kamakailang publikasyon sa pahina ng Pananaliksik para makita kung paano kumokonekta ang iyong paksa sa mga kasalukuyang proyekto."],
+          ["02", "Maghanda ng maikling dossier", "Ihanda ang maikling CV, unofficial transcript, 1-pahinang research sketch, at opsyonal na academic writing sample."],
+          ["03", "Tingnan ang petsa ng CUHK at HKPFS", "Suriin nang maaga ang mga requirement ng Graduate School at deadline ng Hong Kong PhD Fellowship — mainam kung 2–3 buwan bago ang deadline."]
         ]
       }
     };
@@ -1659,9 +1846,13 @@
         filtered.sort((a, b) => (Number(b.year) - Number(a.year)) || (a.rank - b.rank));
       }
       const shown = (state.pubShowAll || q || state.wcFilter || state.pubIdxFilter !== "All") ? filtered : filtered.slice(0, 18);
-      const isTC = state.lang === "zh-Hant", isSC = state.lang === "zh-Hans";
-      const searchPh = isTC ? "搜尋論文標題、期刊或年份..." : (isSC ? "搜索论文标题、期刊或年份..." : "Search publications, journals, years...");
-      const showAllLbl = isTC ? `顯示全部 ${filtered.length} 篇已發表著作 ↓` : (isSC ? `显示全部 ${filtered.length} 篇已发表著作 ↓` : `Show all ${filtered.length} publications ↓`);
+      const L = state.lang;
+      const searchPh = L === "zh-Hant" ? "搜尋論文標題、期刊或年份..." : (L === "zh-Hans" ? "搜索论文标题、期刊或年份..." : (L === "yue" ? "搵 paper 標題、期刊或者年份..." : (L === "fil" ? "Maghanap ng publikasyon, journal, o taon..." : (L === "lnu" ? "Tshê publicatiôns, journâls, nî..." : "Search publications, journals, years..."))));
+      const showAllLbl = L === "zh-Hant" ? `顯示全部 ${filtered.length} 篇已發表著作 ↓` : (L === "zh-Hans" ? `显示全部 ${filtered.length} 篇已发表著作 ↓` : (L === "yue" ? `睇晒全部 ${filtered.length} 篇已發表著作 ↓` : (L === "fil" ? `Ipakita lahat ng ${filtered.length} publikasyon ↓` : (L === "lnu" ? `Khuâⁿ ló'ng-tsò'ng ${filtered.length} publicatiôns ↓` : `Show all ${filtered.length} publications ↓`))));
+      const wcFilteredLbl = L === "yue" ? `已按「${state.wcFilter}」篩選（${filtered.length} 篇）— ` : (L === "fil" ? `NAKA-FILTER SA "${state.wcFilter}" (${filtered.length}) — ` : (L === "zh-Hant" ? `已按「${state.wcFilter}」篩選（${filtered.length}）— ` : (L === "zh-Hans" ? `已按「${state.wcFilter}」筛选（${filtered.length}）— ` : `FILTERED BY "${state.wcFilter}" (${filtered.length}) — `)));
+      const wcResetLbl = L === "yue" || L === "zh-Hant" ? "重設" : (L === "zh-Hans" ? "重置" : (L === "fil" ? "I-RESET" : "RESET"));
+      const pubFootLbl = L === "yue" ? `顯示緊 ${shown.length}／${filtered.length} 篇已發表著作 · 完整列表請去 ` : (L === "fil" ? `Ipinapakita ang ${shown.length} sa ${filtered.length} publikasyon · Buong profile sa ` : (L === "zh-Hant" ? `顯示 ${shown.length}／${filtered.length} 篇已發表著作 · 完整列表見 ` : (L === "zh-Hans" ? `显示 ${shown.length}／${filtered.length} 篇已发表著作 · 完整列表见 ` : `Showing ${shown.length} of ${filtered.length} published works · Full profile on `)));
+      const pubKindBadge = (val) => (val === "Q1" || val === "Q2") ? val : ((FILTER_ZH[L] && FILTER_ZH[L][val]) || val);
       box.innerHTML = `
         <div class="pub-idx-strip">
           ${t.pubKpis.map(([lbl, val]) => `<div class="grant-kpi"><div class="grant-kpi-lbl">${lbl}</div><div class="grant-kpi-val">${val}</div></div>`).join("")}
@@ -1676,14 +1867,14 @@
             <button class="fpill ${state.pubSort === 'quartile' ? 'act' : ''}" onclick="setPubSort('quartile')">${FL('Top Quartile')}</button>
           </div>
         </div>
-        ${state.wcFilter ? `<div class="tiny-meta" style="margin-bottom:8px;">FILTERED BY "${state.wcFilter}" (${filtered.length}) — <span style="text-decoration:underline;cursor:pointer;" onclick="state.wcFilter=null;renderPubList();const wcf=document.getElementById('wc-iframe');if(wcf&&wcf.contentWindow)wcf.contentWindow.postMessage({type:'clearSelection'},'*');">RESET</span></div>` : ''}
+        ${state.wcFilter ? `<div class="tiny-meta" style="margin-bottom:8px;">${wcFilteredLbl}<span style="text-decoration:underline;cursor:pointer;" onclick="state.wcFilter=null;renderPubList();const wcf=document.getElementById('wc-iframe');if(wcf&&wcf.contentWindow)wcf.contentWindow.postMessage({type:'clearSelection'},'*');">${wcResetLbl}</span></div>` : ''}
         ${shown.map(p => `
           <a class="pub-row" href="${p.doi}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;align-items:flex-start;">
             <span class="row-year" style="padding-top:2px;">${p.year}</span>
             <div style="flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word;">
               <div class="row-title" style="font-weight:500;font-size:13.2px;line-height:1.48;">${p.citation}</div>
               <div class="pub-tags-row">
-                <span class="j-badge ${p.q === 'Q1' ? 'q1' : (p.kind === 'Monograph' ? 'mono-book' : '')}">${p.q}</span>
+                <span class="j-badge ${p.q === 'Q1' ? 'q1' : (p.kind === 'Monograph' ? 'mono-book' : '')}">${pubKindBadge(p.q)}</span>
                 ${(p.idx || []).map(b => `<span class="j-badge">${b}</span>`).join("")}
               </div>
             </div>
@@ -1696,7 +1887,7 @@
           </div>
         ` : ''}
         <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding-top:12px;font-size:11.5px;color:#555;">
-          <span>Showing ${shown.length} of ${filtered.length} published works · Full profile on <a href="https://scholar.google.com/citations?user=VZFHIkAAAAAJ&hl=en" target="_blank" rel="noopener" style="color:#0a0a0a;font-weight:600;">Google Scholar ↗</a></span>
+          <span>${pubFootLbl}<a href="https://scholar.google.com/citations?user=VZFHIkAAAAAJ&hl=en" target="_blank" rel="noopener" style="color:#0a0a0a;font-weight:600;">Google Scholar ↗</a></span>
           <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;">Q1 · SSCI · AHCI · ESCI · SCOPUS</span>
         </div>
       `;
@@ -1791,9 +1982,12 @@
 
     function renderSubBody(slug) {
       const t = T();
+      const L = state.lang;
+      const langParam = encodeURIComponent(L);
       if (slug === "/research") {
         const gFilters = ["All", "External", "Internal", "PI / CUHK Lead", "Co-I / Team", "Research", "Impact", "Teaching"];
-        const gList = GRANTS.filter(g => {
+        const gIndexed = GRANTS.map((g, idx) => ({ ...g, _idx: idx }));
+        const gList = gIndexed.filter(g => {
           if (state.grantFilter === "All") return true;
           if (state.grantFilter === "External" || state.grantFilter === "Internal") return g.scope === state.grantFilter;
           if (state.grantFilter === "PI / CUHK Lead") return g.roleType === "PI" || g.roleType === "CUHK_LEAD";
@@ -1807,6 +2001,8 @@
         const coiSum = GRANTS.filter(g => g.roleType === "COI").reduce((s, g) => s + (g.hkd || 0), 0);
         const piLabel = "HK$ " + (piSum / 1e6).toFixed(2) + "M+";
         const coiLabel = coiCnt + " (HK$ " + (coiSum / 1e6).toFixed(2) + "M)";
+        const gI18n = GRANTS_I18N[L] || null;
+        const grantCntLbl = L === "yue" ? `${gList.length} 項已獲批嘅 GRANT` : (L === "fil" ? `${gList.length} NA APRUBADONG GRANT` : (L === "zh-Hant" ? `${gList.length} 項獲批資助` : (L === "zh-Hans" ? `${gList.length} 项获批资助` : (L === "lnu" ? `${gList.length} AWARDED GRÂNTS` : `${gList.length} AWARDED GRANT${gList.length === 1 ? '' : 'S'}`))));
         return `
           <div class="sub-tabs" role="tablist" aria-label="Research sections">
             <button class="sub-tab ${state.resTab === 'pubs' ? 'act' : ''}" onclick="setResTab('pubs')"><span class="n">01</span>${t.resTabs[0]}</button>
@@ -1815,7 +2011,7 @@
           ${state.resTab === "pubs" ? `
             <p class="sub-intro">${t.resIntroPubs}</p>
             <div class="embed-shell">
-              <iframe id="wc-iframe" class="embed-iframe" src="revised_embeds/01_wordcloud_revised.html" style="height:415px;" onload="syncEmbedLang(this)"></iframe>
+              <iframe id="wc-iframe" class="embed-iframe" src="revised_embeds/01_wordcloud_revised.html?lang=${langParam}" style="height:415px;" onload="syncEmbedLang(this)"></iframe>
             </div>
             <div id="pub-list-box"></div>
           ` : `
@@ -1830,31 +2026,37 @@
               <div class="filter-pills">
                 ${gFilters.map(f => `<button class="fpill ${state.grantFilter === f ? 'act' : ''}" onclick="setGrantFilter('${f}')">${FL(f)}${f === 'All' ? ' (' + GRANTS.length + ')' : ''}</button>`).join("")}
               </div>
-              <span class="tiny-meta">${gList.length} AWARDED GRANT${gList.length === 1 ? '' : 'S'}</span>
+              <span class="tiny-meta">${grantCntLbl}</span>
             </div>
             <div class="grant-grid">
-              ${gList.map(g => `
+              ${gList.map(g => {
+                const gi = gI18n && gI18n.items[g._idx];
+                const dModel = gi ? gi[0] : g.model;
+                const dNote = gi ? gi[1] : g.note;
+                const dLoc = (gI18n && gI18n.loc[g.location]) || g.location;
+                const dAmt = (g.amount === "Visiting Fellowship" && gI18n) ? gI18n.visitingAmt : g.amount;
+                return `
                 <article class="grant-card">
                   <div style="display:flex;flex-direction:column;gap:8px;">
                     <div class="grant-meta-top">
                       <div class="grant-badges">
                         <span class="g-scope ${g.scope === 'External' ? 'ext' : 'int'}">${g.scope === 'External' ? t.scopeExt : t.scopeInt}</span>
-                        <span class="g-model">${g.model}</span>
+                        <span class="g-model">${dModel}</span>
                       </div>
                     </div>
                     <div>
-                      <div class="grant-amt">${g.amount}</div>
-                      <div class="grant-amt-note">${g.note}</div>
+                      <div class="grant-amt">${dAmt}</div>
+                      <div class="grant-amt-note">${dNote}</div>
                     </div>
                     <div class="grant-scheme">${g.scheme}</div>
                     <div class="grant-proj">${g.title}</div>
                   </div>
                   <div class="grant-foot">
-                    <span>${g.location}</span>
+                    <span>${dLoc}</span>
                     <span>${g.period}</span>
                   </div>
-                </article>
-              `).join("")}
+                </article>`;
+              }).join("")}
             </div>
           `}
         `;
@@ -1863,7 +2065,7 @@
         return `
           <p class="sub-intro">${t.metIntro}</p>
           <div class="embed-shell">
-            <iframe id="metrics-iframe" class="embed-iframe" src="revised_embeds/02_metrics_revised.html" style="height:860px;" onload="syncEmbedLang(this)"></iframe>
+            <iframe id="metrics-iframe" class="embed-iframe" src="revised_embeds/02_metrics_revised.html?lang=${langParam}" style="height:860px;" onload="syncEmbedLang(this)"></iframe>
           </div>
         `;
       }
@@ -1871,21 +2073,21 @@
         return `
           <p class="sub-intro">${t.treeIntro}</p>
           <div class="embed-shell">
-            <iframe id="tree-iframe" class="embed-iframe" src="revised_embeds/03_tree_revised.html" style="height:680px;" onload="syncEmbedLang(this)"></iframe>
+            <iframe id="tree-iframe" class="embed-iframe" src="revised_embeds/03_tree_revised.html?lang=${langParam}" style="height:680px;" onload="syncEmbedLang(this)"></iframe>
           </div>
         `;
       }
       if (slug === "/ethics") {
         return `
           <div class="embed-shell">
-            <iframe id="ethics-iframe" class="embed-iframe" src="revised_embeds/04_ethics_revised.html" style="height:980px;" onload="syncEmbedLang(this)"></iframe>
+            <iframe id="ethics-iframe" class="embed-iframe" src="revised_embeds/04_ethics_revised.html?lang=${langParam}" style="height:980px;" onload="syncEmbedLang(this)"></iframe>
           </div>
         `;
       }
       if (slug === "/recommendations") {
         return `
           <div class="embed-shell">
-            <iframe id="recs-iframe" class="embed-iframe" src="revised_embeds/05_recommendations_revised.html" style="height:1260px;" onload="syncEmbedLang(this)"></iframe>
+            <iframe id="recs-iframe" class="embed-iframe" src="revised_embeds/05_recommendations_revised.html?lang=${langParam}" style="height:1260px;" onload="syncEmbedLang(this)"></iframe>
           </div>
         `;
       }
@@ -1897,13 +2099,14 @@
           if (state.teachFilter === "CUHK") return inst === "CUHK";
           return inst.includes("Regensburg");
         });
+        const teachCntLbl = L === "zh-Hant" ? `${list.length} 門課程` : (L === "zh-Hans" ? `${list.length} 门课程` : (L === "yue" ? `${list.length} 個課程` : (L === "fil" ? `${list.length} NA KURSO` : (L === "lnu" ? `${list.length} CLASSÊS` : `${list.length} ${list.length === 1 ? 'COURSE' : 'COURSES'}`))));
         return `
           <p class="sub-intro">${t.teachIntro}</p>
           <div class="filter-strip">
             <div class="filter-pills">
               ${filters.map(f => `<button class="fpill ${state.teachFilter === f ? 'act' : ''}" onclick="setTeachFilter('${f}')">${FL(f)}${f === 'All' ? ' (' + COURSES.length + ')' : ''}</button>`).join("")}
             </div>
-            <span class="tiny-meta">${list.length} ${state.lang === 'zh-Hant' ? '門課程' : (state.lang === 'zh-Hans' ? '门课程' : (list.length === 1 ? 'COURSE' : 'COURSES'))}</span>
+            <span class="tiny-meta">${teachCntLbl}</span>
           </div>
           <div class="course-grid">
             ${list.map(([code, term, inst, lvl, title, desc]) => {
@@ -1947,19 +2150,23 @@
           return (title + " " + (authors || "") + " " + (venue || "") + " " + yr + " " + kind).toLowerCase().includes(q);
         });
         const shown = (state.talkShowAll || q || state.talkFilter !== "All") ? list : list.slice(0, 18);
+        const talkSearchPh = L === "yue" ? "搵講座、地點或者城市..." : (L === "fil" ? "Maghanap ng panayam, lugar, o lungsod..." : (L === "zh-Hant" ? "搜尋演講、地點或城市..." : (L === "zh-Hans" ? "搜索演讲、地点或城市..." : (L === "lnu" ? "Tshê tâlks, venuês, citiês..." : "Search talks, venues, cities..."))));
+        const talkCountLbl = L === "yue" ? `顯示緊 ${shown.length}／${list.length} 場講座同媒體訪問 · 完整記錄（2015–2026）` : (L === "fil" ? `IPINAPAKITA ANG ${shown.length} SA ${list.length} PANAYAM AT MEDIA · BUONG ARKIBO (2015–2026)` : (L === "zh-Hant" ? `顯示 ${shown.length}／${list.length} 場演講與媒體專訪 · 完整存檔（2015–2026）` : (L === "zh-Hans" ? `显示 ${shown.length}／${list.length} 场演讲与媒体专访 · 完整存档（2015–2026）` : (L === "lnu" ? `SHOWÌNG ${shown.length} / ${list.length} TÂLKS & MEDIÀ (2015–2026)` : `SHOWING ${shown.length} OF ${list.length} TALKS &amp; MEDIA · FULL ARCHIVE (2015–2026)`))));
+        const talkShowAllLbl = L === "yue" ? `睇晒全部 ${list.length} 場講座同媒體訪問（2015–2026）↓` : (L === "fil" ? `Ipakita lahat ng ${list.length} panayam at media (2015–2026) ↓` : (L === "zh-Hant" ? `顯示全部 ${list.length} 場演講與媒體專訪（2015–2026）↓` : (L === "zh-Hans" ? `显示全部 ${list.length} 场演讲与媒体专访（2015–2026）↓` : (L === "lnu" ? `Khuâⁿ ló'ng-tsò'ng ${list.length} tâlks & medià (2015–2026) ↓` : `Show all ${list.length} talks &amp; media (2015–2026) ↓`))));
+        const linkLbl = (L === "yue" || L === "zh-Hant") ? "連結 ↗" : (L === "zh-Hans" ? "链接 ↗" : "Link ↗");
         return `
           <p class="sub-intro">${t.talksIntro}</p>
           <div class="filter-strip" style="gap:10px 14px;">
             <div class="filter-pills">
               ${filters.map(f => `<button class="fpill ${state.talkFilter === f ? 'act' : ''}" onclick="setTalkFilter('${f}')">${FL(f)}${f === 'All' ? ' (' + TALKS.length + ')' : ''}</button>`).join("")}
             </div>
-            <input type="search" value="${(state.talkQuery || '').replace(/"/g, '&quot;')}" oninput="setTalkQuery(this.value)" placeholder="Search talks, venues, cities..." style="border:none;border-bottom:1px solid rgba(10,10,10,0.22);background:transparent;font-family:var(--sans);font-size:12.5px;padding:5px 2px;width:210px;outline:none;color:#0a0a0a;" />
+            <input type="search" value="${(state.talkQuery || '').replace(/"/g, '&quot;')}" oninput="setTalkQuery(this.value)" placeholder="${talkSearchPh}" style="border:none;border-bottom:1px solid rgba(10,10,10,0.22);background:transparent;font-family:var(--sans);font-size:12.5px;padding:5px 2px;width:210px;outline:none;color:#0a0a0a;" />
           </div>
-          <div class="tiny-meta" style="margin:-8px 0 10px;">SHOWING ${shown.length} OF ${list.length} TALKS &amp; MEDIA · FULL ARCHIVE (2015–2026)</div>
+          <div class="tiny-meta" style="margin:-8px 0 10px;">${talkCountLbl}</div>
           <div>
             ${shown.map(([yr, kind, title, authors, venue, url]) => {
               const showAuthors = authors && authors !== "Wilkinson Daniel Wong Gonzales";
-              const tagEl = url ? `<a href="${url}" target="_blank" rel="noopener" class="chip-sm" style="margin-left:6px;text-decoration:none;">Link ↗</a>` : "";
+              const tagEl = url ? `<a href="${url}" target="_blank" rel="noopener" class="chip-sm" style="margin-left:6px;text-decoration:none;">${linkLbl}</a>` : "";
               return `
               <div class="pub-row" style="align-items:flex-start;padding:14px 16px;cursor:default;">
                 <span class="row-year" style="width:52px;padding-top:2px;">${yr}</span>
@@ -1973,17 +2180,16 @@
                 </div>
               </div>`;
             }).join("")}
-            ${!state.talkShowAll && !q && state.talkFilter === "All" && list.length > 18 ? `<button class="show-all-btn" onclick="state.talkShowAll=true;updatePage();">Show all ${list.length} talks &amp; media (2015–2026) ↓</button>` : ""}
+            ${!state.talkShowAll && !q && state.talkFilter === "All" && list.length > 18 ? `<button class="show-all-btn" onclick="state.talkShowAll=true;updatePage();">${talkShowAllLbl}</button>` : ""}
           </div>
         `;
       }
       if (slug === "/prospective-students") {
         const faqs = t.faqs;
         const allOpen = state.openFaqs.size === faqs.length;
-        const isTC = state.lang === "zh-Hant", isSC = state.lang === "zh-Hans", isLnu = state.lang === "lnu";
-        const gsBtn = isTC ? "香港中文大學研究院 ↗" : (isSC ? "香港中文大学研究院 ↗" : (isLnu ? "CUHK Graduate Schoòl ↗" : "CUHK Graduate School ↗"));
-        const hkBtn = isTC ? "香港博士獎學金計劃 (HKPFS) ↗" : (isSC ? "香港博士奖学金计划 (HKPFS) ↗" : (isLnu ? "HKPFS Fellowshîp ↗" : "HKPFS Fellowship ↗"));
-        const stepPfx = isTC ? "步驟 " : (isSC ? "步骤 " : (isLnu ? "STÊP " : "STEP "));
+        const gsBtn = L === "zh-Hant" ? "香港中文大學研究院 ↗" : (L === "zh-Hans" ? "香港中文大学研究院 ↗" : (L === "yue" ? "中大研究院（Graduate School）↗" : (L === "lnu" ? "CUHK Graduate Schoòl ↗" : "CUHK Graduate School ↗")));
+        const hkBtn = L === "zh-Hant" ? "香港博士獎學金計劃 (HKPFS) ↗" : (L === "zh-Hans" ? "香港博士奖学金计划 (HKPFS) ↗" : (L === "yue" ? "香港博士獎學金計劃（HKPFS）↗" : (L === "lnu" ? "HKPFS Fellowshîp ↗" : "HKPFS Fellowship ↗")));
+        const stepPfx = (L === "zh-Hant" || L === "yue") ? "步驟 " : (L === "zh-Hans" ? "步骤 " : (L === "fil" ? "HAKBANG " : (L === "lnu" ? "STÊP " : "STEP ")));
         return `
           <div class="two-col-grid">
             <div style="display:flex;flex-direction:column;gap:14px;">
@@ -2047,59 +2253,107 @@
           </div>
         `;
       }
-      const isTC = state.lang === "zh-Hant", isSC = state.lang === "zh-Hans", isLnu = state.lang === "lnu";
       const hktStr = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Hong_Kong", hour: "2-digit", minute: "2-digit", hour12: false });
       const locStr = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
       let locTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
-      if (isTC || isSC) {
+      if (L === "zh-Hant" || L === "zh-Hans" || L === "yue") {
         try {
-          const parts = new Intl.DateTimeFormat(isTC ? "zh-Hant" : "zh-Hans", { timeZoneName: "long" }).formatToParts(new Date());
+          const intlLoc = L === "yue" ? "zh-Hant-HK" : L;
+          const parts = new Intl.DateTimeFormat(intlLoc, { timeZoneName: "long" }).formatToParts(new Date());
           const tzPart = parts.find(p => p.type === "timeZoneName");
           if (tzPart && tzPart.value) locTz = tzPart.value;
         } catch (_) {}
       }
-      const c30Title = isTC ? "半小時簡短諮詢" : (isSC ? "半小时简短咨询" : (isLnu ? "Puâⁿ Tiám-tsīng Meetìng" : "Focused Consultation"));
-      const c30Desc = isTC ? "適合課程提問、研究進度簡短跟進、研究倫理或推薦信事宜，以及初次學術交流。" : (isSC ? "适合课程提问、研究进度简短跟进、研究伦理或推荐信事宜，以及初次学术交流。" : (isLnu ? "Hô para class bun-tué, quick research check-ìn, ethîcs o recommendation phuē, kap first introductiòn." : "Ideal for course questions, quick research check-ins, ethics or recommendation queries, and initial introductions."));
-      const c60Title = isTC ? "一小時深度指導與討論" : (isSC ? "一小时深度指导与讨论" : (isLnu ? "Tsi Tiám-tsīng Supervisiòn & Gién-kiù" : "In-Depth Supervision & Research"));
-      const c60Desc = isTC ? "適合 MPhil／PhD 論文指導、手稿與數據分析討論、項目規劃或跨校研究合作。" : (isSC ? "适合 MPhil／PhD 论文指导、手稿与数据分析讨论、项目规划或跨校研究合作。" : (isLnu ? "Hô para MPhil/PhD thesis supervisiòn, manuscript feedbâck, data & methods revièw, o research collaboratiòn." : "Designed for MPhil/PhD thesis supervision, manuscript feedback, data & methods review, or research collaboration."));
-      const notes = isTC ? [
-        ["01 · 會面形式", "Zoom 線上或中大面談", "面談地點為香港中文大學馮景禧樓英文系；線上會議確認後自動附上 Zoom 連結。"],
-        ["02 · 手動確認", "提前 1–2 個工作天預約", "所有預約均須由本人手動審核確認，確認後將透過電郵發送行事曆邀請。"],
-        ["03 · 會前準備", "附上簡短議程", "請於預約備註中以兩三句簡述討論主題，並於會前發送相關文稿或資料。"]
-      ] : (isSC ? [
-        ["01 · 会面形式", "Zoom 线上或港中大面谈", "面谈地点为香港中文大学冯景禧楼英文系；线上会议确认后自动附上 Zoom 链接。"],
-        ["02 · 手动确认", "提前 1–2 个工作日预约", "所有预约均须由本人手动审核确认，确认后将通过邮件发送日历邀请。"],
-        ["03 · 会前准备", "附上简短议程", "请在预约备注中以两三句简述讨论主题，并于会前发送相关文稿或资料。"]
-      ] : (isLnu ? [
-        ["01 · Formât", "Zoom o In-Persòn (CUHK)", "In-persòn ti Fung King Hey Buildìng, Dept. of Englîsh, CUHK; Zoom lînk ē hù ti confirmation emaìl."],
-        ["02 · Confirmatiòn", "Manual Revièw (1–2 Dâys)", "Ló'ng-tsò'ng e i-iô'k lóng aî guâ manual khák-lìn; approved diaû-aū ē kià calendar invitê ho' dî."],
-        ["03 · Preparatiòn", "Sharè Brief Agendà", "Ti booking messagê siá nng-sāⁿ kù bêh thó-dùn shammîh — kap jim-ho drâft, slidês o data notês."]
-      ] : [
-        ["01 · Format", "Zoom or In-Person (CUHK)", "In-person sessions take place at Fung King Hey Building, Dept. of English, CUHK; Zoom details attach upon confirmation."],
-        ["02 · Confirmation", "Manual Review (1–2 Days)", "All slot requests are manually confirmed to prevent schedule conflicts; a calendar invite follows once approved."],
-        ["03 · Preparation", "Share a Brief Agenda", "Include two sentences on what you would like to cover—plus any draft, slides, or data notes—in your booking message."]
-      ]));
+      const apptCopy = {
+        en: {
+          hktLbl: "CUHK OFFICE TIME · HKT (UTC+8)", locLbl: "YOUR LOCAL TIME", modeLbl: "ZOOM · IN-PERSON",
+          s1Tag: "SLOT 01 · QUICK SESSION", s2Tag: "SLOT 02 · EXTENDED SESSION", unit: "MIN",
+          c30Title: "Focused Consultation", c30Desc: "Ideal for course questions, quick research check-ins, ethics or recommendation queries, and initial introductions.",
+          c60Title: "In-Depth Supervision & Research", c60Desc: "Designed for MPhil/PhD thesis supervision, manuscript feedback, data & methods review, or research collaboration.",
+          notes: [
+            ["01 · Format", "Zoom or In-Person (CUHK)", "In-person sessions take place at Fung King Hey Building, Dept. of English, CUHK; Zoom details attach upon confirmation."],
+            ["02 · Confirmation", "Manual Review (1–2 Days)", "All slot requests are manually confirmed to prevent schedule conflicts; a calendar invite follows once approved."],
+            ["03 · Preparation", "Share a Brief Agenda", "Include two sentences on what you would like to cover—plus any draft, slides, or data notes—in your booking message."]
+          ]
+        },
+        "zh-Hant": {
+          hktLbl: "香港中文大學時間（HKT）", locLbl: "您的當地時間", modeLbl: "ZOOM 線上 · 中大面談",
+          s1Tag: "時段 01 · 簡短諮詢", s2Tag: "時段 02 · 深度討論", unit: "分鐘",
+          c30Title: "半小時簡短諮詢", c30Desc: "適合課程提問、研究進度簡短跟進、研究倫理或推薦信事宜，以及初次學術交流。",
+          c60Title: "一小時深度指導與討論", c60Desc: "適合 MPhil／PhD 論文指導、手稿與數據分析討論、項目規劃或跨校研究合作。",
+          notes: [
+            ["01 · 會面形式", "Zoom 線上或中大面談", "面談地點為香港中文大學馮景禧樓英文系；線上會議確認後自動附上 Zoom 連結。"],
+            ["02 · 手動確認", "提前 1–2 個工作天預約", "所有預約均須由本人手動審核確認，確認後將透過電郵發送行事曆邀請。"],
+            ["03 · 會前準備", "附上簡短議程", "請於預約備註中以兩三句簡述討論主題，並於會前發送相關文稿或資料。"]
+          ]
+        },
+        "zh-Hans": {
+          hktLbl: "香港中文大学时间（HKT）", locLbl: "您的当地时间", modeLbl: "ZOOM 线上 · 港中大面谈",
+          s1Tag: "时段 01 · 简短咨询", s2Tag: "时段 02 · 深度讨论", unit: "分钟",
+          c30Title: "半小时简短咨询", c30Desc: "适合课程提问、研究进度简短跟进、研究伦理或推荐信事宜，以及初次学术交流。",
+          c60Title: "一小时深度指导与讨论", c60Desc: "适合 MPhil／PhD 论文指导、手稿与数据分析讨论、项目规划或跨校研究合作。",
+          notes: [
+            ["01 · 会面形式", "Zoom 线上或港中大面谈", "面谈地点为香港中文大学冯景禧楼英文系；线上会议确认后自动附上 Zoom 链接。"],
+            ["02 · 手动确认", "提前 1–2 个工作日预约", "所有预约均须由本人手动审核确认，确认后将通过邮件发送日历邀请。"],
+            ["03 · 会前准备", "附上简短议程", "请在预约备注中以两三句简述讨论主题，并于会前发送相关文稿或资料。"]
+          ]
+        },
+        yue: {
+          hktLbl: "中大辦公時間（HKT · UTC+8）", locLbl: "你嘅當地時間", modeLbl: "ZOOM 線上 · 中大面談",
+          s1Tag: "時段 01 · 簡短傾計", s2Tag: "時段 02 · 深入討論", unit: "分鐘",
+          c30Title: "半小時簡短諮詢", c30Desc: "啱晒問 course 問題、快速跟進研究進度、傾 ethics 或者 reference letter 事宜，同埋初次認識交流。",
+          c60Title: "一小時深入指導同研究討論", c60Desc: "啱晒 MPhil／PhD 論文指導、手稿同數據分析討論、研究規劃或者跨校合作。",
+          notes: [
+            ["01 · 見面形式", "Zoom 或者中大面談", "面談地點喺香港中文大學馮景禧樓英文系；如果揀 Zoom，確認之後會自動附上連結。"],
+            ["02 · 手動確認", "提前 1–2 個工作天預約", "所有 booking 都要等我手動確認免得撞期，confirm 咗之後會透過 email 發日曆邀請畀你。"],
+            ["03 · 會前準備", "寫低簡單議程", "預約備註嗰度用兩三句講吓想傾乜嘢，如果有草稿、slides 或者數據筆記亦都可以預先 send 畀我。"]
+          ]
+        },
+        lnu: {
+          hktLbl: "CUHK HIŌ'NG-KÂNG SI-KĀN (HKT)", locLbl: "DÎ E LOCAL SI-KĀN", modeLbl: "ZOOM · IN-PERSÒN",
+          s1Tag: "SLOT 01 · QUICK SESSIÒN", s2Tag: "SLOT 02 · EXTENDED SESSIÒN", unit: "MIN",
+          c30Title: "Puâⁿ Tiám-tsīng Meetìng", c30Desc: "Hô para class bun-tué, quick research check-ìn, ethîcs o recommendation phuē, kap first introductiòn.",
+          c60Title: "Tsi Tiám-tsīng Supervisiòn & Gién-kiù", c60Desc: "Hô para MPhil/PhD thesis supervisiòn, manuscript feedbâck, data & methods revièw, o research collaboratiòn.",
+          notes: [
+            ["01 · Formât", "Zoom o In-Persòn (CUHK)", "In-persòn ti Fung King Hey Buildìng, Dept. of Englîsh, CUHK; Zoom lînk ē hù ti confirmation emaìl."],
+            ["02 · Confirmatiòn", "Manual Revièw (1–2 Dâys)", "Ló'ng-tsò'ng e i-iô'k lóng aî guâ manual khák-lìn; approved diaû-aū ē kià calendar invitê ho' dî."],
+            ["03 · Preparatiòn", "Sharè Brief Agendà", "Ti booking messagê siá nng-sāⁿ kù bêh thó-dùn shammîh — kap jim-ho drâft, slidês o data notês."]
+          ]
+        },
+        fil: {
+          hktLbl: "ORAS SA OPISINA NG CUHK · HKT (UTC+8)", locLbl: "IYONG LOKAL NA ORAS", modeLbl: "ZOOM · IN-PERSON SA CUHK",
+          s1Tag: "SLOT 01 · MAIKLING KONSULTASYON", s2Tag: "SLOT 02 · MASUSING TALAKAYAN", unit: "MIN",
+          c30Title: "Maikling Konsultasyon", c30Desc: "Tamang-tama para sa mga tanong sa kurso, mabilisang research check-in, usapin sa etika o reference letter, at paunang pagpapakilala.",
+          c60Title: "Malalimang Supervision at Pananaliksik", c60Desc: "Dinisenyo para sa MPhil/PhD thesis supervision, feedback sa manuskrito, pagsusuri ng data at metodo, o kolaborasyon sa pananaliksik.",
+          notes: [
+            ["01 · Format", "Zoom o In-Person (CUHK)", "Gaganapin ang in-person meeting sa Fung King Hey Building, Dept. of English, CUHK; ipapadala ang Zoom link kapag nakumpirma na."],
+            ["02 · Kumpirmasyon", "Manu-manong Pagsusuri (1–2 Araw)", "Manu-manong kinukumpirma ang bawat booking para maiwasan ang conflict sa schedule; susunod ang calendar invite kapag aprubado na."],
+            ["03 · Paghahanda", "Magbahagi ng Maikling Agenda", "Magdagdag ng dalawang pangungusap tungkol sa nais pag-usapan — pati anumang draft, slides, o tala sa data — sa iyong booking message."]
+          ]
+        }
+      };
+      const ac = apptCopy[L] || apptCopy.en;
       return `
         <p class="sub-intro">${t.apptBody}</p>
         <div class="appt-clock-strip">
           <div class="appt-clock-item">
-            <span class="tiny-meta">${isTC ? '香港中文大學時間（HKT）' : (isSC ? '香港中文大学时间（HKT）' : (isLnu ? 'CUHK HIŌ\'NG-KÂNG SI-KĀN (HKT)' : 'CUHK OFFICE TIME · HKT (UTC+8)'))}</span>
+            <span class="tiny-meta">${ac.hktLbl}</span>
             <span class="appt-clock-val">${hktStr} HKT</span>
           </div>
           <div class="appt-clock-item">
-            <span class="tiny-meta">${isTC ? '您的當地時間' : (isSC ? '您的当地时间' : (isLnu ? 'DÎ E LOCAL SI-KĀN' : 'YOUR LOCAL TIME'))} · ${locTz}</span>
+            <span class="tiny-meta">${ac.locLbl} · ${locTz}</span>
             <span class="appt-clock-val">${locStr}</span>
           </div>
-          <span class="tiny-meta">${isTC ? 'ZOOM 線上 · 中大面談' : (isSC ? 'ZOOM 线上 · 港中大面谈' : (isLnu ? 'ZOOM · IN-PERSÒN' : 'ZOOM · IN-PERSON'))}</span>
+          <span class="tiny-meta">${ac.modeLbl}</span>
         </div>
 
         <div class="appt-cards">
           <article class="appt-card">
             <div>
-              <div class="tiny-meta" style="margin-bottom:8px;">SLOT 01 · QUICK SESSION</div>
-              <div class="appt-num">30<span class="appt-unit">MIN</span></div>
-              <div class="appt-title">${c30Title}</div>
-              <p class="appt-desc">${c30Desc}</p>
+              <div class="tiny-meta" style="margin-bottom:8px;">${ac.s1Tag}</div>
+              <div class="appt-num">30<span class="appt-unit">${ac.unit}</span></div>
+              <div class="appt-title">${ac.c30Title}</div>
+              <p class="appt-desc">${ac.c30Desc}</p>
             </div>
             <div>
               <a class="btn-wht" style="width:100%;text-align:center;" href="https://fantastical.app/wdwg/appt30min" target="_blank" rel="noopener">${t.appt30}</a>
@@ -2107,10 +2361,10 @@
           </article>
           <article class="appt-card">
             <div>
-              <div class="tiny-meta" style="margin-bottom:8px;">SLOT 02 · EXTENDED SESSION</div>
-              <div class="appt-num">60<span class="appt-unit">MIN</span></div>
-              <div class="appt-title">${c60Title}</div>
-              <p class="appt-desc">${c60Desc}</p>
+              <div class="tiny-meta" style="margin-bottom:8px;">${ac.s2Tag}</div>
+              <div class="appt-num">60<span class="appt-unit">${ac.unit}</span></div>
+              <div class="appt-title">${ac.c60Title}</div>
+              <p class="appt-desc">${ac.c60Desc}</p>
             </div>
             <div>
               <a class="btn-blk" style="width:100%;text-align:center;" href="https://fantastical.app/wdwg/appt1hr" target="_blank" rel="noopener">${t.appt60}</a>
@@ -2119,7 +2373,7 @@
         </div>
 
         <div class="appt-meta-grid">
-          ${notes.map(([k, title, desc]) => `
+          ${ac.notes.map(([k, title, desc]) => `
             <article class="ps-step">
               <div class="ps-num">${k}</div>
               <div class="ps-ptitle">${title}</div>
@@ -2131,12 +2385,15 @@
     }
 
     function syncEmbedLang(iframe) {
-      try { iframe?.contentWindow?.postMessage({ type: "setLang", lang: state.lang }, "*"); } catch (_) {}
+      try {
+        iframe?.contentWindow?.postMessage({ type: "wdwg-lang", lang: state.lang }, "*");
+        iframe?.contentWindow?.postMessage({ type: "setLang", lang: state.lang }, "*");
+      } catch (_) {}
     }
 
     function setLang(lang) {
-      state.lang = ["en", "zh-Hant", "zh-Hans", "lnu"].includes(lang) ? lang : "en";
-      document.documentElement.lang = state.lang;
+      state.lang = ["en", "zh-Hant", "zh-Hans", "yue", "lnu", "fil"].includes(lang) ? lang : "en";
+      document.documentElement.lang = state.lang === "lnu" ? "nan-Latn" : state.lang;
       document.querySelectorAll("[data-lang-bar] button").forEach(b => {
         b.classList.toggle("act", b.getAttribute("data-lang") === state.lang);
       });
@@ -2269,7 +2526,7 @@
       }
       if (sp.get("page")) state.page = sp.get("page");
       if (sp.get("tab")) state.resTab = sp.get("tab");
-      if (sp.get("lang") && ["en", "zh-Hant", "zh-Hans", "lnu"].includes(sp.get("lang"))) {
+      if (sp.get("lang") && ["en", "zh-Hant", "zh-Hans", "yue", "lnu", "fil"].includes(sp.get("lang"))) {
         state.lang = sp.get("lang");
         document.documentElement.lang = state.lang === "lnu" ? "nan-Latn" : state.lang;
         document.querySelectorAll("[data-lang-bar] button").forEach(b => b.classList.toggle("act", b.getAttribute("data-lang") === state.lang));

@@ -6,12 +6,12 @@
 <title>Research Metrics — Wilkinson Daniel Wong Gonzales</title>
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; }
   button, input, select, textarea { color: var(--ink, #0a0a0a); -webkit-appearance: none; appearance: none; }
   a { color: inherit; }
   :root {
-    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
     --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
     --ink: #0a0a0a;
     --ink-2: #2b2b2b;
@@ -24,6 +24,7 @@
   }
   html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="yue"] { --sans: "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html, body {
     margin: 0; padding: 0; width: 100%;
     background: transparent; color: var(--ink);
@@ -233,22 +234,22 @@
       <a class="idx-box" href="https://scholar.google.com/citations?user=VZFHIkAAAAAJ&hl=en" target="_blank" rel="noopener">
         <div class="idx-src">Google Scholar ↗</div>
         <div class="idx-stat" id="srcScholarStat">869 citations</div>
-        <div class="idx-sub">h-15 · i10-32 · 751 since 2021</div>
+        <div class="idx-sub" id="srcScholarSub">h-15 · i10-32 · 751 since 2021</div>
       </a>
       <a class="idx-box" href="https://www.webofscience.com" target="_blank" rel="noopener">
         <div class="idx-src">Web of Science ↗</div>
-        <div class="idx-stat">39 WoS (SSCI/ESCI)</div>
-        <div class="idx-sub">28 SSCI · 11 ESCI</div>
+        <div class="idx-stat" id="srcWosStat">39 WoS (SSCI/ESCI)</div>
+        <div class="idx-sub" id="srcWosSub">28 SSCI · 11 ESCI</div>
       </a>
       <a class="idx-box" href="https://www.scopus.com" target="_blank" rel="noopener">
         <div class="idx-src">Scopus ↗</div>
-        <div class="idx-stat">44 Indexed</div>
-        <div class="idx-sub">34 Q1 top-quartile articles</div>
+        <div class="idx-stat" id="srcScopusStat">44 Indexed</div>
+        <div class="idx-sub" id="srcScopusSub">34 Q1 top-quartile articles</div>
       </a>
       <a class="idx-box" href="https://orcid.org/0000-0001-6073-256X" target="_blank" rel="noopener">
-        <div class="idx-src">ORCID Profile ↗</div>
+        <div class="idx-src" id="srcOrcidTitle">ORCID Profile ↗</div>
         <div class="idx-stat" id="srcOaStat">73 works · 828 cites</div>
-        <div class="idx-sub">Persistent researcher record</div>
+        <div class="idx-sub" id="srcOrcidSub">Persistent researcher record</div>
       </a>
     </div>
     <div class="panel">
@@ -346,7 +347,7 @@
     <span style="display:inline-flex;flex-wrap:wrap;gap:14px;">
       <a href="https://scholar.google.com/citations?user=VZFHIkAAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
       <a href="https://orcid.org/0000-0001-6073-256X" target="_blank" rel="noopener">ORCID ↗</a>
-      <a href="https://openalex.org/authors/A5083833634" target="_blank" rel="noopener">OpenAlex ↗</a>
+      <a href="https://www.scopus.com" target="_blank" rel="noopener">Scopus ↗</a>
     </span>
   </footer>
 </div>
@@ -486,6 +487,8 @@
   let simRaf = null;
   let currentLang = "en";
   let hasScholarBridge = false;
+  let lastSyncedAt = null;
+  const FIL_MONTHS = ["ENE", "PEB", "MAR", "ABR", "MAY", "HUN", "HUL", "AGO", "SET", "OKT", "NOB", "DIS"];
 
   const INST_ZH = {
     "The Chinese University of Hong Kong": ["香港中文大學", "香港中文大学"],
@@ -522,14 +525,28 @@
     AU: "Ô-tsiū", MY: "Má-lai-sē-yā", CH: "Sui-sī", CN: "Tiō'ng-kôk",
     NL: "Ho-lán", FR: "Huát-kôk", KR: "Han-kôk", TW: "Tai-wán"
   };
+  const COUNTRY_FIL = {
+    HK: "Hong Kong SAR", US: "Estados Unidos", SG: "Singapore", GB: "United Kingdom",
+    DE: "Alemanya", PH: "Pilipinas", JP: "Japan", CA: "Canada",
+    AU: "Australia", MY: "Malaysia", CH: "Switzerland", CN: "Mainland China",
+    NL: "Netherlands", FR: "Pransya", KR: "South Korea", TW: "Taiwan"
+  };
+  const COUNTRY_YUE = {
+    HK: "香港", US: "美國", SG: "新加坡", GB: "英國",
+    DE: "德國", PH: "菲律賓", JP: "日本", CA: "加拿大",
+    AU: "澳洲", MY: "馬來西亞", CH: "瑞士", CN: "中國內地",
+    NL: "荷蘭", FR: "法國", KR: "南韓", TW: "台灣"
+  };
   function trInst(name) {
-    if (currentLang === "en" || currentLang === "lnu") return name;
+    if (currentLang === "en" || currentLang === "lnu" || currentLang === "fil") return name;
     const hit = INST_ZH[name];
-    return hit ? (currentLang === "zh-Hant" ? hit[0] : hit[1]) : name;
+    return hit ? ((currentLang === "zh-Hant" || currentLang === "yue") ? hit[0] : hit[1]) : name;
   }
   function trCountry(c) {
     if (currentLang === "en") return c.name;
     if (currentLang === "lnu") return COUNTRY_LNU[c.code] || c.name;
+    if (currentLang === "yue") return COUNTRY_YUE[c.code] || c.name;
+    if (currentLang === "fil") return COUNTRY_FIL[c.code] || c.name;
     const hit = COUNTRY_ZH[c.code];
     return hit ? (currentLang === "zh-Hant" ? hit[0] : hit[1]) : c.name;
   }
@@ -537,11 +554,15 @@
   const M_I18N_ALL = {
     en: {
       tabs: ["Overview", "Global Map", "Collaborations", "Venues & Impact"],
+      liveLbl: "LIVE METRICS",
+      syncingLbl: "SYNCING LIVE...",
+      syncedLbl: d => `SYNCED LIVE · ${d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }).toUpperCase()}`,
       kpis: ["Publications", "Google Scholar Citations", "h-index", "i10-index"],
       kpiSubs: (r, avg, nC) => ["Published peer-reviewed & edited works", `${DATA.since2021Cites} since 2021 · ${r.cites} in ${r.year}`, `15 since 2021 · avg ${avg} / work`, `30 since 2021 · ${nC} partner regions`],
       impKpis: ["2-Yr Mean Impact", "Open Access", "Collaborators", "Global Reach"],
       impSubs: ["Mean citations / recent work", "Publicly accessible scholarship", "Distinct co-authors mapped", "Countries & regions connected"],
       panels: ["Annual Citations (Google Scholar)", "Most Cited Works (Google Scholar)", "Global Research Reach", "Co-Authorship Network", "Partner Institutions", "Primary Publication Venues", "Open Science & Reach"],
+      chartTitles: { cites: "Annual Citations (Google Scholar)", cum: "Cumulative Citation Growth", pubs: "Annual Publications" },
       metas: ["SCHOLAR CITATION COUNTS · CLICK TITLE TO OPEN", null, "ACTIVE RESEARCH AFFILIATIONS", "INDEXED JOURNALS & VOLUMES", "LIVE SCHOLARLY PROFILE"],
       btns: ["Citations / yr", "Cumulative", "Works / yr", "3D Rotate", "2D Force", "All Co-Authors", "Core (3+ works)"],
       hints: ["Hover or tap any year to inspect exact Google Scholar figures.", "Hover or tap any destination on the map to inspect partner institutions and joint output.", "Drag to rotate in 3D · Click any scholar bubble or name below to highlight their immediate network."],
@@ -549,15 +570,30 @@
       legend3d: "DRAG TO ROTATE 3D · HEAVIER LINES = MORE JOINT WORKS · CLICK ANY SCHOLAR TO INSPECT",
       footerSrc: "RESEARCH PROFILES",
       mapMeta: n => `${n} COUNTRIES & REGIONS · RADIATING FROM CUHK HONG KONG`,
-      openSci: ["Q1 Top-Quartile Journal Articles", "SSCI / AHCI Core Web of Science", "Web of Science & Scopus Indexed", "Open Access Publications", "International Country Reach"]
+      openSci: ["Q1 Top-Quartile Journal Articles", "SSCI / AHCI Core Web of Science", "Web of Science & Scopus Indexed", "Open Access Publications", "International Country Reach"],
+      idxStrip: { scholarStat: c => `${c} citations`, scholarSub: s => `h-15 · i10-32 · ${s} since 2021`, scopusStat: "44 Indexed", scopusSub: "34 Q1 top-quartile articles", orcidTitle: "ORCID Profile ↗", orcidSub: "Persistent researcher record", oaStat: (w, c) => `${w} works · ${c} cites` },
+      chartUnits: { cum: "cumulative citations", total: "total", cites: "citations", pubs: "works published" },
+      mapReadout: (nm, cnt, insts) => `<strong>${nm}</strong> — <strong>${cnt}</strong> institutional affiliations · ${insts || "Active scholarly collaborations"}`,
+      allCo: n => `All (${n})`,
+      citesUnit: n => `${n} cites`,
+      worksUnit: n => `${n} works`,
+      articlesUnit: n => `${n} articles`,
+      regionsUnit: n => `${n} regions`,
+      netDefault: (w, c, e) => `<strong>Wilkinson Daniel Wong Gonzales</strong> — ${w} works · ${c} mapped co-authors · ${e} inter-collaborator ties · Drag to rotate 3D`,
+      netSel: (nm, aff, cnt, peers, more) => `<strong>${nm}</strong> (${aff}) — <strong>${cnt}</strong> joint works with WDWG${peers ? ` · Immediate co-authors: ${peers}${more ? " +" + more + " more" : ""}` : " · Direct collaboration with Prof. Gonzales"}`,
+      netHover: (nm, aff, cnt) => `<strong>${nm}</strong> (${aff}) — <strong>${cnt}</strong> joint works · Click bubble to highlight immediate network`
     },
     "zh-Hant": {
       tabs: ["總覽", "全球合作地圖", "合著網絡", "期刊與影響力"],
+      liveLbl: "即時學術指標",
+      syncingLbl: "正在即時同步…",
+      syncedLbl: d => `已即時同步 · ${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`,
       kpis: ["發表著作", "Google Scholar 引用", "h 指數", "i10 指數"],
       kpiSubs: (r, avg, nC) => ["已發表同儕評審與專書著作", `2021 年起 ${DATA.since2021Cites} 次 · ${r.year} 年 ${r.cites} 次`, `2021 年起 15 · 篇均 ${avg} 次`, `2021 年起 30 · ${nC} 個合作地區`],
       impKpis: ["近兩年篇均引用", "開放取用比例", "合著學者", "國際合作地區"],
       impSubs: ["近年著作篇均引用次數", "公眾可自由閱覽學術成果", "已收錄合著研究學者", "跨國及跨區合作網絡"],
       panels: ["年度引用趨勢（Google Scholar）", "高被引代表作（Google Scholar）", "全球研究合作網絡", "3D 多邊合著網絡", "主要合作機構", "主要發表期刊（Q1 / SSCI / ESCI）", "期刊索引與開放取用"],
+      chartTitles: { cites: "年度引用趨勢（Google Scholar）", cum: "累計引用增長", pubs: "年度發表著作" },
       metas: ["Google Scholar 引用次數 · 點擊標題開啟", null, "主要合作研究機構", "收錄期刊與專書系列", "即時學術影響力概覽"],
       btns: ["年度引用", "累計引用", "年度著作", "3D 旋轉", "2D 力導向", "全部合著者", "核心合著者（3+ 篇）"],
       hints: ["懸停或點擊任一年份即可檢視精確 Google Scholar 引用數據。", "懸停或點擊地圖上任一國家／地區以檢視合作機構與合著成果。", "拖曳旋轉 3D 網絡 · 點擊任一學者氣泡或下方姓名以高亮其直接合著網絡。"],
@@ -565,15 +601,30 @@
       legend3d: "拖曳 3D 旋轉 · 線條越粗代表合著越多 · 點擊任一學者氣泡檢視其合作網絡",
       footerSrc: "學術檔案連結",
       mapMeta: n => `${n} 個國家及地區 · 以香港中文大學為核心輻射全球`,
-      openSci: ["Q1 頂級期刊論文", "SSCI / AHCI 核心合集收錄", "Web of Science 與 Scopus 收錄", "開放取用（Open Access）比例", "國際研究合作地區"]
+      openSci: ["Q1 頂級期刊論文", "SSCI / AHCI 核心合集收錄", "Web of Science 與 Scopus 收錄", "開放取用（Open Access）比例", "國際研究合作地區"],
+      idxStrip: { scholarStat: c => `${c} 次引用`, scholarSub: s => `h-15 · i10-32 · 2021 年起 ${s} 次`, scopusStat: "44 篇收錄", scopusSub: "34 篇 Q1 頂級期刊論文", orcidTitle: "ORCID 檔案 ↗", orcidSub: "永久學者研究紀錄", oaStat: (w, c) => `${w} 篇著作 · ${c} 次引用` },
+      chartUnits: { cum: "次累計引用", total: "總計", cites: "次引用", pubs: "篇著作" },
+      mapReadout: (nm, cnt, insts) => `<strong>${nm}</strong> — <strong>${cnt}</strong> 項合作機構紀錄 · ${insts || "活躍學術合作"}`,
+      allCo: n => `全部 (${n})`,
+      citesUnit: n => `${n} 次引用`,
+      worksUnit: n => `${n} 篇`,
+      articlesUnit: n => `${n} 篇`,
+      regionsUnit: n => `${n} 個地區`,
+      netDefault: (w, c, e) => `<strong>Wilkinson Daniel Wong Gonzales</strong> — ${w} 篇著作 · ${c} 位合著學者 · ${e} 條合著聯繫 · 拖曳旋轉 3D`,
+      netSel: (nm, aff, cnt, peers, more) => `<strong>${nm}</strong>（${aff}）— 與 WDWG 合著 <strong>${cnt}</strong> 篇${peers ? ` · 共同合著者：${peers}${more ? " 等多 " + more + " 位" : ""}` : " · 與 Gonzales 教授直接合作"}`,
+      netHover: (nm, aff, cnt) => `<strong>${nm}</strong>（${aff}）— <strong>${cnt}</strong> 篇合著 · 點擊氣泡高亮其直接合著網絡`
     },
     "zh-Hans": {
       tabs: ["总览", "全球合作地图", "合著网络", "期刊与影响力"],
+      liveLbl: "实时学术指标",
+      syncingLbl: "正在实时同步…",
+      syncedLbl: d => `已实时同步 · ${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`,
       kpis: ["发表著作", "Google Scholar 引用", "h 指数", "i10 指数"],
       kpiSubs: (r, avg, nC) => ["已发表同行评审与专书著作", `2021 年起 ${DATA.since2021Cites} 次 · ${r.year} 年 ${r.cites} 次`, `2021 年起 15 · 篇均 ${avg} 次`, `2021 年起 30 · ${nC} 个合作地区`],
       impKpis: ["近两年篇均引用", "开放获取比例", "合著学者", "国际合作地区"],
       impSubs: ["近年著作篇均引用次数", "公众可自由阅览学术成果", "已收录合著研究学者", "跨国及跨区合作网络"],
       panels: ["年度引用趋势（Google Scholar）", "高被引代表作（Google Scholar）", "全球研究合作网络", "3D 多边合著网络", "主要合作机构", "主要发表期刊（Q1 / SSCI / ESCI）", "期刊索引与开放获取"],
+      chartTitles: { cites: "年度引用趋势（Google Scholar）", cum: "累计引用增长", pubs: "年度发表著作" },
       metas: ["Google Scholar 引用次数 · 点击标题打开", null, "主要合作研究机构", "收录期刊与专书系列", "实时学术影响力概览"],
       btns: ["年度引用", "累计引用", "年度著作", "3D 旋转", "2D 力导向", "全部合著者", "核心合著者（3+ 篇）"],
       hints: ["悬停或点击任一年份即可查看精确 Google Scholar 引用数据。", "悬停或点击地图上任一国家／地区以查看合作机构与合著成果。", "拖拽旋转 3D 网络 · 点击任一学者气泡或下方姓名以高亮其直接合著网络。"],
@@ -581,15 +632,92 @@
       legend3d: "拖拽 3D 旋转 · 线条越粗代表合著越多 · 点击任一学者气泡查看其合作网络",
       footerSrc: "学术档案链接",
       mapMeta: n => `${n} 个国家及地区 · 以香港中文大学为核心辐射全球`,
-      openSci: ["Q1 顶级期刊论文", "SSCI / AHCI 核心合集收录", "Web of Science 与 Scopus 收录", "开放获取（Open Access）比例", "国际研究合作地区"]
+      openSci: ["Q1 顶级期刊论文", "SSCI / AHCI 核心合集收录", "Web of Science 与 Scopus 收录", "开放获取（Open Access）比例", "国际研究合作地区"],
+      idxStrip: { scholarStat: c => `${c} 次引用`, scholarSub: s => `h-15 · i10-32 · 2021 年起 ${s} 次`, scopusStat: "44 篇收录", scopusSub: "34 篇 Q1 顶级期刊论文", orcidTitle: "ORCID 档案 ↗", orcidSub: "永久学者研究记录", oaStat: (w, c) => `${w} 篇著作 · ${c} 次引用` },
+      chartUnits: { cum: "次累计引用", total: "总计", cites: "次引用", pubs: "篇著作" },
+      mapReadout: (nm, cnt, insts) => `<strong>${nm}</strong> — <strong>${cnt}</strong> 项合作机构记录 · ${insts || "活跃学术合作"}`,
+      allCo: n => `全部 (${n})`,
+      citesUnit: n => `${n} 次引用`,
+      worksUnit: n => `${n} 篇`,
+      articlesUnit: n => `${n} 篇`,
+      regionsUnit: n => `${n} 个地区`,
+      netDefault: (w, c, e) => `<strong>Wilkinson Daniel Wong Gonzales</strong> — ${w} 篇著作 · ${c} 位合著学者 · ${e} 条合著联系 · 拖拽旋转 3D`,
+      netSel: (nm, aff, cnt, peers, more) => `<strong>${nm}</strong>（${aff}）— 与 WDWG 合著 <strong>${cnt}</strong> 篇${peers ? ` · 共同合著者：${peers}${more ? " 等多 " + more + " 位" : ""}` : " · 与 Gonzales 教授直接合作"}`,
+      netHover: (nm, aff, cnt) => `<strong>${nm}</strong>（${aff}）— <strong>${cnt}</strong> 篇合著 · 点击气泡高亮其直接合著网络`
+    },
+    yue: {
+      tabs: ["總覽", "全球合作地圖", "合著網絡", "期刊同影響力"],
+      liveLbl: "即時數據",
+      syncingLbl: "同步緊最新數據…",
+      syncedLbl: d => `已即時同步 · ${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`,
+      kpis: ["發表著作", "Google Scholar 引用", "h-index", "i10-index"],
+      kpiSubs: (r, avg, nC) => ["已經發表嘅同儕評審同專書著作", `2021 年起 ${DATA.since2021Cites} 次 · ${r.year} 年 ${r.cites} 次`, `2021 年起 15 · 平均每篇 ${avg} 次`, `2021 年起 30 · ${nC} 個合作地區`],
+      impKpis: ["近兩年篇均引用", "開放取用比例", "合著學者", "國際合作地區"],
+      impSubs: ["近年每篇著作平均引用次數", "公眾可以免費睇到嘅研究成果", "圖入面收錄咗嘅合著學者", "連繫咗嘅國家同地區"],
+      panels: ["每年引用數字（Google Scholar）", "最多人引用嘅代表作（Google Scholar）", "全球研究合作版圖", "3D 合著網絡", "主要合作大學同機構", "主要發表期刊（Q1 / SSCI / ESCI）", "期刊索引同開放科學"],
+      chartTitles: { cites: "每年引用數字（Google Scholar）", cum: "累計引用增長", pubs: "每年發表著作" },
+      metas: ["Google Scholar 引用次數 · 撳標題即刻睇", null, "活躍合作大學同研究機構", "收錄期刊同專書系列", "即時學術影響力概覽"],
+      btns: ["每年引用", "累計引用", "每年著作", "3D 旋轉", "2D 力導向", "全部合著者", "核心合著者（3+ 篇）"],
+      hints: ["指住或者撳任何一年，就可以 check 吓精確嘅 Google Scholar 數字。", "指住或者撳地圖上任何一個地方，睇吓當地嘅合作機構同合著成果。", "拉郁嚟轉 3D 網絡 · 撳任何一位學者嘅圓點或者下邊個名，即刻睇到佢嘅直接合作圈。"],
+      spinOn: "自動轉", spinOff: "暫停咗", reset3d: "重設 3D",
+      legend3d: "拉郁嚟轉 3D · 條線越粗即係夾份寫得越多 · 撳任何學者圓點睇詳情",
+      footerSrc: "學術檔案連結",
+      mapMeta: n => `${n} 個國家同地區 · 由香港中大出發連繫全球`,
+      openSci: ["Q1 頂級期刊 paper", "SSCI / AHCI 核心合集收錄", "Web of Science 同 Scopus 收錄", "開放取用（Open Access）比例", "國際合作國家同地區"],
+      idxStrip: { scholarStat: c => `${c} 次引用`, scholarSub: s => `h-15 · i10-32 · 2021 年起 ${s} 次`, scopusStat: "44 篇收錄", scopusSub: "34 篇 Q1 頂級期刊 paper", orcidTitle: "ORCID 檔案 ↗", orcidSub: "永久學者研究紀錄", oaStat: (w, c) => `${w} 篇著作 · ${c} 次引用` },
+      chartUnits: { cum: "次累計引用", total: "總共", cites: "次引用", pubs: "篇著作" },
+      mapReadout: (nm, cnt, insts) => `<strong>${nm}</strong> — <strong>${cnt}</strong> 項合作機構紀錄 · ${insts || "活躍學術合作"}`,
+      allCo: n => `全部 (${n})`,
+      citesUnit: n => `${n} 次引用`,
+      worksUnit: n => `${n} 篇`,
+      articlesUnit: n => `${n} 篇`,
+      regionsUnit: n => `${n} 個地區`,
+      netDefault: (w, c, e) => `<strong>Wilkinson Daniel Wong Gonzales</strong> — ${w} 篇著作 · ${c} 位合著學者 · ${e} 條合作聯繫 · 拉郁嚟轉 3D`,
+      netSel: (nm, aff, cnt, peers, more) => `<strong>${nm}</strong>（${aff}）— 同 WDWG 夾份寫咗 <strong>${cnt}</strong> 篇${peers ? ` · 一齊合著嘅學者：${peers}${more ? " 仲有 " + more + " 位" : ""}` : " · 同 Gonzales 教授直接合作"}`,
+      netHover: (nm, aff, cnt) => `<strong>${nm}</strong>（${aff}）— <strong>${cnt}</strong> 篇合著 · 撳落去睇佢嘅直接合作網絡`
+    },
+    fil: {
+      tabs: ["Pangkalahatan", "Pandaigdigang Mapa", "Mga Katuwang", "Mga Journal at Impak"],
+      liveLbl: "LIVE NA METRIKA",
+      syncingLbl: "NAGSI-SYNC LIVE...",
+      syncedLbl: d => `LIVE NA NA-SYNC · ${String(d.getDate()).padStart(2, "0")} ${FIL_MONTHS[d.getMonth()]} ${d.getFullYear()}`,
+      kpis: ["Mga Publikasyon", "Mga Sitasyon sa Google Scholar", "h-index", "i10-index"],
+      kpiSubs: (r, avg, nC) => ["Mga peer-reviewed at na-edit na akda", `${DATA.since2021Cites} mula 2021 · ${r.cites} noong ${r.year}`, `15 mula 2021 · katamtamang ${avg} / akda`, `30 mula 2021 · ${nC} partner na rehiyon`],
+      impKpis: ["2-Taong Impak", "Open Access", "Mga Katuwang", "Pandaigdigang Abot"],
+      impSubs: ["Katamtamang sitasyon / bagong akda", "Pananaliksik na bukas sa publiko", "Mga katuwang sa pagsulat sa network", "Mga bansang at rehiyong konektado"],
+      panels: ["Taunang Sitasyon (Google Scholar)", "Pinakamaraming Sitasyon (Google Scholar)", "Pandaigdigang Abot ng Pananaliksik", "3D Network ng mga Katuwang sa Pagsulat", "Mga Partner na Institusyon", "Pangunahing mga Journal (Q1 / SSCI / ESCI)", "Open Science at Abot"],
+      chartTitles: { cites: "Taunang Sitasyon (Google Scholar)", cum: "Kabuuang Paglago ng Sitasyon", pubs: "Taunang mga Publikasyon" },
+      metas: ["BILANG NG SITASYON SA GOOGLE SCHOLAR · I-CLICK ANG PAMAGAT", null, "AKTIBONG PARTNER NA INSTITUSYON", "MGA NA-INDEX NA JOURNAL AT TOMO", "LIVE NA PROPAYL SA PANANALIKSIK"],
+      btns: ["Sitasyon / taon", "Kabuuan", "Akda / taon", "3D na Ikot", "2D Force", "Lahat ng Katuwang", "Pangunahin (3+ akda)"],
+      hints: ["I-hover o i-tap ang anumang taon para makita ang eksaktong datos sa Google Scholar.", "I-hover o i-tap ang alinmang bansa sa mapa para makita ang mga partner na institusyon at magkasamang akda.", "I-drag para paikutin sa 3D · I-click ang sinumang iskolar o pangalan sa ibaba para makita ang kanyang network."],
+      spinOn: "Auto-Spin", spinOff: "Naka-pause", reset3d: "I-reset 3D",
+      legend3d: "I-DRAG PARA PAIKUTIN ANG 3D · MAS MAKAPAL NA LINYA = MAS MARAMING MAGKASAMANG AKDA · I-CLICK ANG ISKOLAR",
+      footerSrc: "MGA PROPAYL SA PANANALIKSIK",
+      mapMeta: n => `${n} BANSA AT REHIYON · MULA SA CUHK HONG KONG`,
+      openSci: ["Mga Artikulo sa Q1 Top-Quartile Journal", "SSCI / AHCI Core ng Web of Science", "Na-index sa Web of Science at Scopus", "Mga Publikasyong Open Access", "Pandaigdigang Abot ayon sa Bansa"],
+      idxStrip: { scholarStat: c => `${c} sitasyon`, scholarSub: s => `h-15 · i10-32 · ${s} mula 2021`, scopusStat: "44 Na-index", scopusSub: "34 Q1 top-quartile na artikulo", orcidTitle: "Propayl sa ORCID ↗", orcidSub: "Permanenteng tala ng mananaliksik", oaStat: (w, c) => `${w} akda · ${c} sitasyon` },
+      chartUnits: { cum: "kabuuang sitasyon", total: "kabuuan", cites: "sitasyon", pubs: "nailathalang akda" },
+      mapReadout: (nm, cnt, insts) => `<strong>${nm}</strong> — <strong>${cnt}</strong> ugnayang pang-institusyon · ${insts || "Aktibong kolaborasyon sa pananaliksik"}`,
+      allCo: n => `Lahat (${n})`,
+      citesUnit: n => `${n} sitasyon`,
+      worksUnit: n => `${n} akda`,
+      articlesUnit: n => `${n} artikulo`,
+      regionsUnit: n => `${n} rehiyon`,
+      netDefault: (w, c, e) => `<strong>Wilkinson Daniel Wong Gonzales</strong> — ${w} akda · ${c} katuwang sa network · ${e} ugnayan ng mga katuwang · I-drag para paikutin sa 3D`,
+      netSel: (nm, aff, cnt, peers, more) => `<strong>${nm}</strong> (${aff}) — <strong>${cnt}</strong> magkasamang akda kay WDWG${peers ? ` · Direktang katuwang: ${peers}${more ? " +" + more + " pa" : ""}` : " · Direktang kolaborasyon kay Prof. Gonzales"}`,
+      netHover: (nm, aff, cnt) => `<strong>${nm}</strong> (${aff}) — <strong>${cnt}</strong> magkasamang akda · I-click para makita ang kanyang network`
     },
     lnu: {
       tabs: ["Overvièw", "Global Mâp", "Collaboratiôns", "Venuês & Impâct"],
+      liveLbl: "LIVE METRÎCS",
+      syncingLbl: "LÊ SYNC LÎVE...",
+      syncedLbl: d => `SYNCÊD LÎVE · ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
       kpis: ["Publicatiôns", "Google Scholar Citatiôns", "h-index", "i10-index"],
       kpiSubs: (r, avg, nC) => ["Peer-reviewed kap edited tî-tsô'k", `${DATA.since2021Cites} uî 2021 · ${r.cites} ti ${r.year}`, `15 uî 2021 · avg ${avg} / wôrk`, `30 uî 2021 · ${nC} partner regiôns`],
       impKpis: ["2-Yr Mean Impâct", "Open Accêss", "Collaboratôrs", "Global Reâch"],
       impSubs: ["Avg citatiôns / recent wôrk", "Publiclỳ accessiblè scholarshîp", "Co-authôrs ti netwôrk", "Kó'k-kā kap regiôns connectêd"],
       panels: ["Annual Citatiôns (Google Scholàr)", "Té Tsuè Cited Wôrks (Google Scholàr)", "Global Gién-kiû Reâch", "3D Co-Authorship Netwôrk", "Partner Tua-óh", "Primary Journâls (Q1 / SSCI / ESCI)", "Open Sciencê & Reâch"],
+      chartTitles: { cites: "Annual Citatiôns (Google Scholàr)", cum: "Cumulative Citation Grôwth", pubs: "Annual Publicatiôns" },
       metas: ["GOOGLE SCHOLAR CITATIÒNS · CLÎCK TITLÈ LAI KHUĪ", null, "ACTIVE RESEARCH AFFILIATIÒNS", "INDEXED JOURNÀLS & VOLUMÊS", "LIVE SCHOLARLY PROFILÈ"],
       btns: ["Citatiôns / ní", "Cumulativê", "Wôrks / ní", "3D Rotatê", "2D Forcê", "Ló'ng-tsò'ng", "Corè (3+ wôrks)"],
       hints: ["Hovèr o tap jim-ho tsi ní to ē-tsuê khuâⁿ exact Google Scholar figurês.", "Hovèr o tap jim-ho kó'k-kā ti te-tó' lai khuâⁿ partner tua-óh kap joint outpût.", "Drâg lai rotatê 3D · Clîck jim-ho scholar bubblè lai khuâⁿ īn e hap-tsok netwôrk."],
@@ -597,7 +725,18 @@
       legend3d: "DRÂG LAI ROTATÊ 3D · KHÂ TSHŌ E SUÀⁿ = KHÂ TSUÈ JOINT WÔRKS · CLÎCK SCHOLÀR LAI KHUÂⁿ",
       footerSrc: "RESEARCH PROFILÊS",
       mapMeta: n => `${n} KÓ'K-KĀ KAP REGIÔNS · UÎ CUHK HIŌ'NG-KÂNG`,
-      openSci: ["Q1 Top-Quartile Journal Articlês", "SSCI / AHCI Core Web of Sciencê", "Web of Sciencê kap Scopûs", "Open Access Publicatiôns", "International Country Reâch"]
+      openSci: ["Q1 Top-Quartile Journal Articlês", "SSCI / AHCI Core Web of Sciencê", "Web of Sciencê kap Scopûs", "Open Access Publicatiôns", "International Country Reâch"],
+      idxStrip: { scholarStat: c => `${c} citatiôns`, scholarSub: s => `h-15 · i10-32 · ${s} uî 2021`, scopusStat: "44 Indexêd", scopusSub: "34 Q1 top-quartile articlês", orcidTitle: "ORCID Profilè ↗", orcidSub: "Persistent researcher recôrd", oaStat: (w, c) => `${w} wôrks · ${c} citês` },
+      chartUnits: { cum: "cumulative citatiôns", total: "totàl", cites: "citatiôns", pubs: "works publishêd" },
+      mapReadout: (nm, cnt, insts) => `<strong>${nm}</strong> — <strong>${cnt}</strong> institutional affiliatiôns · ${insts || "Active scholarly collaboratiôns"}`,
+      allCo: n => `Ló'ng-tsò'ng (${n})`,
+      citesUnit: n => `${n} citês`,
+      worksUnit: n => `${n} wôrks`,
+      articlesUnit: n => `${n} articlês`,
+      regionsUnit: n => `${n} regiôns`,
+      netDefault: (w, c, e) => `<strong>Wilkinson Daniel Wong Gonzales</strong> — ${w} wôrks · ${c} co-authôrs · ${e} inter-collaborator tiês · Drâg lai rotatê 3D`,
+      netSel: (nm, aff, cnt, peers, more) => `<strong>${nm}</strong> (${aff}) — <strong>${cnt}</strong> joint wôrks kap WDWG${peers ? ` · Co-authôrs: ${peers}${more ? " +" + more + " morè" : ""}` : " · Direct collaboratiòn kap Prof. Gonzales"}`,
+      netHover: (nm, aff, cnt) => `<strong>${nm}</strong> (${aff}) — <strong>${cnt}</strong> joint wôrks · Clîck bubblè lai khuâⁿ netwôrk`
     }
   };
 
@@ -605,6 +744,8 @@
     const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
     document.querySelectorAll(".m-tab").forEach((el, i) => { if (t.tabs[i]) el.innerHTML = `<span class="n">0${i+1}</span>${t.tabs[i]}`; });
     document.querySelectorAll(".panel-title").forEach((el, i) => { if (t.panels[i]) el.textContent = t.panels[i]; });
+    const ct = document.getElementById("chartTitle");
+    if (ct && t.chartTitles && t.chartTitles[chartMode]) ct.textContent = t.chartTitles[chartMode];
     document.querySelectorAll(".panel-meta").forEach((el, i) => { if (t.metas[i]) el.textContent = t.metas[i]; });
     document.querySelectorAll(".sbtn").forEach((el, i) => { if (t.btns[i]) el.textContent = t.btns[i]; });
     const r1 = document.getElementById("chartReadout"), r2 = document.getElementById("mapReadout"), r3 = document.getElementById("netReadout");
@@ -621,6 +762,18 @@
     if (fs) fs.textContent = t.footerSrc;
     const mm = document.getElementById("mapMeta");
     if (mm) mm.textContent = t.mapMeta(DATA.countries.length);
+    const ll = document.getElementById("liveLabel");
+    if (ll) ll.textContent = lastSyncedAt ? t.syncedLbl(lastSyncedAt) : t.liveLbl;
+    if (t.idxStrip) {
+      const s1 = document.getElementById("srcScholarStat"); if (s1) s1.textContent = t.idxStrip.scholarStat(DATA.citedByCount);
+      const s2 = document.getElementById("srcScholarSub"); if (s2) s2.textContent = t.idxStrip.scholarSub(DATA.since2021Cites);
+      const s3 = document.getElementById("srcScopusStat"); if (s3) s3.textContent = t.idxStrip.scopusStat;
+      const s4 = document.getElementById("srcScopusSub"); if (s4) s4.textContent = t.idxStrip.scopusSub;
+      const s5 = document.getElementById("srcOrcidTitle"); if (s5) s5.textContent = t.idxStrip.orcidTitle;
+      const s6 = document.getElementById("srcOrcidSub"); if (s6) s6.textContent = t.idxStrip.orcidSub;
+      const s7 = document.getElementById("srcOaStat"); if (s7 && s7.dataset.oaW) s7.textContent = t.idxStrip.oaStat(s7.dataset.oaW, s7.dataset.oaC);
+      else if (s7) s7.textContent = t.idxStrip.oaStat(73, 828);
+    }
   }
 
   function animateValue(el, target, isFloat = false) {
@@ -646,7 +799,8 @@
   window.setChartMode = function(m) {
     chartMode = m;
     document.querySelectorAll(".sbtn[data-cm]").forEach(b => b.classList.toggle("act", b.dataset.cm === m));
-    const titles = { cites: "Annual Citations (Google Scholar)", cum: "Cumulative Citation Growth", pubs: "Annual Publications" };
+    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+    const titles = t.chartTitles || { cites: "Annual Citations (Google Scholar)", cum: "Cumulative Citation Growth", pubs: "Annual Publications" };
     document.getElementById("chartTitle").textContent = titles[m] || titles.cites;
     renderTrajectory();
   };
@@ -704,6 +858,8 @@
     const pL = 38, pR = 14, pT = 24, pB = 34;
     const cw = W - pL - pR, ch = H - pT - pB;
 
+    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+    const cu = t.chartUnits || { cum: "cumulative citations", total: "total", cites: "citations", pubs: "works published" };
     if (chartMode === "cum") {
       let sum = 0;
       const pts = series.map(d => { sum += d.cites; return { year: d.year, val: sum }; });
@@ -716,18 +872,18 @@
         <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="rgba(10,10,10,0.2)"/>
         <path d="${areaD}" fill="url(#cg)"/><path d="${lineD}" fill="none" stroke="#0a0a0a" stroke-width="2.4"/>
         ${xy.map(([x, y, d], i) => `
-          <g class="pt-g" style="cursor:pointer" data-yr="${d.year}" data-val="${d.val} cumulative citations">
+          <g class="pt-g" style="cursor:pointer" data-yr="${d.year}" data-val="${d.val} ${cu.cum}">
             <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#0a0a0a"/>
             ${(!isMob || i % 2 === 0 || i === xy.length - 1) ? `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="#444">${isMob ? String(d.year).slice(2) : d.year}</text>` : ''}
           </g>`).join("")}
-        <text x="${xy[xy.length - 1][0]}" y="${xy[xy.length - 1][1] - 10}" text-anchor="end" font-family="var(--mono)" font-size="12" font-weight="700" fill="#0a0a0a">${sum} total</text>
+        <text x="${xy[xy.length - 1][0]}" y="${xy[xy.length - 1][1] - 10}" text-anchor="end" font-family="var(--mono)" font-size="12" font-weight="700" fill="#0a0a0a">${sum} ${cu.total}</text>
       </svg>`;
     } else {
       const vals = series.map(d => chartMode === "cites" ? d.cites : d.works);
       const maxV = Math.max(...vals, 4);
       const step = cw / Math.max(series.length, 1);
       const bw = Math.min(40, step * 0.62);
-      const unit = chartMode === "cites" ? "citations" : "works published";
+      const unit = chartMode === "cites" ? cu.cites : cu.pubs;
       let svg = `<svg class="vis-svg" viewBox="0 0 ${W} ${H}">`;
       [0, Math.round(maxV * 0.5), maxV].forEach(tv => {
         const y = pT + ch - (tv / maxV) * ch;
@@ -803,7 +959,8 @@
     function focusCountry(code) {
       activeCountry = code;
       const c = DATA.countries.find(x => x.code === code);
-      if (c) readout.innerHTML = `<strong>${c.name}</strong> — <strong>${c.count}</strong> institutional affiliations · ${c.insts || "Active scholarly collaborations"}`;
+      const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+      if (c) readout.innerHTML = t.mapReadout(trCountry(c), c.count, c.insts);
       pills.querySelectorAll(".c-pill").forEach(b => b.classList.toggle("act", b.dataset.code === code));
     }
     box.querySelectorAll(".map-node").forEach(n => {
@@ -830,7 +987,8 @@
   function renderCoauthorPills(list) {
     const pillsEl = document.getElementById("coauthorPills");
     if (!pillsEl) return;
-    pillsEl.innerHTML = `<button class="c-pill ${!activeCoauthor ? 'act' : ''}" data-nm="__ALL__" type="button">All (${list.length})</button>` +
+    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+    pillsEl.innerHTML = `<button class="c-pill ${!activeCoauthor ? 'act' : ''}" data-nm="__ALL__" type="button">${t.allCo(list.length)}</button>` +
       list.map(c => `<button class="c-pill ${activeCoauthor === c.name ? 'act' : ''}" data-nm="${c.name.replace(/"/g, '&quot;')}" type="button">${c.name}<span>${c.count}</span></button>`).join("");
     pillsEl.querySelectorAll(".c-pill").forEach(b => {
       b.addEventListener("click", () => {
@@ -843,10 +1001,11 @@
 
   function updateCoauthorReadout(targetName) {
     const readout = document.getElementById("netReadout");
+    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
     const list = DATA.coauthors.filter(c => netFilter === "all" ? true : c.count >= 3).slice(0, 16);
     if (!targetName || targetName === "Wilkinson Daniel Wong Gonzales") {
       const coEdgeCount = net3d.edges.filter(e => e.isCo).length;
-      readout.innerHTML = `<strong>Wilkinson Daniel Wong Gonzales</strong> — ${DATA.worksCount} works · ${list.length} mapped co-authors · ${coEdgeCount} inter-collaborator ties · Drag to rotate 3D`;
+      readout.innerHTML = t.netDefault(DATA.worksCount, list.length, coEdgeCount);
       return;
     }
     const sel = net3d.byName.get(targetName);
@@ -858,10 +1017,9 @@
         sharedList.push(`${peer.name} (${ed.w})`);
       }
     });
-    const peerStr = sharedList.length
-      ? ` · Immediate co-authors: ${sharedList.slice(0, 6).join(", ")}${sharedList.length > 6 ? " +" + (sharedList.length - 6) + " more" : ""}`
-      : " · Direct collaboration with Prof. Gonzales";
-    readout.innerHTML = `<strong>${sel.name}</strong> (${sel.aff}) — <strong>${sel.count}</strong> joint works with WDWG${peerStr}`;
+    const peersStr = sharedList.length ? sharedList.slice(0, 6).join(", ") : "";
+    const moreN = sharedList.length > 6 ? (sharedList.length - 6) : 0;
+    readout.innerHTML = t.netSel(sel.name, sel.aff, sel.count, peersStr, moreN);
   }
 
   let apply2dSelFn = null;
@@ -975,7 +1133,8 @@
           net3d.hoverName = hit ? hit.node.name : null;
           canvas.style.cursor = hit ? "pointer" : "grab";
           if (!activeCoauthor && hit && hit.node.id !== 0) {
-            document.getElementById("netReadout").innerHTML = `<strong>${hit.node.name}</strong> (${hit.node.aff}) — <strong>${hit.node.count}</strong> joint works · Click bubble to highlight immediate network`;
+            const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+            document.getElementById("netReadout").innerHTML = t.netHover(hit.node.name, hit.node.aff, hit.node.count);
           }
         }
       });
@@ -1342,12 +1501,13 @@
   }
 
   function renderLedgers() {
+    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
     document.getElementById("topWorksBox").innerHTML = DATA.topWorks.slice(0, 8).map(w => `
       <div class="work-row">
         <span class="work-yr">${w.year}</span>
         <a class="work-title" href="${w.doi || '#'}" target="_blank" rel="noopener">${w.title} ↗</a>
         <span class="work-venue">${w.venue || ''}</span>
-        <span class="work-cites">${w.cites} cites</span>
+        <span class="work-cites">${t.citesUnit(w.cites)}</span>
       </div>`).join("");
 
     const maxI = Math.max(...DATA.institutions.map(x => x.count), 1);
@@ -1375,20 +1535,19 @@
     const maxV = Math.max(...DATA.venues.map(x => x.count), 1);
     document.getElementById("venueBars").innerHTML = DATA.venues.slice(0, 7).map(x => {
       const meta = x.q ? x : (VENUE_BADGES[x.name] || null);
-      const tags = meta ? `<span class="j-tags"><span class="j-tag ${meta.q === 'Q1' ? 'q1' : ''}">${meta.q}</span>${(meta.idx || []).map(t => `<span class="j-tag">${t}</span>`).join("")}</span>` : "";
+      const tags = meta ? `<span class="j-tags"><span class="j-tag ${meta.q === 'Q1' ? 'q1' : ''}">${meta.q}</span>${(meta.idx || []).map(tg => `<span class="j-tag">${tg}</span>`).join("")}</span>` : "";
       return `<div class="stat-row">
-        <div class="stat-top"><span class="stat-name">${x.name}${tags}</span><span class="stat-val">${x.count} works</span></div>
+        <div class="stat-top"><span class="stat-name">${x.name}${tags}</span><span class="stat-val">${t.worksUnit(x.count)}</span></div>
         <div class="bar-track"><div class="bar-fill" style="width:${((x.count / maxV) * 100).toFixed(0)}%"></div></div>
       </div>`;
     }).join("");
 
-    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
     const stats = [
-      [t.openSci[0], currentLang === "en" ? "34 articles" : "34 篇", 94],
-      [t.openSci[1], currentLang === "en" ? "28 articles" : "28 篇", 86],
-      [t.openSci[2], currentLang === "en" ? "44 works" : "44 篇", 92],
+      [t.openSci[0], t.articlesUnit(34), 94],
+      [t.openSci[1], t.articlesUnit(28), 86],
+      [t.openSci[2], t.worksUnit(44), 92],
       [t.openSci[3], `${DATA.oaShare}%`, DATA.oaShare],
-      [t.openSci[4], currentLang === "en" ? `${DATA.countries.length} regions` : `${DATA.countries.length} 個地區`, Math.min(100, DATA.countries.length * 8)]
+      [t.openSci[4], t.regionsUnit(DATA.countries.length), Math.min(100, DATA.countries.length * 8)]
     ];
     document.getElementById("impactStats").innerHTML = stats.map(([n, v, pct]) => `
       <div class="stat-row">
@@ -1408,7 +1567,7 @@
 
   window.syncLiveOnline = async function(manual = false) {
     const lbl = document.getElementById("liveLabel");
-    if (manual) lbl.textContent = "SYNCING LIVE...";
+    if (manual) lbl.textContent = (M_I18N_ALL[currentLang] || M_I18N_ALL.en).syncingLbl || "SYNCING LIVE...";
     try {
       const auRes = await fetch(OPENALEX_AUTHOR_URL);
       if (!auRes.ok) throw new Error("OpenAlex unavailable");
@@ -1419,7 +1578,12 @@
       // Strictly preserve verified Google Scholar VZFHIkAAAAAJ authority (869 cites, h-15, i10-32)
       if (!hasScholarBridge) DATA.citedByCount = Math.max(DATA.scholarCitations || 869, oaCites);
       const oaStatEl = document.getElementById("srcOaStat");
-      if (oaStatEl) oaStatEl.textContent = `${oaWorks} works · ${oaCites} cites`;
+      if (oaStatEl) {
+        oaStatEl.dataset.oaW = String(oaWorks);
+        oaStatEl.dataset.oaC = String(oaCites);
+        const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+        oaStatEl.textContent = t.idxStrip.oaStat(oaWorks, oaCites);
+      }
       if (au.summary_stats && au.summary_stats["2yr_mean_citedness"]) {
         DATA.twoYrCitedness = Number(au.summary_stats["2yr_mean_citedness"].toFixed(2));
       }
@@ -1485,21 +1649,35 @@
           if (vArr.length) DATA.venues = vArr;
         }
       }
-      const nowStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-      lbl.textContent = `SYNCED LIVE · ${nowStr.toUpperCase()}`;
+      lastSyncedAt = new Date();
       renderAll();
     } catch (_) {
-      lbl.textContent = "LIVE METRICS";
+      const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+      lbl.textContent = lastSyncedAt ? t.syncedLbl(lastSyncedAt) : (t.liveLbl || "LIVE METRICS");
     }
   };
 
+  let lastMetH = 0;
+  function reportMetricsHeight() {
+    const wrap = document.querySelector(".m-app");
+    if (!wrap) return;
+    const h = Math.ceil(wrap.getBoundingClientRect().height) + 12;
+    if (Math.abs(h - lastMetH) < 4) return;
+    lastMetH = h;
+    try { window.parent.postMessage({ type: "embedHeight", id: "metrics", height: h }, "*"); } catch (_) {}
+  }
+
+  function applyMetricsLang(lang) {
+    currentLang = ["en", "zh-Hant", "zh-Hans", "yue", "lnu", "fil"].includes(lang) ? lang : "en";
+    document.documentElement.lang = currentLang === "lnu" ? "nan-Latn" : currentLang;
+    renderAll();
+    reportMetricsHeight();
+  }
+
   window.addEventListener("message", ev => {
     const d = ev.data || {};
-    if (d.type === "setLang" && d.lang) {
-      currentLang = (d.lang === "zh-Hant" || d.lang === "zh-Hans" || d.lang === "lnu") ? d.lang : "en";
-      document.documentElement.lang = currentLang === "lnu" ? "nan-Latn" : currentLang;
-      renderAll();
-      reportMetricsHeight();
+    if ((d.type === "setLang" || d.type === "wdwg-lang") && d.lang) {
+      applyMetricsLang(d.lang);
     }
     if (d.type === "researchMetrics:update" && d.payload) {
       const p = d.payload.primary || {};
@@ -1516,24 +1694,19 @@
         DATA.yearly.sort((a, b) => a.year - b.year);
       }
       const lbl = document.getElementById("liveLabel");
-      if (lbl && hasScholarBridge) lbl.textContent = "LIVE METRICS";
+      const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+      if (lbl && hasScholarBridge) lbl.textContent = t.liveLbl || "LIVE METRICS";
       renderAll();
     }
   });
 
-  let lastMetH = 0;
-  function reportMetricsHeight() {
-    const wrap = document.querySelector(".m-app");
-    if (!wrap) return;
-    const h = Math.ceil(wrap.getBoundingClientRect().height) + 12;
-    if (Math.abs(h - lastMetH) < 4) return;
-    lastMetH = h;
-    try { window.parent.postMessage({ type: "embedHeight", id: "metrics", height: h }, "*"); } catch (_) {}
-  }
   window.addEventListener("resize", () => { renderTrajectory(); reportMetricsHeight(); });
   if (window.ResizeObserver) new ResizeObserver(reportMetricsHeight).observe(document.querySelector(".m-app"));
-  renderAll();
-  const initTab = new URLSearchParams(location.search).get("tab");
+  const urlParams = new URLSearchParams(location.search);
+  const initLang = urlParams.get("lang");
+  if (initLang) applyMetricsLang(initLang);
+  else renderAll();
+  const initTab = urlParams.get("tab");
   if (initTab && ["overview", "map", "network", "impact"].includes(initTab)) setTab(initTab);
   reportMetricsHeight();
   syncLiveOnline(false);

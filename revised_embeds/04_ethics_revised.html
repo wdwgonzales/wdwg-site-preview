@@ -6,12 +6,12 @@
 <title>EAS — Course-Use Ethics Approval System</title>
 <style>
 
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
   * { box-sizing: border-box; }
   button, input, select, textarea { color: var(--ink, #0a0a0a); -webkit-appearance: none; appearance: none; }
   a { color: inherit; }
   :root {
-    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
     --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
     --ink: #0a0a0a;
     --ink-2: #2b2b2b;
@@ -23,8 +23,9 @@
   }
   html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
-  html[lang="zh-Hant"] .step-h, html[lang="zh-Hans"] .step-h { line-height: 1.24 !important; letter-spacing: -0.01em !important; }
-  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2 { display: inline; padding-left: 0 !important; margin-left: 0 !important; }
+  html[lang="yue"] { --sans: "PingFang HK", "Noto Sans HK", "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="zh-Hant"] .step-h, html[lang="zh-Hans"] .step-h, html[lang="yue"] .step-h { line-height: 1.24 !important; letter-spacing: -0.01em !important; }
+  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2, html[lang="yue"] .step-h .s2 { display: inline; padding-left: 0 !important; margin-left: 0 !important; }
   html, body {
     margin: 0; padding: 0; width: 100%; background: transparent; color: var(--ink);
     font-family: var(--sans); font-size: 14.5px; line-height: 1.58;
@@ -269,6 +270,16 @@
       pub: "<strong>请改用香港中文大学 SBRE 审查：</strong>EAS <em>并不涵盖</em> 期刊发表、会议报告、学位论文或公开发布。收集数据前必须先取得中大调查及行为研究伦理委员会（SBRE）批准。",
       amend: "<strong>提交受控 EAS 修订申请：</strong>请使用原已验证邮箱重新登录 EAS，打开既有批准记录，并在实施研究变更前提交可追踪的获批后修订。"
     },
+    yue: {
+      course: "<strong>用 EAS（課程用途倫理審批）：</strong>直接透過上面個 EAS 系統交申請就得。批咗之後會收到電子簽署證書，但係只可以用喺 Gonzales 教授教嘅 course 作業或者 capstone 項目。",
+      pub: "<strong>請轉用中大 SBRE 審查：</strong>EAS <em>唔包括</em> 期刊 paper 發表、學術會議報告、MPhil／PhD 論文或者公開發佈。收數據之前一定要拎到中大調查及行為研究倫理委員會（SBRE）批准先好做。",
+      amend: "<strong>交受控 EAS 修改申請：</strong>用返原本驗證咗嘅 email 登入 EAS，開返批咗嗰份紀錄，喺改研究方法或者問卷之前先交一份獲批後修訂申請。"
+    },
+    fil: {
+      course: "<strong>Gamitin ang EAS (Etika sa Kurso):</strong> Mag-submit nang direkta sa EAS Portal sa itaas. Ang mga aprubadong proyekto ay makakatanggap ng pirmadong sertipiko para lamang sa kurso o capstone sa ilalim ni Prof. Gonzales.",
+      pub: "<strong>Gamitin ang CUHK SBRE sa Halip:</strong> <em>Hindi saklaw</em> ng EAS ang publikasyon sa journal, presentasyon sa kumperensya, tesis, o pampublikong pamamahagi. Kumuha muna ng pag-apruba sa CUHK Survey and Behavioural Research Ethics (SBRE) bago mangalap ng datos.",
+      amend: "<strong>Mag-submit ng Kontroladong Amendment sa EAS:</strong> Mag-sign in muli sa EAS gamit ang orihinal mong beripikadong email, buksan ang inaprubahang tala, at magpasa ng amendment bago ipatupad ang mga pagbabago."
+    },
     lnu: {
       course: "<strong>Iēng EAS (Course-Use Approvàl):</strong> Tit-tsiáp thau-kuê tíng-bìn e EAS Portàl submît. Approved e projêct to ē tit-tióh signed certificatê, ka-nā para Prof. Gonzales e clâss o capstonè iòng.",
       pub: "<strong>Iēng CUHK SBRE:</strong> EAS <em>bo pau-kuát</em> journal publicatiòn, conference tâlk o MPhil/PhD thesîs. Bago dî collect datà, dapat sīng tit-tióh CUHK SBRE approvàl.",
@@ -299,16 +310,25 @@
 
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]); }
   function pair(l, v, m) { return `<b>${esc(l)}</b><span${m ? ' style="font-family:var(--mono)"' : ''}>${esc(v || '—')}</span>`; }
+  const VERIFY_UI = {
+    en: { checking: "Checking the signed EAS record…", notVer: "Not verified", defaultErr: "This certificate could not be verified.", tempErr: "Verification is temporarily unavailable. Please try again.", verTitle: "Verified · Current Signed Record", compare: "Compare every field below with the paper or PDF certificate.", scope: "Permitted scope:", defaultScope: "Course use only." },
+    "zh-Hant": { checking: "正在查驗電子簽署 EAS 紀錄…", notVer: "無法驗證", defaultErr: "未能驗證此證書編號。", tempErr: "驗證服務暫時未能連線，請稍後再試。", verTitle: "已驗證 · 有效簽署紀錄", compare: "請將以下各項資料與紙本或 PDF 證書逐一核對。", scope: "許可用途範圍：", defaultScope: "僅限課程用途。" },
+    "zh-Hans": { checking: "正在查验电子签署 EAS 记录…", notVer: "无法验证", defaultErr: "未能验证此证书编号。", tempErr: "验证服务暂时未能连接，请稍后再试。", verTitle: "已验证 · 有效签署记录", compare: "请将以下各项信息与纸质或 PDF 证书逐一核对。", scope: "许可用途范围：", defaultScope: "仅限课程用途。" },
+    yue: { checking: "幫你 check 緊簽署咗嘅 EAS 紀錄…", notVer: "驗證唔到", defaultErr: "搵唔到或者驗證唔到呢個證書編號。", tempErr: "驗證系統暫時連唔到線，陣間再試過啦。", verTitle: "驗證成功 · 有效簽署紀錄", compare: "唔該將下邊每一項資料同張紙或者份 PDF 證書對一對。", scope: "許可使用範圍：", defaultScope: "只限課程用途。" },
+    fil: { checking: "Sinusuri ang pirmadong tala ng EAS…", notVer: "Hindi na-verify", defaultErr: "Hindi ma-verify ang sertipikong ito.", tempErr: "Pansamantalang hindi magagamit ang beripikasyon. Pakisubukan muli.", verTitle: "Beripikado · Kasalukuyang Pirmadong Tala", compare: "Ihambing ang bawat detalye sa ibaba sa nakalimbag o PDF na sertipiko.", scope: "Pinahihintulutang saklaw:", defaultScope: "Para sa paggamit sa kurso lamang." },
+    lnu: { checking: "Lê check signed EAS recôrd…", notVer: "Bo verifiêd", defaultErr: "Tsî-ge certificatê buē-tàng verifỳ.", tempErr: "Verificatiòn temporarily unavailablè. Tshiáⁿ koh tshì.", verTitle: "Verifiêd · Current Signed Recôrd", compare: "Comparê e-bìn e fiêlds kap paper o PDF certificatê.", scope: "Permitted scopê:", defaultScope: "Course use onlỳ." }
+  };
   function renderCertificate(record) {
+    const v = VERIFY_UI[curLang] || VERIFY_UI.en;
     resultBox.hidden = false;
     if (!record || !record.valid) {
       resultBox.className = 'result bad';
-      resultBox.innerHTML = `<h3>Not verified</h3><p style="margin:0;">${esc(record && record.message || 'This certificate could not be verified.')}</p>`;
+      resultBox.innerHTML = `<h3>${v.notVer}</h3><p style="margin:0;">${esc(record && record.message || v.defaultErr)}</p>`;
       return;
     }
     resultBox.className = 'result';
-    resultBox.innerHTML = `<h3>Verified · Current Signed Record</h3>
-      <p style="margin:0 0 8px;font-size:13px;">Compare every field below with the paper or PDF certificate.</p>
+    resultBox.innerHTML = `<h3>${v.verTitle}</h3>
+      <p style="margin:0 0 8px;font-size:13px;">${v.compare}</p>
       <div class="res-grid">${
         pair('Certificate ID', record.verificationId, true) + pair('Fingerprint', record.recordFingerprint, true) +
         pair('Student', record.officialName) + pair('Project', record.projectTitle) +
@@ -318,103 +338,23 @@
         pair('Approved by', record.approvedBy) +
         (record.amendmentId ? pair('Amendment ID', record.amendmentId, true) + pair('Amended', record.amendmentSummary) + pair('Amended at', record.amendedAt + ' (HKT)') : '')
       }</div>
-      <p style="margin:10px 0 0;font-size:12px;color:var(--mid);"><strong>Permitted scope:</strong> ${esc(record.permittedScope || 'Course use only.')}</p>`;
+      <p style="margin:10px 0 0;font-size:12px;color:var(--mid);"><strong>${v.scope}</strong> ${esc(record.permittedScope || v.defaultScope)}</p>`;
   }
   function verifyCode(value) {
+    const v = VERIFY_UI[curLang] || VERIFY_UI.en;
     const code = String(value || '').trim().toUpperCase();
     if (!/^[A-F0-9]{12}$/.test(code)) return;
     codeField.value = code; renderSlots(code);
     resultBox.hidden = false; resultBox.className = 'result';
-    resultBox.innerHTML = '<p style="margin:0;">Checking the signed EAS record…</p>';
+    resultBox.innerHTML = `<p style="margin:0;">${v.checking}</p>`;
     const cb = 'easVerify' + Date.now();
     const s = document.createElement('script');
     window[cb] = r => { delete window[cb]; s.remove(); renderCertificate(r); };
-    s.onerror = () => { delete window[cb]; s.remove(); renderCertificate({ valid: false, message: 'Verification is temporarily unavailable. Please try again.' }); };
+    s.onerror = () => { delete window[cb]; s.remove(); renderCertificate({ valid: false, message: v.tempErr }); };
     s.src = APP + '?cert=' + encodeURIComponent(code) + '&callback=' + cb;
     document.body.appendChild(s);
   }
   document.getElementById('verifyForm').addEventListener('submit', e => { e.preventDefault(); verifyCode(codeField.value); });
-  window.addEventListener('message', e => {
-    const d = e.data || {};
-    if (d.type === 'EAS_CERT') verifyCode(d.cert);
-    if (d.type === 'setLang' && d.lang) {
-      curLang = ["en", "zh-Hant", "zh-Hans", "lnu"].includes(d.lang) ? d.lang : "en";
-      document.documentElement.lang = curLang;
-      const E = {
-        en: {
-          topL: "EAS · 01 // COURSE-USE ETHICS REVIEW", topR: "DEPARTMENT OF ENGLISH · CUHK",
-          h1: ["Submit, track", "& verify"],
-          lead: "Course-use ethics approval for students in Prof. Gonzales’ classes, courses, and capstone supervision. Sign in with Google or receive a six-digit email verification code to manage applications and amendments.",
-          btns: ["Open EAS Portal ↗", "Verify a Certificate ↓", "Verify Code"],
-          pts: ["Which review pathway applies to your project?", "Certificate Verification", "How EAS Works"],
-          metas: ["SELECT YOUR SCENARIO", "NO SIGN-IN REQUIRED", "3 CLEAR STEPS"],
-          pNums: ["01 · COURSE / CAPSTONE", "02 · PUBLICATION / THESIS", "03 · POST-APPROVAL"],
-          pCards: ["Class project or capstone under Prof. Gonzales", "Journal paper, conference talk, or MPhil/PhD thesis", "Changing methods or instruments after approval"],
-          vDesc: "Enter the 12-character hexadecimal code printed beside the QR code on any issued EAS certificate to verify its signed public record.",
-          steps: [["Sign in with Google or email code", "Both methods connect to the same verified email identity and open your mobile-friendly dashboard."], ["Submit forms or respond to feedback", "Upload course ethics materials, complete requested revisions, or file a controlled amendment."], ["Track status & audit trail", "View live status, next steps, Amendment ID, and download your QR-verifiable approval certificate."]],
-          foot: "EAS · Wilkinson Daniel Wong Gonzales · Department of English · The Chinese University of Hong Kong"
-        },
-        "zh-Hant": {
-          topL: "EAS · 01 // 課程研究倫理審查", topR: "香港中文大學英文系",
-          h1: ["提交與追蹤", "倫理審查"],
-          lead: "專為 Wilkinson Daniel Wong Gonzales 教授任教課程及畢業專題學生而設之課程用途研究倫理審批系統。可使用 Google 登入或透過六位數電郵驗證碼管理申請及修訂。",
-          btns: ["開啟 EAS 系統 ↗", "驗證倫理證書 ↓", "驗證編號"],
-          pts: ["您的項目適用哪一種倫理審查路徑？", "證書真偽驗證", "EAS 運作流程"],
-          metas: ["選擇適用情境", "無需登入", "三個清晰步驟"],
-          pNums: ["01 · 課堂／畢業專題", "02 · 期刊發表／學位論文", "03 · 獲批後修訂"],
-          pCards: ["Gonzales 教授指導之課堂或畢業專題", "期刊論文、國際會議報告或 MPhil／PhD 學位論文", "獲批後需修改研究方法或問卷工具"],
-          vDesc: "請輸入已簽發 EAS 證書二維碼旁之 12 位十六進制編號，即時查驗其電子簽署公開紀錄。",
-          steps: [["以 Google 或電郵驗證碼登入", "兩種方式均綁定同一已驗證電郵身份，並開啟支援手機瀏覽的個人面板。"], ["提交申請表或回覆審查意見", "上載課程倫理表格、完成修改意見，或提交受控修訂申請。"], ["追蹤狀態與完整審計紀錄", "即時檢視審批進度、後續步驟、修訂編號，並下載附 QR 驗證碼之批准證書。"]],
-          foot: "EAS · 課程研究倫理審批系統 · Wilkinson Daniel Wong Gonzales · 香港中文大學英文系"
-        },
-        "zh-Hans": {
-          topL: "EAS · 01 // 课程研究伦理审查", topR: "香港中文大学英文系",
-          h1: ["提交与追踪", "伦理审查"],
-          lead: "专为 Wilkinson Daniel Wong Gonzales 教授任教课程及毕业专题学生而设的课程用途研究伦理审批系统。可使用 Google 登录或通过六位数邮件验证码管理申请及修订。",
-          btns: ["打开 EAS 系统 ↗", "验证伦理证书 ↓", "验证编号"],
-          pts: ["您的项目适用哪一种伦理审查路径？", "证书真伪验证", "EAS 运行流程"],
-          metas: ["选择适用情境", "无需登录", "三个清晰步骤"],
-          pNums: ["01 · 课堂／毕业专题", "02 · 期刊发表／学位论文", "03 · 获批后修订"],
-          pCards: ["Gonzales 教授指导的课堂或毕业专题", "期刊论文、国际会议报告或 MPhil／PhD 学位论文", "获批后需修改研究方法或问卷工具"],
-          vDesc: "请输入已签发 EAS 证书二维码旁的 12 位十六进制编号，即时查验其电子签署公开记录。",
-          steps: [["以 Google 或邮件验证码登录", "两种方式均绑定同一已验证邮箱身份，并打开支持手机浏览的个人面板。"], ["提交申请表或回复审查意见", "上传课程伦理表格、完成修改意见，或提交受控修订申请。"], ["追踪状态与完整审计记录", "实时查看审批进度、后续步骤、修订编号，并下载附 QR 验证码的批准证书。"]],
-          foot: "EAS · 课程研究伦理审批系统 · Wilkinson Daniel Wong Gonzales · 香港中文大学英文系"
-        },
-        lnu: {
-          topL: "EAS · 01 // COURSE-USE ETHICS REVIÈW", topR: "HIŌ'NG-KÁNG TIŌ'NG-BUN TUA-ÓH · CUHK",
-          h1: ["Submît, trâck", "& verifỳ"],
-          lead: "Tsuān-bun ho' Prof. Gonzales e clâss kap capstonè hak-seūng iēng e course-use ethics approval portàl. Dî ē-tsuê iēng Googlè o 6-digit email verification codê sign ìn lai managê applicatiôns kap amendmênts.",
-          btns: ["Khuī EAS Portàl ↗", "Verifỳ Certificatê ↓", "Verifỳ Codê"],
-          pts: ["Dî e projêct tioh iēng tó tsi-ge review pathwày?", "Certificate Verificatiòn", "EAS Tsiûⁿ-wâ Wôrk"],
-          metas: ["SUÁN DÎ E SCENARIÒ", "MIÉN SIGN-ÌN", "SĀⁿ-GE CLEAR STÊPS"],
-          pNums: ["01 · CLÂSS / CAPSTONÈ", "02 · PUBLICATIÒN / THESÎS", "03 · POST-APPROVÀL"],
-          pCards: ["Prof. Gonzales e class projêct o capstonè", "Journal papèr, conference tâlk o MPhil/PhD thesîs", "Approved diaû-aū bêh kái methôds o instrumênts"],
-          vDesc: "Tshiáⁿ entèr EAS certificate QR codê pīⁿ-á e 12-character hex codê, to ē-tsuê tsík-sí verifỳ signed public recôrd.",
-          steps: [["Iēng Googlè o email codê sign ìn", "Nng-ge methôds lóng connêct sáng e verified emaìl, tapos khuī dî e dashboârd."], ["Submît fôrms o replỳ feedbâck", "Uploâd course ethics materiâls, revisiôns o controlled amendmênt."], ["Trâck statûs & audit traìl", "Khuâⁿ live statûs, Amendment ID, kap downloâd QR-verifiablè certificatê."]],
-          foot: "EAS · Wilkinson Daniel Wong Gonzales · Department of English · CUHK"
-        }
-      }[curLang];
-      if (E) {
-        document.getElementById("easTopLeft").textContent = E.topL;
-        document.getElementById("easTopRight").textContent = E.topR;
-        const h1 = document.querySelector(".step-h"); if (h1) h1.innerHTML = `${E.h1[0]}<span class="s2">${E.h1[1]}</span>`;
-        const ld = document.querySelector(".lead"); if (ld) ld.textContent = E.lead;
-        const b1 = document.querySelector(".btn-dark"), b2 = document.querySelector(".btn-soft"), bv = document.querySelector(".verify-row button");
-        if (b1) b1.textContent = E.btns[0]; if (b2) b2.textContent = E.btns[1]; if (bv) bv.textContent = E.btns[2];
-        document.querySelectorAll(".panel-title").forEach((el, i) => { if (E.pts[i]) el.textContent = E.pts[i]; });
-        E.metas.forEach((m, i) => { const el = document.getElementById("easMeta" + i); if (el) el.textContent = m; });
-        document.querySelectorAll(".path-num").forEach((el, i) => { if (E.pNums[i]) el.textContent = E.pNums[i]; });
-        document.querySelectorAll(".path-name").forEach((el, i) => { if (E.pCards[i]) el.textContent = E.pCards[i]; });
-        document.getElementById("easVerifyDesc").textContent = E.vDesc;
-        document.querySelectorAll(".r-title").forEach((el, i) => { if (E.steps[i]) el.textContent = E.steps[i][0]; });
-        document.querySelectorAll(".r-desc").forEach((el, i) => { if (E.steps[i]) el.textContent = E.steps[i][1]; });
-        document.getElementById("easFoot").textContent = E.foot;
-        setPath(activePath);
-      }
-      reportH();
-    }
-  });
-  const direct = new URLSearchParams(location.search).get('cert'); if (direct) verifyCode(direct);
   let lastH = 0;
   function reportH() {
     const el = document.querySelector(".eas"); if (!el) return;
@@ -423,6 +363,118 @@
     lastH = h;
     try { window.parent.postMessage({ type: "embedHeight", id: "ethics", height: h }, "*"); } catch (_) {}
   }
+  function applyEasLang(lang) {
+    curLang = ["en", "zh-Hant", "zh-Hans", "yue", "lnu", "fil"].includes(lang) ? lang : "en";
+    document.documentElement.lang = curLang === "lnu" ? "nan-Latn" : curLang;
+    const E = {
+      en: {
+        topL: "EAS · 01 // COURSE-USE ETHICS REVIEW", topR: "DEPARTMENT OF ENGLISH · CUHK",
+        h1: ["Submit, track", "& verify"],
+        lead: "Course-use ethics approval for students in Prof. Gonzales’ classes, courses, and capstone supervision. Sign in with Google or receive a six-digit email verification code to manage applications and amendments.",
+        btns: ["Open EAS Portal ↗", "Verify a Certificate ↓", "Verify Code"],
+        pts: ["Which review pathway applies to your project?", "Certificate Verification", "How EAS Works"],
+        metas: ["SELECT YOUR SCENARIO", "NO SIGN-IN REQUIRED", "3 CLEAR STEPS"],
+        pNums: ["01 · COURSE / CAPSTONE", "02 · PUBLICATION / THESIS", "03 · POST-APPROVAL"],
+        pCards: ["Class project or capstone under Prof. Gonzales", "Journal paper, conference talk, or MPhil/PhD thesis", "Changing methods or instruments after approval"],
+        vDesc: "Enter the 12-character hexadecimal code printed beside the QR code on any issued EAS certificate to verify its signed public record.",
+        steps: [["Sign in with Google or email code", "Both methods connect to the same verified email identity and open your mobile-friendly dashboard."], ["Submit forms or respond to feedback", "Upload course ethics materials, complete requested revisions, or file a controlled amendment."], ["Track status & audit trail", "View live status, next steps, Amendment ID, and download your QR-verifiable approval certificate."]],
+        foot: "EAS · Wilkinson Daniel Wong Gonzales · Department of English · The Chinese University of Hong Kong"
+      },
+      "zh-Hant": {
+        topL: "EAS · 01 // 課程研究倫理審查", topR: "香港中文大學英文系",
+        h1: ["提交與追蹤", "倫理審查"],
+        lead: "專為 Wilkinson Daniel Wong Gonzales 教授任教課程及畢業專題學生而設之課程用途研究倫理審批系統。可使用 Google 登入或透過六位數電郵驗證碼管理申請及修訂。",
+        btns: ["開啟 EAS 系統 ↗", "驗證倫理證書 ↓", "驗證編號"],
+        pts: ["您的項目適用哪一種倫理審查路徑？", "證書真偽驗證", "EAS 運作流程"],
+        metas: ["選擇適用情境", "無需登入", "三個清晰步驟"],
+        pNums: ["01 · 課堂／畢業專題", "02 · 期刊發表／學位論文", "03 · 獲批後修訂"],
+        pCards: ["Gonzales 教授指導之課堂或畢業專題", "期刊論文、國際會議報告或 MPhil／PhD 學位論文", "獲批後需修改研究方法或問卷工具"],
+        vDesc: "請輸入已簽發 EAS 證書二維碼旁之 12 位十六進制編號，即時查驗其電子簽署公開紀錄。",
+        steps: [["以 Google 或電郵驗證碼登入", "兩種方式均綁定同一已驗證電郵身份，並開啟支援手機瀏覽的個人面板。"], ["提交申請表或回覆審查意見", "上載課程倫理表格、完成修改意見，或提交受控修訂申請。"], ["追蹤狀態與完整審計紀錄", "即時檢視審批進度、後續步驟、修訂編號，並下載附 QR 驗證碼之批准證書。"]],
+        foot: "EAS · 課程研究倫理審批系統 · Wilkinson Daniel Wong Gonzales · 香港中文大學英文系"
+      },
+      "zh-Hans": {
+        topL: "EAS · 01 // 课程研究伦理审查", topR: "香港中文大学英文系",
+        h1: ["提交与追踪", "伦理审查"],
+        lead: "专为 Wilkinson Daniel Wong Gonzales 教授任教课程及毕业专题学生而设的课程用途研究伦理审批系统。可使用 Google 登录或通过六位数邮件验证码管理申请及修订。",
+        btns: ["打开 EAS 系统 ↗", "验证伦理证书 ↓", "验证编号"],
+        pts: ["您的项目适用哪一种伦理审查路径？", "证书真伪验证", "EAS 运行流程"],
+        metas: ["选择适用情境", "无需登录", "三个清晰步骤"],
+        pNums: ["01 · 课堂／毕业专题", "02 · 期刊发表／学位论文", "03 · 获批后修订"],
+        pCards: ["Gonzales 教授指导的课堂或毕业专题", "期刊论文、国际会议报告或 MPhil／PhD 学位论文", "获批后需修改研究方法或问卷工具"],
+        vDesc: "请输入已签发 EAS 证书二维码旁的 12 位十六进制编号，即时查验其电子签署公开记录。",
+        steps: [["以 Google 或邮件验证码登录", "两种方式均绑定同一已验证邮箱身份，并打开支持手机浏览的个人面板。"], ["提交申请表或回复审查意见", "上传课程伦理表格、完成修改意见，或提交受控修订申请。"], ["追踪状态与完整审计记录", "实时查看审批进度、后续步骤、修订编号，并下载附 QR 验证码的批准证书。"]],
+        foot: "EAS · 课程研究伦理审批系统 · Wilkinson Daniel Wong Gonzales · 香港中文大学英文系"
+      },
+      yue: {
+        topL: "EAS · 01 // 課程研究倫理審查", topR: "香港中文大學英文系",
+        h1: ["交表、追蹤", "同驗證證書"],
+        lead: "專為讀緊 Gonzales 教授 course 同埋做 capstone 嘅同學而設嘅課程研究 ethics 審批系統。用 Google 登入或者收六位數 email 驗證碼，就可以隨時管理申請同修改。",
+        btns: ["開 EAS 系統 ↗", "驗證倫理證書 ↓", "即刻驗證"],
+        pts: ["你個項目應該行邊條審查路線？", "驗證倫理證書真偽", "EAS 點樣用"],
+        metas: ["揀返你嘅情況", "唔使登入", "三個清楚步驟"],
+        pNums: ["01 · 課堂／CAPSTONE", "02 · 發表 PAPER／學位論文", "03 · 批咗之後改動"],
+        pCards: ["Gonzales 教授教嘅課堂項目或者 capstone", "期刊 paper、學術會議報告，或者 MPhil／PhD 論文", "批咗之後想改研究方法或者問卷工具"],
+        vDesc: "輸入 EAS 證書上面 QR code 隔離嗰 12 位十六進制編號，就可以即刻 check 吓份電子簽署公開紀錄係咪真。",
+        steps: [["用 Google 或者 email 驗證碼登入", "兩種方法都係連去同一個驗證咗嘅 email 帳戶，手機同電腦都睇得清楚。"], ["交申請表或者回覆意見", "上載課程 ethics 表格、跟住意見修改，或者交獲批後嘅受控修訂申請。"], ["睇實進度同埋完整紀錄", "隨時 check 審批去到邊、下一步做乜、Amendment ID，仲可以下載附 QR code 嘅批准證書。"]],
+        foot: "EAS · 課程研究倫理審批系統 · Wilkinson Daniel Wong Gonzales · 香港中文大學英文系"
+      },
+      fil: {
+        topL: "EAS · 01 // PAGSUSURI SA ETIKA SA KURSO", topR: "DEPARTAMENTO NG INGLES · CUHK",
+        h1: ["Mag-submit, subaybayan", "at mag-verify"],
+        lead: "Sistema ng pag-apruba sa etika sa pananaliksik para sa mga estudyante sa mga kurso at capstone sa ilalim ni Prof. Gonzales. Mag-sign in gamit ang Google o anim na digit na email verification code para pamahalaan ang mga aplikasyon at amendment.",
+        btns: ["Buksan ang EAS Portal ↗", "I-verify ang Sertipiko ↓", "I-verify ang Code"],
+        pts: ["Aling proseso ng pagsusuri ang angkop sa proyekto mo?", "Beripikasyon ng Sertipiko", "Paano Gumagana ang EAS"],
+        metas: ["PILIIN ANG SITWASYON MO", "HINDI KAILANGAN MAG-SIGN IN", "3 MALINAW NA HAKBANG"],
+        pNums: ["01 · KURSO / CAPSTONE", "02 · PUBLIKASYON / TESIS", "03 · PAGKATAPOS MAAPRUBAHAN"],
+        pCards: ["Proyekto sa klase o capstone sa ilalim ni Prof. Gonzales", "Artikulo sa journal, presentasyon sa kumperensya, o MPhil/PhD thesis", "Pagbabago ng metodo o instrumento pagkatapos maaprubahan"],
+        vDesc: "Ilagay ang 12-character na hexadecimal code sa tabi ng QR code sa anumang inisyung sertipiko ng EAS para ma-verify ang pirmadong pampublikong tala nito.",
+        steps: [["Mag-sign in gamit ang Google o email code", "Parehong kumokonekta sa iisang beripikadong email at magbubukas ng iyong mobile-friendly na dashboard."], ["Mag-submit ng form o tumugon sa puna", "Mag-upload ng materyales sa etika sa kurso, tapusin ang hiniling na rebisyon, o magpasa ng kontroladong amendment."], ["Subaybayan ang status at talaan", "Tingnan ang live na status, susunod na hakbang, Amendment ID, at i-download ang iyong sertipiko na may QR code."]],
+        foot: "EAS · Wilkinson Daniel Wong Gonzales · Departamento ng Ingles · The Chinese University of Hong Kong"
+      },
+      lnu: {
+        topL: "EAS · 01 // COURSE-USE ETHICS REVIÈW", topR: "HIŌ'NG-KÁNG TIŌ'NG-BUN TUA-ÓH · CUHK",
+        h1: ["Submît, trâck", "& verifỳ"],
+        lead: "Tsuān-bun ho' Prof. Gonzales e clâss kap capstonè hak-seūng iēng e course-use ethics approval portàl. Dî ē-tsuê iēng Googlè o 6-digit email verification codê sign ìn lai managê applicatiôns kap amendmênts.",
+        btns: ["Khuī EAS Portàl ↗", "Verifỳ Certificatê ↓", "Verifỳ Codê"],
+        pts: ["Dî e projêct tioh iēng tó tsi-ge review pathwày?", "Certificate Verificatiòn", "EAS Tsiûⁿ-wâ Wôrk"],
+        metas: ["SUÁN DÎ E SCENARIÒ", "MIÉN SIGN-ÌN", "SĀⁿ-GE CLEAR STÊPS"],
+        pNums: ["01 · CLÂSS / CAPSTONÈ", "02 · PUBLICATIÒN / THESÎS", "03 · POST-APPROVÀL"],
+        pCards: ["Prof. Gonzales e class projêct o capstonè", "Journal papèr, conference tâlk o MPhil/PhD thesîs", "Approved diaû-aū bêh kái methôds o instrumênts"],
+        vDesc: "Tshiáⁿ entèr EAS certificate QR codê pīⁿ-á e 12-character hex codê, to ē-tsuê tsík-sí verifỳ signed public recôrd.",
+        steps: [["Iēng Googlè o email codê sign ìn", "Nng-ge methôds lóng connêct sáng e verified emaìl, tapos khuī dî e dashboârd."], ["Submît fôrms o replỳ feedbâck", "Uploâd course ethics materiâls, revisiôns o controlled amendmênt."], ["Trâck statûs & audit traìl", "Khuâⁿ live statûs, Amendment ID, kap downloâd QR-verifiablè certificatê."]],
+        foot: "EAS · Wilkinson Daniel Wong Gonzales · Department of English · CUHK"
+      }
+    }[curLang];
+    if (E) {
+      document.getElementById("easTopLeft").textContent = E.topL;
+      document.getElementById("easTopRight").textContent = E.topR;
+      const h1 = document.querySelector(".step-h"); if (h1) h1.innerHTML = `${E.h1[0]}<span class="s2">${E.h1[1]}</span>`;
+      const ld = document.querySelector(".lead"); if (ld) ld.textContent = E.lead;
+      const b1 = document.querySelector(".btn-dark"), b2 = document.querySelector(".btn-soft"), bv = document.querySelector(".verify-row button");
+      if (b1) b1.textContent = E.btns[0]; if (b2) b2.textContent = E.btns[1]; if (bv) bv.textContent = E.btns[2];
+      document.querySelectorAll(".panel-title").forEach((el, i) => { if (E.pts[i]) el.textContent = E.pts[i]; });
+      E.metas.forEach((m, i) => { const el = document.getElementById("easMeta" + i); if (el) el.textContent = m; });
+      document.querySelectorAll(".path-num").forEach((el, i) => { if (E.pNums[i]) el.textContent = E.pNums[i]; });
+      document.querySelectorAll(".path-name").forEach((el, i) => { if (E.pCards[i]) el.textContent = E.pCards[i]; });
+      document.getElementById("easVerifyDesc").textContent = E.vDesc;
+      document.querySelectorAll(".r-title").forEach((el, i) => { if (E.steps[i]) el.textContent = E.steps[i][0]; });
+      document.querySelectorAll(".r-desc").forEach((el, i) => { if (E.steps[i]) el.textContent = E.steps[i][1]; });
+      document.getElementById("easFoot").textContent = E.foot;
+      setPath(activePath);
+    }
+    reportH();
+  }
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if (d.type === 'EAS_CERT') verifyCode(d.cert);
+    if ((d.type === 'setLang' || d.type === 'wdwg-lang') && d.lang) {
+      applyEasLang(d.lang);
+    }
+  });
+  const urlP = new URLSearchParams(location.search);
+  const initLang = urlP.get('lang'); if (initLang) applyEasLang(initLang);
+  const direct = urlP.get('cert'); if (direct) verifyCode(direct);
   if (window.ResizeObserver) new ResizeObserver(reportH).observe(document.querySelector(".eas"));
   window.addEventListener("resize", reportH);
   reportH();
