@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Academic Tree — Wilkinson Daniel Wong Gonzales</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; }
+  :root {
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+    --ink: #0a0a0a;
+    --ink-2: #2c2c2c;
+    --mid: #595959;
+    --muted: #7c7c7c;
+    --hair: rgba(10, 10, 10, 0.10);
+    --surface: rgba(255, 255, 255, 0.88);
+    --pill: rgba(10, 10, 10, 0.068);
+  }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: transparent; color: var(--ink); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased; overflow: hidden;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  #app {
+    width: 100%; height: 100vh; min-height: 620px;
+    display: grid; grid-template-rows: auto auto auto 1fr auto;
+    background: transparent; position: relative;
+  }
+
+  /* Row 1: Main Toolbar */
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 16px; padding: 6px 4px 10px; border-bottom: 1px solid var(--hair);
+  }
+  .bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .bar-tabs { display: inline-flex; gap: 16px; }
+  .tbtn {
+    background: none; border: none; padding: 5px 0; cursor: pointer;
+    font-family: var(--sans); font-size: 14px; font-weight: 600;
+    color: var(--muted); position: relative; min-height: 34px;
+  }
+  .tbtn:hover, .tbtn.act { color: var(--ink); }
+  .tbtn.act::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink);
+  }
+  #scholarSearch {
+    border: none; border-bottom: 1.5px solid rgba(10,10,10,0.22); background: transparent;
+    font-family: var(--sans); font-size: 13px; color: var(--ink);
+    padding: 5px 2px; width: 205px; outline: none;
+  }
+  #scholarSearch:focus { border-bottom-color: var(--ink); }
+  #scholarSearch::placeholder { color: #828282; }
+
+  .bar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+  .ctrl {
+    background: var(--pill); border: none; border-radius: 2px;
+    padding: 6px 10px; cursor: pointer; min-height: 32px;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em;
+    color: var(--ink-2); transition: all 0.16s ease;
+  }
+  .ctrl:hover { background: rgba(10,10,10,0.14); color: var(--ink); }
+  .ctrl.act { background: var(--ink); color: #ffffff; font-weight: 600; }
+
+  /* Row 2: Supervisee Quick Lineage Finder */
+  .student-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+    padding: 8px 4px; border-bottom: 1px solid var(--hair);
+    background: rgba(10,10,10,0.025);
+  }
+  .strip-lbl {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--mid); margin-right: 4px;
+  }
+  .schip {
+    background: rgba(255,255,255,0.86); border: none; border-radius: 2px;
+    padding: 5px 10px; cursor: pointer; font-family: var(--sans);
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+    transition: all 0.16s ease;
+  }
+  .schip:hover { background: rgba(10,10,10,0.12); color: var(--ink); }
+  .schip.act { background: var(--ink); color: #fff; }
+
+  /* Row 3: Iconic Branches & Historical Eras */
+  .branch-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
+    padding: 7px 4px; border-bottom: 1px solid var(--hair);
+    font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+  }
+  .bchip {
+    background: none; border: none; padding: 4px 0; cursor: pointer;
+    font-family: var(--sans); font-size: 12.5px; font-weight: 500; color: var(--mid);
+  }
+  .bchip:hover, .bchip.act { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Interactive Canvas Stage */
+  #stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
+  svg#treeSvg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; }
+  svg#treeSvg.dragging { cursor: grabbing; }
+
+  /* UNMISTAKABLE ANIMATED DIRECTIONAL LINEAGE ARROWS */
+  @keyframes arrowDash { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+  .branch {
+    fill: none; stroke: rgba(10,10,10,0.48); stroke-linecap: round;
+    transition: opacity 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease;
+  }
+  .branch.dim { opacity: 0.08 !important; }
+  .branch.lit { opacity: 1 !important; stroke: #0a0a0a !important; }
+  .branch-dash-flow {
+    fill: none; stroke: #ffffff; stroke-width: 2.0; stroke-dasharray: 6 30;
+    stroke-linecap: round; opacity: 0.92; pointer-events: none;
+    animation: arrowDash 1.35s linear infinite;
+  }
+  .flow-chevron { fill: #0a0a0a; stroke: #ffffff; stroke-width: 1.0; pointer-events: none; }
+
+  .node-g { cursor: pointer; transition: opacity 0.25s ease; }
+  .node-g.dim { opacity: 0.14; }
+  .node-g:hover .node-dot { stroke-width: 2.8; }
+  .node-name { font-family: var(--sans); fill: #0a0a0a; font-weight: 700; letter-spacing: -0.028em; }
+  .node-name.root-name { font-weight: 800; letter-spacing: -0.042em; }
+  .node-aff { font-family: var(--mono); fill: #555555; letter-spacing: 0.04em; }
+  .gen-rule { stroke: rgba(10,10,10,0.08); stroke-dasharray: 2 5; }
+  .gen-tag { font-family: var(--mono); font-size: 11px; fill: #707070; letter-spacing: 0.09em; text-transform: uppercase; }
+
+  /* FLOATING SCHOLAR DOSSIER POP-UP BUBBLE — MOODBOARD AVENIA / GREYDIENT SPECIMEN CARD (ZERO BOLD BARS!) */
+  #scholarBubble {
+    display: none; position: absolute; right: 14px; top: 14px; z-index: 40;
+    width: 322px; max-width: calc(100% - 28px); max-height: calc(100% - 28px);
+    overflow-y: auto; opacity: 1;
+    background: linear-gradient(168deg, #ffffff 0%, #f5f5f5 100%);
+    border: 1px solid rgba(10,10,10,0.11); border-radius: 6px;
+    box-shadow: 0 22px 54px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.04);
+    padding: 15px 17px 15px;
+  }
+  #scholarBubble::before {
+    content: ""; position: absolute; top: 0; right: 0; width: 120px; height: 90px;
+    background-image: radial-gradient(rgba(10,10,10,0.13) 1px, transparent 1px);
+    background-size: 6px 6px;
+    mask-image: radial-gradient(circle at top right, rgba(0,0,0,0.8), transparent 72%);
+    -webkit-mask-image: radial-gradient(circle at top right, rgba(0,0,0,0.8), transparent 72%);
+    pointer-events: none;
+  }
+  #scholarBubble.open { display: block; }
+  @keyframes bubbleIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bub-head { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
+  .bub-avatar {
+    width: 48px; height: 48px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    background: #0a0a0a; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: 0.04em;
+    position: relative;
+  }
+  .bub-avatar img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    filter: grayscale(100%) contrast(1.12); display: block;
+  }
+  .bub-meta { flex: 1; min-width: 0; }
+  .bub-role {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--mid); margin-bottom: 2px;
+  }
+  .bub-name { font-size: 17.5px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; color: var(--ink); }
+  .bub-aff { font-size: 12px; color: var(--mid); margin-top: 2px; line-height: 1.35; }
+  .bub-close {
+    position: absolute; top: 12px; right: 12px; background: var(--pill); border: none;
+    width: 26px; height: 26px; font-family: var(--mono); font-size: 13px; cursor: pointer;
+    color: var(--ink); display: flex; align-items: center; justify-content: center;
+  }
+  .bub-close:hover { background: var(--ink); color: #fff; }
+  .bub-bio { font-size: 12.4px; line-height: 1.48; color: var(--ink-2); margin: 0 0 9px; }
+  .bub-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 9px; }
+  .bub-tag {
+    background: var(--pill); padding: 3px 8px; font-family: var(--mono);
+    font-size: 9.8px; color: var(--ink-2); letter-spacing: 0.02em;
+  }
+  .bub-lineage-box {
+    background: linear-gradient(135deg, rgba(10,10,10,0.042) 0%, rgba(255,255,255,0.72) 100%);
+    padding: 10px 12px; margin-bottom: 10px;
+    border: 1px solid rgba(10,10,10,0.085); border-radius: 4px;
+    font-size: 11.8px; line-height: 1.48; color: var(--ink-2);
+  }
+  .bub-lineage-box strong { color: var(--ink); }
+  .bub-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+  .bub-btn {
+    background: #0a0a0a; color: #fff; border: none; padding: 8px 12px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em;
+    text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .bub-btn.soft { background: var(--pill); color: var(--ink); }
+  .bub-btn:hover { opacity: 0.85; }
+
+  /* Mobile Vertical Tree (< 520px) */
+  #mobileTreeView { display: none; position: absolute; inset: 0; overflow-y: auto; padding: 14px 4px 28px; }
+  #mobileTreeView.open { display: block; }
+  .mt-lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--mid); margin: 0 0 8px 2px; }
+  .mt-group { position: relative; padding-left: 22px; display: flex; flex-direction: column; gap: 9px; }
+  .mt-group::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1.8px; background: rgba(10,10,10,0.28); }
+  .mt-card { position: relative; background: var(--surface); padding: 12px 14px; cursor: pointer; }
+  .mt-card::before { content: ""; position: absolute; left: -15px; top: 20px; width: 15px; height: 1px; background: rgba(10,10,10,0.42); }
+  .mt-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+  .mt-aff { font-family: var(--mono); font-size: 10.5px; color: var(--mid); margin-top: 2px; text-transform: uppercase; }
+  .mt-root { margin: 16px 0; padding: 16px; background: #0a0a0a; color: #fff; cursor: pointer; }
+  .mt-root-name { font-size: 21px; font-weight: 800; letter-spacing: -0.038em; line-height: 1.08; }
+  .mt-root-sub { font-family: var(--mono); font-size: 10.5px; color: rgba(255,255,255,0.72); margin-top: 5px; }
+
+  /* Lineage Index View */
+  #indexView { display: none; position: absolute; inset: 0; overflow-y: auto; padding: 16px 4px 28px; }
+  #indexView.open { display: block; }
+  .idx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 24px; }
+  @media (max-width: 720px) { .idx-grid { grid-template-columns: 1fr; } }
+  .idx-col-title { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--mid); border-bottom: 1px solid rgba(10,10,10,0.16); padding-bottom: 7px; margin-bottom: 10px; }
+  .idx-item { padding: 11px 6px; border-bottom: 1px solid var(--hair); cursor: pointer; }
+  .idx-item:hover { background: rgba(255,255,255,0.75); }
+  .idx-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+  .idx-aff { font-family: var(--mono); font-size: 10.5px; color: var(--mid); margin-top: 2px; }
+  .idx-chain { font-size: 12.5px; color: #3d3d3d; margin-top: 5px; line-height: 1.48; }
+
+  /* Bottom Dossier & Era Bar */
+  .trace-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 16px; padding: 10px 4px 4px; border-top: 1px solid var(--hair);
+  }
+  .dossier { flex: 1; min-width: 220px; }
+  .dossier-role { font-family: var(--mono); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--mid); margin-bottom: 2px; }
+  #tracePath { font-size: 13.2px; font-weight: 500; line-height: 1.45; color: var(--ink); }
+  #tracePath strong { font-weight: 800; }
+  .foot-right { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; }
+
+  @media (max-width: 520px) {
+    #scholarSearch { width: 100%; }
+    .bar-left { width: 100%; justify-content: space-between; }
+    .bar-controls { display: none !important; }
+    #scholarBubble { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 68%; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <div class="bar-left">
+      <div class="bar-tabs">
+        <button class="tbtn act" id="tabTree" onclick="setView('tree')">Organic Tree</button>
+        <button class="tbtn" id="tabIndex" onclick="setView('index')">Lineage Index</button>
+      </div>
+      <input id="scholarSearch" type="text" placeholder="Search scholar (Labov, Boas, Hiramoto...)" autocomplete="off" />
+    </div>
+    <div class="bar-controls" id="treeControls">
+      <button class="ctrl act" id="btnDepth2" onclick="setDepth(2)">2 Gen</button>
+      <button class="ctrl" id="btnDepth3" onclick="setDepth(3)">3 Gen</button>
+      <button class="ctrl" id="btnDepth5" onclick="setDepth(5)">5 Gen</button>
+      <button class="ctrl" id="btnDepth7" onclick="setDepth(7)">Full (7)</button>
+      <button class="ctrl" onclick="zoomBy(1.22)">+</button>
+      <button class="ctrl" onclick="zoomBy(0.82)">−</button>
+      <button class="ctrl" onclick="fitView(true)">Fit</button>
+    </div>
+  </header>
+
+  <!-- SUPERVISEE ONE-CLICK LINEAGE FINDER -->
+  <div class="student-strip" id="studentStrip">
+    <span class="strip-lbl">FIND SUPERVISEE LINEAGE:</span>
+    <button class="schip" data-stu="Leon Liu Guangxiang" onclick="traceSupervisee('Leon Liu Guangxiang')">Leon Liu</button>
+    <button class="schip" data-stu="Christy Ou Shufen" onclick="traceSupervisee('Christy Ou Shufen')">Christy Ou</button>
+    <button class="schip" data-stu="Bryan Zhang Tianyi" onclick="traceSupervisee('Bryan Zhang Tianyi')">Bryan Zhang</button>
+    <button class="schip" data-stu="Lizzy Feng Jianing" onclick="traceSupervisee('Lizzy Feng Jianing')">Lizzy Feng</button>
+    <button class="schip" data-stu="Echo Zhou Shenyan" onclick="traceSupervisee('Echo Zhou Shenyan')">Echo Zhou</button>
+    <button class="schip" data-stu="Arius Tse Wing Yan" onclick="traceSupervisee('Arius Tse Wing Yan')">Arius Tse</button>
+  </div>
+
+  <!-- ICONIC LINEAGES & ERAS -->
+  <div class="branch-strip" id="branchStrip">
+    <span id="branchSpotLbl">LINEAGE SPOTLIGHT:</span>
+    <button class="bchip act" id="branchAllBtn" data-b="all" onclick="highlightBranch('all')">All</button>
+    <button class="bchip" data-b="Labov" onclick="highlightBranch('Labov')">Saussure → Labov</button>
+    <button class="bchip" data-b="Fillmore" onclick="highlightBranch('Fillmore')">Boas → Sapir → Fillmore</button>
+    <button class="bchip" data-b="Halle" onclick="highlightBranch('Halle')">Jakobson → Halle</button>
+    <button class="bchip" data-b="Kuno" onclick="highlightBranch('Kuno')">Kuno → Baptista</button>
+  </div>
+
+  <main id="stage">
+    <svg id="treeSvg" role="img" aria-label="Interactive academic family tree of Wilkinson Daniel Wong Gonzales">
+      <defs>
+        <radialGradient id="rootAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0a0a0a" stop-opacity="0.09"/>
+          <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+        </radialGradient>
+        <!-- Crisp directional arrowheads pointing Mentor -> Mentee -->
+        <marker id="arrowDim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="rgba(10,10,10,0.48)"/>
+        </marker>
+        <marker id="arrowLit" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+          <path d="M 0.5 1 L 9 5 L 0.5 9 z" fill="#0a0a0a"/>
+        </marker>
+      </defs>
+      <g id="viewport"></g>
+    </svg>
+
+    <!-- FLOATING SCHOLAR DOSSIER POP-UP BUBBLE -->
+    <aside id="scholarBubble" aria-live="polite"></aside>
+
+    <section id="mobileTreeView"></section>
+    <section id="indexView"></section>
+  </main>
+
+  <footer class="trace-foot">
+    <div class="dossier">
+      <div class="dossier-role" id="dossierRole">CLICK ANY SCHOLAR OR SUPERVISEE ABOVE TO OPEN PROFILE &amp; ANIMATE LINEAGE ARROWS</div>
+      <div id="tracePath"><strong>Wilkinson Daniel Wong Gonzales</strong> — 5 Direct Advisors · 6 CUHK Supervisees · 7 Documented Generations</div>
+    </div>
+    <div class="foot-right">
+      <button class="ctrl" id="btnReset" onclick="resetAll()" style="display:none;">Reset View ×</button>
+      <a href="https://academictree.org/linguistics/tree.php?pid=890758&pnodecount=7&cnodecount=2&fontsize=1" target="_blank" rel="noopener">AcademicTree ↗</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // REAL UP-TO-DATE SCHOLAR METADATA (official websites, current roles, research interests, & verified portraits)
+  const PROFILES = {
+    "Wilkinson Daniel Wong Gonzales": {
+      role: "Assistant Professor of Applied English Linguistics",
+      org: "The Chinese University of Hong Kong (PhD Univ. of Michigan)",
+      bio: "Sociolinguist and contact linguist investigating World Englishes, Lánnang-uè, corpus linguistics, and multilingual variation across Hong Kong, the Philippines, and Singapore.",
+      interests: ["Sociolinguistics", "World Englishes", "Language Contact", "Lánnang-uè", "Corpus Linguistics"],
+      url: "https://www.wdwgonzales.com",
+      oaId: "A5083833634",
+      orcid: "https://orcid.org/0000-0001-6073-256X",
+      photo: "../assets/portrait_cutout_bw.png"
+    },
+    "Mie Hiramoto": {
+      role: "Associate Professor of Linguistics",
+      org: "National University of Singapore (PhD Univ. of Hawaiʻi at Mānoa)",
+      bio: "Direct MA thesis advisor at NUS. Renowned for research on Colloquial Singapore English (Singlish), linguistic anthropology, language and gender/sexuality, and contact varieties.",
+      interests: ["Sociolinguistics", "Linguistic Anthropology", "Language & Gender", "Contact Linguistics", "Singlish"],
+      url: "https://orcid.org/0000-0001-6090-6873",
+      oaId: "A5016376357",
+      orcid: "https://orcid.org/0000-0001-6090-6873"
+    },
+    "Leslie Lee": {
+      role: "Associate Professor & Deputy Head of Department",
+      org: "National University of Singapore (PhD UC San Diego)",
+      bio: "Direct advisor at NUS. Specializes in formal syntax, morphology, semantics, and core theoretical linguistics.",
+      interests: ["Syntax", "Morphology", "Semantics", "Theoretical Linguistics"],
+      url: "https://scholar.google.com/scholar?q=author:%22Leslie+Lee%22+linguistics+syntax",
+      searchQuery: "\"Leslie Lee\" linguistics syntax"
+    },
+    "Marlyse Baptista": {
+      role: "President's Distinguished Professor of Linguistics",
+      org: "University of Pennsylvania (formerly Univ. of Michigan)",
+      bio: "PhD dissertation co-chair at Michigan. Leading authority on pidgin and creole languages (notably Cape Verdean Creole), language emergence, and cognition in language contact.",
+      interests: ["Creole & Pidgin Studies", "Language Contact", "Morphosyntax", "Language Emergence"],
+      url: "https://orcid.org/0009-0001-3794-4262",
+      oaId: "A5039314406",
+      orcid: "https://orcid.org/0009-0001-3794-4262"
+    },
+    "Sarah G. Thomason": {
+      role: "Bernard Bloch Distinguished Professor Emerita",
+      org: "University of Michigan · Former LSA President & Editor of Language",
+      bio: "PhD advisor at Michigan and foundational scholar of language contact theory, historical linguistics, and endangered language documentation.",
+      interests: ["Language Contact", "Historical Linguistics", "Language Documentation", "Mixed Languages"],
+      url: "https://openalex.org/authors/A5075361279",
+      oaId: "A5075361279"
+    },
+    "Andries W. Coetzee": {
+      role: "Professor of Linguistics & Director of Graduate Studies",
+      org: "University of Michigan · Former Editor-in-Chief of Language (2017–2023)",
+      bio: "PhD advisor at Michigan. Researches phonological theory, laboratory phonetics, speech processing, and variation in African and contact languages.",
+      interests: ["Phonology", "Laboratory Phonetics", "Speech Processing", "Language Variation"],
+      url: "https://orcid.org/0000-0003-4535-3603",
+      oaId: "A5034712795",
+      orcid: "https://orcid.org/0000-0003-4535-3603"
+    },
+    "Leon Liu Guangxiang": {
+      role: "PhD Alumnus (CUHK) · Research-Track Professor",
+      org: "Southeast University (PhD Applied English Linguistics, CUHK)",
+      bio: "Supervised at CUHK. Researches AI-mediated informal digital learning of English, digital literacies, sociolinguistics, and linguistic landscapes.",
+      interests: ["Digital Literacies", "AI & Language Learning", "Linguistic Landscapes", "Applied Linguistics"],
+      url: "https://orcid.org/0000-0002-5361-268X",
+      oaId: "A5075800789",
+      orcid: "https://orcid.org/0000-0002-5361-268X",
+      searchQuery: "\"Guangxiang Liu\" OR \"Leon Liu\" applied linguistics"
+    },
+    "Christy Ou Shufen": {
+      role: "Postgraduate Researcher",
+      org: "Department of English, CUHK",
+      bio: "Supervised at CUHK. Investigates sociolinguistics, linguistic landscapes, multilingualism, and second-language academic writing & assessment.",
+      interests: ["Sociolinguistics", "Linguistic Landscapes", "Multilingualism", "L2 Writing"],
+      url: "https://orcid.org/0009-0004-9317-4743",
+      oaId: "A5119347019",
+      orcid: "https://orcid.org/0009-0004-9317-4743",
+      searchQuery: "\"Shufen Ou\" OR \"Christy Ou\" linguistics"
+    },
+    "Bryan Zhang Tianyi": {
+      role: "Postgraduate Researcher",
+      org: "Department of English, CUHK",
+      bio: "Supervised at CUHK in Applied English Linguistics, working on empirical sociolinguistics, discourse variation, and multilingual communication.",
+      interests: ["Applied Linguistics", "Sociolinguistics", "Multilingualism", "Corpus Methods"],
+      url: "https://scholar.google.com/scholar?q=%22Tianyi+Zhang%22+linguistics+CUHK",
+      searchQuery: "\"Tianyi Zhang\" \"Applied English Linguistics\" OR sociolinguistics"
+    },
+    "Lizzy Feng Jianing": {
+      role: "Postgraduate Researcher",
+      org: "Department of English, CUHK",
+      bio: "Supervised at CUHK in Applied English Linguistics, exploring sociolinguistic variation, identity, and multilingual discourse.",
+      interests: ["Sociolinguistics", "Language & Identity", "Applied Linguistics"],
+      url: "https://scholar.google.com/scholar?q=%22Jianing+Feng%22+linguistics+CUHK",
+      searchQuery: "\"Jianing Feng\" OR \"Lizzy Feng\" linguistics"
+    },
+    "Echo Zhou Shenyan": {
+      role: "PhD Student in Applied English Linguistics",
+      org: "Department of English, CUHK",
+      bio: "Supervised at CUHK. Research examines discourse analysis, sociolinguistics, digital discourse, and multimodal communication.",
+      interests: ["Digital Discourse", "Multimodality", "Discourse Analysis", "Sociolinguistics"],
+      url: "https://orcid.org/0009-0007-0615-531X",
+      oaId: "A5101592408",
+      orcid: "https://orcid.org/0009-0007-0615-531X",
+      searchQuery: "\"Shenyan Zhou\" OR \"Echo Zhou\" linguistics"
+    },
+    "Arius Tse Wing Yan": {
+      role: "MPhil Researcher",
+      org: "Department of English, CUHK",
+      bio: "Supervised by Prof. Gonzales at CUHK. Studies sociolinguistics, variational pragmatics, language and social class, ethnicity, and intercultural facework in Hong Kong.",
+      interests: ["Variational Pragmatics", "Language & Class", "Intercultural Communication", "Hong Kong English"],
+      url: "https://scholar.google.com/scholar?q=%22Wing+Yan+Tse%22+OR+%22Arius+Tse%22+linguistics",
+      searchQuery: "\"Wing Yan Tse\" OR \"Arius Tse\" linguistics"
+    },
+    "William Labov": {
+      role: "Founder of Variationist Sociolinguistics (1927–2024)",
+      org: "University of Pennsylvania",
+      bio: "Pioneered quantitative sociolinguistics, urban dialectology, and empirical studies of sound change in progress (Martha's Vineyard, New York City, Philadelphia).",
+      interests: ["Variationist Sociolinguistics", "Sound Change", "Dialectology", "Narrative Analysis"],
+      url: "https://en.wikipedia.org/wiki/William_Labov",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/William_Labov_2012.jpg/240px-William_Labov_2012.jpg"
+    },
+    "Penny Eckert": {
+      role: "Albert Ray Lang Professor Emerita of Linguistics",
+      org: "Stanford University",
+      bio: "Architect of Third-Wave variationist sociolinguistics, focusing on stylistic practice, social meaning, adolescent speech communities, and language & gender.",
+      interests: ["Third-Wave Variation", "Indexicality", "Language & Gender", "Ethnography"],
+      url: "https://web.stanford.edu/~eckert/"
+    },
+    "Andrew D. W. Wong": {
+      role: "Professor of Linguistics",
+      org: "University of Hawaiʻi at Mānoa",
+      bio: "Specializes in sociolinguistics, linguistic anthropology, language and sexuality, and semantic change in Hong Kong Cantonese.",
+      interests: ["Sociolinguistics", "Hong Kong Cantonese", "Language & Sexuality", "Semantic Change"],
+      url: "https://scholar.google.com/scholar?q=author:%22Andrew+Wong%22+linguistics+Cantonese",
+      searchQuery: "\"Andrew D. W. Wong\" OR \"Andrew Wong\" linguistics Hawaii"
+    },
+    "Ferdinand de Saussure": {
+      role: "Founder of Modern Structural Linguistics (1857–1913)",
+      org: "University of Geneva",
+      bio: "Laid the theoretical foundations of 20th-century linguistics and semiotics (*Cours de linguistique générale*), distinguishing langue vs. parole and synchronic vs. diachronic analysis.",
+      interests: ["Structural Linguistics", "Semiotics", "Indo-European Philology"],
+      url: "https://en.wikipedia.org/wiki/Ferdinand_de_Saussure",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Ferdinand_de_Saussure_by_Jullien.png/240px-Ferdinand_de_Saussure_by_Jullien.png"
+    },
+    "Uriel Weinreich": {
+      role: "Pioneer of Language Contact & Yiddish Linguistics (1926–1967)",
+      org: "Columbia University",
+      bio: "Author of the landmark *Languages in Contact* (1953) and mentor of William Labov; bridged European structuralism and American sociolinguistics.",
+      interests: ["Language Contact", "Bilingualism", "Dialectology", "Yiddish Linguistics"],
+      url: "https://en.wikipedia.org/wiki/Uriel_Weinreich"
+    },
+    "Franz Boas": {
+      role: "Founder of American Anthropological Linguistics (1858–1942)",
+      org: "Columbia University",
+      bio: "Established empirical fieldwork on Indigenous languages of the Americas and championed cultural and linguistic relativism.",
+      interests: ["Linguistic Anthropology", "Fieldwork", "Indigenous Languages"],
+      url: "https://en.wikipedia.org/wiki/Franz_Boas",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/FranzBoas.jpg/240px-FranzBoas.jpg"
+    },
+    "Edward Sapir": {
+      role: "Sterling Professor of Anthropology & Linguistics (1884–1939)",
+      org: "Yale University",
+      bio: "Shaped modern phonology, typology, and the study of language, culture, and cognition.",
+      interests: ["Phonology", "Language & Culture", "Typology", "Historical Linguistics"],
+      url: "https://en.wikipedia.org/wiki/Edward_Sapir",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Edward_Sapir.jpg/240px-Edward_Sapir.jpg"
+    },
+    "Charles Fillmore": {
+      role: "Professor of Linguistics (1929–2014)",
+      org: "UC Berkeley",
+      bio: "Creator of Case Grammar, Frame Semantics, FrameNet, and co-founder of Construction Grammar.",
+      interests: ["Frame Semantics", "Construction Grammar", "Syntax", "Lexicography"],
+      url: "https://en.wikipedia.org/wiki/Charles_J._Fillmore"
+    },
+    "Roman Jakobson": {
+      role: "Co-Founder of Prague School & Modern Phonology (1896–1982)",
+      org: "Harvard University & MIT",
+      bio: "Pioneered distinctive feature theory, structural phonology, poetics, and semiotic communication models.",
+      interests: ["Distinctive Features", "Structural Phonology", "Poetics", "Semiotics"],
+      url: "https://en.wikipedia.org/wiki/Roman_Jakobson",
+      photo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Roman_Jakobson.jpg/240px-Roman_Jakobson.jpg"
+    },
+    "Morris Halle": {
+      role: "Institute Professor of Linguistics (1923–2018)",
+      org: "MIT",
+      bio: "Co-founder of generative phonology (*The Sound Pattern of English*) and Distributed Morphology.",
+      interests: ["Generative Phonology", "Morphology", "Acoustic Phonetics"],
+      url: "https://en.wikipedia.org/wiki/Morris_Halle"
+    },
+    "John McCarthy": {
+      role: "Distinguished University Professor Emeritus",
+      org: "UMass Amherst",
+      bio: "Pioneered nonconcatenative morphology, prosodic morphology, and Optimality Theory.",
+      interests: ["Optimality Theory", "Phonological Theory", "Prosodic Morphology"],
+      url: "https://en.wikipedia.org/wiki/John_J._McCarthy_(linguist)"
+    },
+    "Susumu Kuno": {
+      role: "Professor Emeritus of Linguistics",
+      org: "Harvard University",
+      bio: "Pioneered functional syntax, Japanese linguistics, and discourse-governed grammatical constraints.",
+      interests: ["Functional Syntax", "Japanese Linguistics", "Discourse & Grammar"],
+      url: "https://en.wikipedia.org/wiki/Susumu_Kuno"
+    },
+    "Farrell Ackerman": {
+      role: "Professor of Linguistics",
+      org: "UC San Diego",
+      bio: "Specializes in morphological theory, Word-and-Paradigm models, Uralic languages, and complex predicates.",
+      interests: ["Morphology", "Complex Predicates", "Lexicalist Syntax"],
+      url: "https://linguistics.ucsd.edu"
+    },
+    "Kenneth Pike": {
+      role: "Professor of Linguistics (1912–2000)",
+      org: "University of Michigan",
+      bio: "Coined the *emic / etic* distinction and pioneered tagmemics and field phonology.",
+      interests: ["Phonemics", "Emic / Etic Theory", "Field Linguistics"],
+      url: "https://en.wikipedia.org/wiki/Kenneth_L._Pike"
+    }
+  };
+
+  let idSeq = 1;
+  function person(name, affiliation = "", parents = [], children = []) {
+    return { id: idSeq++, name, affiliation, parents, children };
+  }
+
+  function buildData() {
+    idSeq = 1;
+    const gastonParis = person("Gaston Paris", "Sorbonne");
+    const arseneDarmesteter = person("Arsène Darmesteter", "Sorbonne");
+    const ferdinandBrunot = person("Ferdinand Brunot", "Sorbonne", [gastonParis, arseneDarmesteter]);
+    const michelBreal = person("Michel Bréal", "Sorbonne");
+    const ferdinandDeSaussure = person("Ferdinand de Saussure", "Geneva");
+    const antoineMeillet = person("Antoine Meillet", "EPHE Paris", [michelBreal, ferdinandDeSaussure]);
+    const andreMartinet = person("André Martinet", "Paris", [ferdinandBrunot, antoineMeillet]);
+    const wilhelmScherer = person("Wilhelm Scherer", "Berlin");
+    const ferdinandWrede = person("Ferdinand Wrede", "Marburg", [wilhelmScherer]);
+    const maxWeinreich = person("Max Weinreich", "Marburg", [ferdinandWrede]);
+    const urielWeinreich = person("Uriel Weinreich", "Columbia", [andreMartinet, maxWeinreich]);
+    const williamLabov = person("William Labov", "UPenn", [urielWeinreich]);
+    const pennyEckert = person("Penny Eckert", "Stanford", [williamLabov]);
+    const andrewWong = person("Andrew D. W. Wong", "UH Mānoa", [pennyEckert]);
+    const mieHiramoto = person("Mie Hiramoto", "NUS", [andrewWong]);
+
+    const theobaldFischer = person("Theobald Fischer", "Marburg");
+    const gustavKarsten = person("Gustav Karsten", "Kiel");
+    const rudolfVirchow = person("Rudolf Virchow", "Berlin");
+    const franzBoas = person("Franz Boas", "Columbia", [theobaldFischer, gustavKarsten, rudolfVirchow]);
+    const edwardSapir = person("Edward Sapir", "Yale", [franzBoas]);
+    const kennethPike = person("Kenneth Pike", "Michigan", [edwardSapir]);
+    const charlesFillmore = person("Charles Fillmore", "UC Berkeley", [kennethPike]);
+    const francisWhitfield = person("Francis Whitfield", "UC Berkeley");
+    const johannaNichols = person("Johanna Nichols", "UC Berkeley", [francisWhitfield]);
+    const karlZimmer = person("Karl E. Zimmer", "UC Berkeley", [urielWeinreich]);
+    const farrellAckerman = person("Farrell Ackerman", "UCSD", [karlZimmer, charlesFillmore, johannaNichols]);
+    const leslieLee = person("Leslie Lee", "NUS", [farrellAckerman]);
+
+    const ostwald = person("Wilhelm Ostwald", "Leipzig");
+    const luther = person("Robert Luther", "Leipzig");
+    const harryMorse = person("Harry W. Morse", "Harvard", [ostwald, luther]);
+    const johnTrowbridge = person("John Trowbridge", "Harvard");
+    const georgePierce = person("George W. Pierce", "Harvard", [johnTrowbridge]);
+    const emoryChaffee = person("Emory L. Chaffee", "Harvard", [harryMorse, georgePierce]);
+    const howardAiken = person("Howard H. Aiken", "Harvard", [emoryChaffee]);
+    const anthonyOettinger = person("Anthony Oettinger", "Harvard", [howardAiken]);
+    const susumuKuno = person("Susumu Kuno", "Harvard", [anthonyOettinger]);
+    const marlyseBaptista = person("Marlyse Baptista", "UPenn", [susumuKuno]);
+
+    const alexanderSchenker = person("Alexander Schenker", "Yale");
+    const sarahThomason = person("Sarah G. Thomason", "Michigan", [alexanderSchenker]);
+
+    const fedorBuslaev = person("Fedor Buslaev", "Moscow State");
+    const augustLeskien = person("August Leskien", "Leipzig");
+    const georgCurtius = person("Georg Curtius", "Leipzig");
+    const fortunatov = person("Phillip Fortunatov", "Moscow State", [fedorBuslaev, michelBreal, augustLeskien, georgCurtius]);
+    const nikolayDurnovo = person("Nikolay Durnovo", "Moscow State", [fortunatov]);
+    const eduardSievers = person("Eduard Sievers", "Leipzig");
+    const friedrichKauffmann = person("Friedrich Kauffmann", "Kiel", [eduardSievers]);
+    const gerhardGesemann = person("Gerhard Gesemann", "Prague", [friedrichKauffmann]);
+    const romanJakobson = person("Roman Jakobson", "MIT", [nikolayDurnovo, gerhardGesemann]);
+    const morrisHalle = person("Morris Halle", "MIT", [romanJakobson]);
+    const johnMcCarthy = person("John McCarthy", "UMass", [morrisHalle]);
+    const andriesCoetzee = person("Andries W. Coetzee", "Michigan", [johnMcCarthy]);
+
+    return person(
+      "Wilkinson Daniel Wong Gonzales",
+      "CUHK · PhD University of Michigan",
+      [mieHiramoto, leslieLee, marlyseBaptista, sarahThomason, andriesCoetzee],
+      [
+        person("Leon Liu Guangxiang", "Southeast Univ. · PhD CUHK"),
+        person("Christy Ou Shufen", "CUHK"),
+        person("Bryan Zhang Tianyi", "CUHK"),
+        person("Lizzy Feng Jianing", "CUHK"),
+        person("Echo Zhou Shenyan", "CUHK"),
+        person("Arius Tse Wing Yan", "CUHK")
+      ]
+    );
+  }
+
+  const ROOT = buildData();
+  const svg = document.getElementById("treeSvg");
+  const vp = document.getElementById("viewport");
+  const bubbleEl = document.getElementById("scholarBubble");
+  const mobileView = document.getElementById("mobileTreeView");
+  const indexView = document.getElementById("indexView");
+  const tracePathEl = document.getElementById("tracePath");
+  const dossierRoleEl = document.getElementById("dossierRole");
+  const btnReset = document.getElementById("btnReset");
+  const searchInput = document.getElementById("scholarSearch");
+
+  let maxAncestorDepth = 2;
+  let activeKey = null;
+  let activeSupervisee = null;
+  let activeBranchFilter = "all";
+  let viewMode = "tree";
+  let tf = { x: 0, y: 0, k: 1 };
+  let targetTf = null;
+  let laidOut = { nodes: [], edges: [], nodeByKey: new Map(), bounds: { minX: 0, maxX: 1, minY: 0, maxY: 1 } };
+
+  function isCompact() { return (window.innerWidth || 720) < 520; }
+  function initials(name) {
+    const p = name.trim().split(/\s+/);
+    return (p[0][0] + (p[p.length - 1][0] || "")).toUpperCase();
+  }
+  function splitTwoLines(name) {
+    const parts = name.trim().split(/\s+/);
+    if (parts.length <= 1) return [name, ""];
+    if (parts.length === 2) return [parts[0], parts[1]];
+    const mid = Math.ceil(parts.length / 2);
+    return [parts.slice(0, mid).join(" "), parts.slice(mid).join(" ")];
+  }
+  function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  }
+
+  function computeLayout(depthLimit) {
+    const nodes = [], edges = [], nodeByKey = new Map();
+    function leafWeight(node, dir, depth, maxD) {
+      if (depth >= maxD) return 1;
+      const list = node[dir] || [];
+      if (!list.length) return 1;
+      return list.reduce((acc, c) => acc + leafWeight(c, dir, depth + 1, maxD), 0);
+    }
+    const X_UNIT = 166, Y_GEN_UP = 148, Y_GEN_DOWN = 164;
+    const rootRec = { key: "root", name: ROOT.name, affiliation: ROOT.affiliation, x: 0, y: 0, depth: 0, dir: "root", chain: [ROOT.name] };
+    nodes.push(rootRec); nodeByKey.set("root", rootRec);
+
+    const upWeights = ROOT.parents.map(p => leafWeight(p, "parents", 1, depthLimit));
+    const totalUpW = upWeights.reduce((a, b) => a + b, 0);
+    let cursorX = -((totalUpW - 1) * X_UNIT) / 2;
+
+    function placeUp(node, depth, leftX, parentRec, pathKey, chain) {
+      const w = leafWeight(node, "parents", depth, depthLimit);
+      const rawX = leftX + ((w - 1) * X_UNIT) / 2;
+      const archLift = Math.min(30, (Math.abs(rawX) / 500) * 22) * (depth > 1 ? 1 : 0.35);
+      const y = -depth * Y_GEN_UP - archLift;
+      const key = `${pathKey}/${node.id}`;
+      const myChain = [node.name, ...chain];
+      const rec = { key, name: node.name, affiliation: node.affiliation, x: rawX, y, depth, dir: "up", chain: myChain, parentKey: parentRec.key };
+      nodes.push(rec); nodeByKey.set(key, rec);
+      // Direction ALWAYS Mentor (rec) -> Mentee (parentRec) so arrows flow naturally downward into WDWG!
+      edges.push({ mentor: rec, mentee: parentRec, from: parentRec, to: rec, depth, dir: "up" });
+
+      if (depth < depthLimit && node.parents && node.parents.length) {
+        let cx = leftX;
+        for (const p of node.parents) {
+          const pw = leafWeight(p, "parents", depth + 1, depthLimit);
+          placeUp(p, depth + 1, cx, rec, key, myChain);
+          cx += pw * X_UNIT;
+        }
+      }
+    }
+
+    ROOT.parents.forEach((p, idx) => {
+      placeUp(p, 1, cursorX, rootRec, "up", [ROOT.name]);
+      cursorX += upWeights[idx] * X_UNIT;
+    });
+
+    const kids = ROOT.children || [];
+    const kidStep = 148;
+    const kidStart = -((kids.length - 1) * kidStep) / 2;
+    kids.forEach((c, idx) => {
+      const x = kidStart + idx * kidStep;
+      const rootDip = Math.abs(idx - (kids.length - 1) / 2) * 12;
+      const y = Y_GEN_DOWN + 18 + rootDip;
+      const key = `dn/${c.id}`;
+      const rec = { key, name: c.name, affiliation: c.affiliation, x, y, depth: 1, dir: "down", chain: [ROOT.name, c.name], parentKey: "root" };
+      nodes.push(rec); nodeByKey.set(key, rec);
+      // Direction Mentor (rootRec) -> Mentee (rec)
+      edges.push({ mentor: rootRec, mentee: rec, from: rootRec, to: rec, depth: 1, dir: "down" });
+    });
+
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    nodes.forEach(n => {
+      const padX = n.dir === "root" ? 215 : 95;
+      minX = Math.min(minX, n.x - padX); maxX = Math.max(maxX, n.x + padX);
+      minY = Math.min(minY, n.y - 84);   maxY = Math.max(maxY, n.y + 116);
+    });
+    return { nodes, edges, nodeByKey, bounds: { minX, maxX, minY, maxY } };
+  }
+
+  // Open Scholar Pop-Up Bubble (real photo, affiliation, research interests, official link, & supervisee genealogy!)
+  // Dynamic job-change-proof live profile cache (OpenAlex + ORCID persistent resolution!)
+  const liveProfileCache = new Map();
+  async function resolveScholarLive(rec, prof, openToken) {
+    const cacheKey = rec.name;
+    let live = liveProfileCache.get(cacheKey);
+    if (live === undefined) {
+      try {
+        let au = null;
+        if (prof.oaId) {
+          const r = await fetch(`https://api.openalex.org/authors/${prof.oaId}`);
+          if (r.ok) au = await r.json();
+        } else {
+          const r = await fetch(`https://api.openalex.org/authors?search=${encodeURIComponent(rec.name)}&per-page=3`);
+          if (r.ok) {
+            const list = (await r.json()).results || [];
+            au = list.find(x => {
+              const t = (x.topics || []).slice(0, 5).map(tp => tp.display_name || "").join(" ").toLowerCase();
+              return /linguist|language|phonolog|syntax|sociolinguist|english|philolog|semiotic|anthropolog/.test(t);
+            }) || null;
+          }
+        }
+        if (au) {
+          const latestInst = (au.last_known_institutions || [])[0]?.display_name || "";
+          const orcidUrl = au.orcid || prof.orcid || "";
+          const oaUrl = au.id ? au.id.replace("https://openalex.org/", "https://openalex.org/authors/") : "";
+          live = {
+            inst: latestInst,
+            profileUrl: prof.url && prof.url.includes("wdwgonzales.com") ? prof.url : (orcidUrl || oaUrl || prof.url),
+            profileLabel: prof.url && prof.url.includes("wdwgonzales.com") ? "Personal Website ↗" : (orcidUrl ? "ORCID Profile ↗" : "Scholar Profile ↗"),
+            topics: (au.topics || []).slice(0, 4).map(t => t.display_name).filter(Boolean)
+          };
+        } else {
+          live = null;
+        }
+      } catch (_) {
+        live = null;
+      }
+      liveProfileCache.set(cacheKey, live);
+    }
+    if (!live || bubbleEl.dataset.token !== String(openToken)) return;
+    const affEl = document.getElementById("bubLiveAff");
+    if (affEl && live.inst && !affEl.textContent.toLowerCase().includes(live.inst.toLowerCase())) {
+      affEl.textContent = `${live.inst} · Live verified`;
+    }
+    const linkEl = document.getElementById("bubPrimaryLink");
+    if (linkEl && live.profileUrl) {
+      linkEl.href = live.profileUrl;
+      linkEl.textContent = live.profileLabel;
+    }
+  }
+
+  let bubbleOpenCounter = 0;
+  function openBubble(rec) {
+    if (!rec) { bubbleEl.classList.remove("open"); return; }
+    const token = ++bubbleOpenCounter;
+    bubbleEl.dataset.token = String(token);
+    const dynamicSearchUrl = `https://scholar.google.com/scholar?q=author:%22${encodeURIComponent(rec.name)}%22+linguistics`;
+    const prof = PROFILES[rec.name] || {
+      role: rec.dir === "down" ? "CUHK Supervisee" : `Academic Ancestor · Gen −0${rec.depth}`,
+      org: rec.affiliation || "Linguistics Lineage",
+      bio: `Documented scholar in the academic mentorship lineage of Wilkinson Daniel Wong Gonzales (${rec.affiliation || "Linguistics"}).`,
+      interests: ["Linguistics", "Mentorship Lineage"],
+      url: dynamicSearchUrl
+    };
+    const roleTag = rec.dir === "root"
+      ? "CENTER · GEN 00"
+      : (rec.dir === "down" ? "CUHK SUPERVISEE · GEN +01" : (rec.depth === 1 ? "DIRECT ADVISOR · GEN −01" : `ACADEMIC ANCESTOR · GEN −0${rec.depth}`));
+
+    const imgTag = prof.photo
+      ? `<img src="${prof.photo}" alt="${rec.name}" onerror="this.remove()"/>`
+      : "";
+
+    let lineageHTML = "";
+    if (rec.dir === "down") {
+      lineageHTML = `
+        <div class="bub-lineage-box">
+          <div style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;color:#444;margin-bottom:4px;">// Your Intellectual Genealogy</div>
+          Direct advisee of <strong>Wilkinson Daniel Wong Gonzales</strong> — making you <strong>5th gen</strong> from William Labov, <strong>6th gen</strong> from Roman Jakobson, <strong>7th gen</strong> from Franz Boas &amp; Edward Sapir, and <strong>9th gen</strong> from Ferdinand de Saussure.
+        </div>`;
+    } else if (rec.chain && rec.chain.length > 1) {
+      lineageHTML = `<div class="bub-lineage-box"><div style="font-family:var(--mono);font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;color:#444;margin-bottom:4px;">// Mentorship Path</div>${rec.chain.join(" → ")}</div>`;
+    }
+
+    const copyStr = rec.dir === "down"
+      ? `${rec.name} (CUHK) — mentored by Wilkinson Daniel Wong Gonzales (PhD Michigan; advisors: Mie Hiramoto, Leslie Lee, Marlyse Baptista, Sarah Thomason, Andries Coetzee) → lineages to William Labov, Ferdinand de Saussure, Franz Boas, Edward Sapir, Charles Fillmore, Roman Jakobson, and Susumu Kuno.`
+      : `${rec.name}: ${(rec.chain || []).join(" → ")}`;
+
+    const primaryLabel = prof.orcid ? "ORCID Profile ↗" : (prof.url.includes("wikipedia.org") ? "Biography ↗" : (prof.url.includes("wdwgonzales.com") ? "Personal Website ↗" : "Scholar Page ↗"));
+    const latestPageUrl = `https://www.google.com/search?q=${encodeURIComponent(prof.searchQuery || (`"${rec.name}" linguistics`))}`;
+
+    bubbleEl.innerHTML = `
+      <button class="bub-close" type="button" onclick="closeBubble()" aria-label="Close profile">×</button>
+      <div class="bub-head">
+        <div class="bub-avatar">${imgTag}${initials(rec.name)}</div>
+        <div class="bub-meta">
+          <div class="bub-role">${roleTag}</div>
+          <div class="bub-name">${rec.name}</div>
+          <div class="bub-aff" id="bubLiveAff">${prof.org}</div>
+        </div>
+      </div>
+      <p class="bub-bio">${prof.bio}</p>
+      <div class="bub-tags">${(prof.interests || []).map(t => `<span class="bub-tag">${t}</span>`).join("")}</div>
+      ${lineageHTML}
+      <div class="bub-actions">
+        <a class="bub-btn" id="bubPrimaryLink" href="${prof.url}" target="_blank" rel="noopener">${primaryLabel}</a>
+        <a class="bub-btn soft" href="${latestPageUrl}" target="_blank" rel="noopener">Find Current Page ↗</a>
+        <button class="bub-btn soft" type="button" id="copyLinBtn">Copy Lineage</button>
+      </div>
+    `;
+    bubbleEl.classList.add("open");
+    document.getElementById("copyLinBtn").addEventListener("click", function() {
+      navigator.clipboard?.writeText(copyStr).catch(() => {});
+      this.textContent = "Copied ✓";
+      setTimeout(() => { this.textContent = "Copy Lineage"; }, 1800);
+    });
+    // Live background check via OpenAlex/ORCID so current affiliation & ORCID stay up to date even after job changes!
+    resolveScholarLive(rec, prof, token);
+  }
+
+  window.closeBubble = function() { bubbleEl.classList.remove("open"); };
+
+  function renderTree() {
+    if (isCompact() && viewMode === "tree") {
+      svg.style.display = "none";
+      mobileView.classList.add("open");
+      renderMobileTree(searchInput.value);
+      return;
+    }
+    svg.style.display = "block";
+    mobileView.classList.remove("open");
+
+    laidOut = computeLayout(maxAncestorDepth);
+    vp.innerHTML = "";
+    const { nodes, edges, bounds } = laidOut;
+
+    const curL = document.documentElement.lang === "nan-Latn" ? "lnu" : document.documentElement.lang;
+    const genMap = {
+      en: ["00 · CENTER", "−01 · ADVISORS", "−02 · GRAND-ADVISORS", "+01 · CUHK SUPERVISEES"],
+      "zh-Hant": ["00 · 本人核心", "−01 · 導師", "−02 · 師祖", "+01 · 中大指導學生"],
+      "zh-Hans": ["00 · 本人核心", "−01 · 导师", "−02 · 师祖", "+01 · 港中大指导学生"],
+      lnu: ["00 · CENTÈR", "−01 · ADVISÒRS", "−02 · GRAND-ADVISÒRS", "+01 · CUHK HAK-SEŪNG"]
+    }[curL] || ["00 · CENTER", "−01 · ADVISORS", "−02 · GRAND-ADVISORS", "+01 · CUHK SUPERVISEES"];
+    const genLevels = [
+      { y: 0, label: genMap[0] },
+      { y: -148, label: genMap[1] },
+      { y: -296, label: genMap[2] },
+      { y: 182, label: genMap[3] }
+    ];
+    const guideG = svgEl("g");
+    genLevels.forEach(gl => {
+      guideG.appendChild(svgEl("line", { x1: bounds.minX - 50, y1: gl.y, x2: bounds.maxX + 50, y2: gl.y, class: "gen-rule" }));
+      const lbl = svgEl("text", { x: bounds.minX - 42, y: gl.y - 8, class: "gen-tag" });
+      lbl.textContent = gl.label;
+      guideG.appendChild(lbl);
+    });
+    vp.appendChild(guideG);
+
+    // 2. Calligraphic Mentorship Curves WITH Directional Arrowheads (Mentor -> Mentee!)
+    const edgeG = svgEl("g", { id: "edgeLayer" });
+    edges.forEach((e, idx) => {
+      const { mentor, mentee, depth, dir } = e;
+      const sx = mentor.x;
+      const sy = mentor.dir === "root" ? 56 : mentor.y + 8;
+      const ex = mentee.x;
+      const ey = mentee.dir === "root" ? -60 : mentee.y - 10;
+      const dy = ey - sy;
+      const c1x = sx + (ex - sx) * 0.12;
+      const c1y = sy + dy * 0.48;
+      const c2x = ex - (ex - sx) * 0.10;
+      const c2y = ey - dy * 0.48;
+
+      const dPath = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      const strokeW = Math.max(1.3, (dir === "down" ? 2.2 : 2.8 - depth * 0.30));
+      const p = svgEl("path", {
+        d: dPath, id: `edgePath_${idx}`, class: "branch", "data-idx": idx,
+        "stroke-width": strokeW, "marker-end": "url(#arrowDim)"
+      });
+      e.dPath = dPath; e.baseW = strokeW; e.pathId = `edgePath_${idx}`;
+      edgeG.appendChild(p);
+    });
+    vp.appendChild(edgeG);
+    vp.appendChild(svgEl("g", { id: "flowLayer" }));
+
+    // 3. Large Legible Scholar Nodes
+    const nodeG = svgEl("g", { id: "nodeLayer" });
+    nodes.forEach(n => {
+      const isRoot = n.dir === "root";
+      const g = svgEl("g", { class: "node-g", transform: `translate(${n.x}, ${n.y})` });
+      if (isRoot) {
+        g.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 108, fill: "url(#rootAura)" }));
+        g.appendChild(svgEl("rect", { x: -215, y: -56, width: 430, height: 112, fill: "transparent" }));
+        g.appendChild(svgEl("line", { x1: -155, y1: -56, x2: 155, y2: -56, stroke: "rgba(10,10,10,0.22)", "stroke-width": 1.2 }));
+        g.appendChild(svgEl("line", { x1: -155, y1: 56, x2: 155, y2: 56, stroke: "rgba(10,10,10,0.22)", "stroke-width": 1.2 }));
+        g.appendChild(svgEl("circle", { cx: 0, cy: -56, r: 5, fill: "#0a0a0a" }));
+        g.appendChild(svgEl("circle", { cx: 0, cy: 56, r: 5, fill: "#0a0a0a" }));
+
+        const l1 = svgEl("text", { x: -16, y: -15, "text-anchor": "middle", class: "node-name root-name", "font-size": "32" });
+        l1.textContent = "Wilkinson Daniel";
+        const l2 = svgEl("text", { x: 20, y: 18, "text-anchor": "middle", class: "node-name root-name", "font-size": "32" });
+        l2.textContent = "Wong Gonzales";
+        const sub = svgEl("text", { x: 0, y: 42, "text-anchor": "middle", class: "node-aff", "font-size": "12" });
+        sub.textContent = "CUHK · PHD UNIVERSITY OF MICHIGAN";
+        g.appendChild(l1); g.appendChild(l2); g.appendChild(sub);
+      } else {
+        const direct = n.depth === 1;
+        const r = direct ? 6.5 : 4.8;
+        g.appendChild(svgEl("circle", {
+          cx: 0, cy: 0, r, class: "node-dot",
+          fill: direct ? "#0a0a0a" : "#ffffff", stroke: "#0a0a0a", "stroke-width": 2
+        }));
+        const fSize = direct ? 20 : Math.max(16.5, 19 - n.depth * 0.55);
+        const affSize = direct ? 11.5 : 10.5;
+        const [ln1, ln2] = splitTwoLines(n.name);
+        const maxChars = Math.max(ln1.length, ln2.length, (n.affiliation || "").length * 0.68);
+        const boxW = Math.max(122, maxChars * fSize * 0.58 + 20);
+
+        if (n.dir === "down") {
+          g.appendChild(svgEl("rect", { x: -boxW / 2, y: 11, width: boxW, height: ln2 ? 64 : 44, fill: "transparent" }));
+          const t1 = svgEl("text", { x: 0, y: 31, "text-anchor": "middle", class: "node-name", "font-size": fSize });
+          t1.textContent = ln1; g.appendChild(t1);
+          if (ln2) {
+            const t2 = svgEl("text", { x: 0, y: 52, "text-anchor": "middle", class: "node-name", "font-size": fSize });
+            t2.textContent = ln2; g.appendChild(t2);
+          }
+          if (n.affiliation) {
+            const af = svgEl("text", { x: 0, y: ln2 ? 69 : 49, "text-anchor": "middle", class: "node-aff", "font-size": affSize });
+            af.textContent = n.affiliation.toUpperCase(); g.appendChild(af);
+          }
+        } else {
+          const boxH = ln2 ? 66 : 46;
+          g.appendChild(svgEl("rect", { x: -boxW / 2, y: -12 - boxH, width: boxW, height: boxH, fill: "transparent" }));
+          if (ln2) {
+            const t2 = svgEl("text", { x: 0, y: -20, "text-anchor": "middle", class: "node-name", "font-size": fSize });
+            t2.textContent = ln2; g.appendChild(t2);
+            const t1 = svgEl("text", { x: 0, y: -41, "text-anchor": "middle", class: "node-name", "font-size": fSize });
+            t1.textContent = ln1; g.appendChild(t1);
+            if (n.affiliation) {
+              const af = svgEl("text", { x: 0, y: -60, "text-anchor": "middle", class: "node-aff", "font-size": affSize });
+              af.textContent = n.affiliation.toUpperCase(); g.appendChild(af);
+            }
+          } else {
+            const t1 = svgEl("text", { x: 0, y: -20, "text-anchor": "middle", class: "node-name", "font-size": fSize });
+            t1.textContent = ln1; g.appendChild(t1);
+            if (n.affiliation) {
+              const af = svgEl("text", { x: 0, y: -40, "text-anchor": "middle", class: "node-aff", "font-size": affSize });
+              af.textContent = n.affiliation.toUpperCase(); g.appendChild(af);
+            }
+          }
+        }
+      }
+
+      g.addEventListener("mouseenter", () => {
+        if (!activeKey && !activeSupervisee && activeBranchFilter === "all") {
+          const set = n.dir === "down" ? traceSuperviseeSet(n.key) : traceKeys(n.key);
+          applyHighlight(set, n);
+        }
+      });
+      g.addEventListener("mouseleave", () => {
+        if (!activeKey && !activeSupervisee && activeBranchFilter === "all") applyHighlight(null, null);
+      });
+      g.addEventListener("click", ev => {
+        ev.stopPropagation();
+        if (n.dir === "down") traceSupervisee(n.name);
+        else selectNode(n.key, true);
+      });
+      nodeG.appendChild(g);
+    });
+    vp.appendChild(nodeG);
+    applyTransform();
+  }
+
+  function traceKeys(targetKey) {
+    const s = new Set(["root"]);
+    let cur = laidOut.nodeByKey.get(targetKey);
+    while (cur) { s.add(cur.key); cur = cur.parentKey ? laidOut.nodeByKey.get(cur.parentKey) : null; }
+    return s;
+  }
+
+  // Highlights ALL upstream ancestors -> WDWG -> chosen supervisee!
+  function traceSuperviseeSet(stuKey) {
+    const s = new Set(["root", stuKey]);
+    laidOut.nodes.forEach(n => { if (n.dir === "up") s.add(n.key); });
+    return s;
+  }
+
+  function traceMultiKeys(predicate) {
+    const s = new Set(["root"]);
+    laidOut.nodes.forEach(n => {
+      if (predicate(n)) {
+        let cur = n;
+        while (cur) { s.add(cur.key); cur = cur.parentKey ? laidOut.nodeByKey.get(cur.parentKey) : null; }
+      }
+    });
+    return s;
+  }
+
+  function applyHighlight(litSet, nodeRec, customTitle) {
+    const flowLayer = document.getElementById("flowLayer");
+    if (flowLayer) flowLayer.innerHTML = "";
+    const allEdges = vp.querySelectorAll(".branch");
+    laidOut.edges.forEach((e, i) => {
+      const el = allEdges[i]; if (!el) return;
+      const isLit = litSet && litSet.has(e.from.key) && litSet.has(e.to.key);
+      el.classList.toggle("lit", Boolean(isLit));
+      el.classList.toggle("dim", Boolean(litSet && !isLit));
+      el.setAttribute("stroke-width", isLit ? Math.max(3.2, e.baseW + 1.4) : e.baseW);
+      el.setAttribute("marker-end", isLit ? "url(#arrowLit)" : "url(#arrowDim)");
+      if (isLit && flowLayer) {
+        // 1) Crisp animated high-contrast dash pulse along the branch
+        flowLayer.appendChild(svgEl("path", { d: e.dPath, class: "branch-dash-flow" }));
+        // 2) UNMISTAKABLE TRAVELING DIRECTIONAL CHEVRON ARROW (▶) gliding Mentor -> Mentee!
+        const chev = svgEl("polygon", { points: "-6,-4.5 6,0 -6,4.5 -3,0", class: "flow-chevron" });
+        const anim = svgEl("animateMotion", { dur: "1.9s", repeatCount: "indefinite", rotate: "auto" });
+        const mp = svgEl("mpath");
+        mp.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", `#${e.pathId}`);
+        mp.setAttribute("href", `#${e.pathId}`);
+        anim.appendChild(mp);
+        chev.appendChild(anim);
+        flowLayer.appendChild(chev);
+      }
+    });
+    vp.querySelectorAll(".node-g").forEach((el, i) => {
+      const n = laidOut.nodes[i];
+      if (n) el.classList.toggle("dim", Boolean(litSet && !litSet.has(n.key)));
+    });
+
+    if (customTitle) {
+      dossierRoleEl.textContent = customTitle.role;
+      tracePathEl.innerHTML = customTitle.body;
+    } else if (nodeRec && nodeRec.dir === "down") {
+      dossierRoleEl.textContent = `SUPERVISEE FULL LINEAGE · ${nodeRec.name.toUpperCase()} (${nodeRec.affiliation.toUpperCase()})`;
+      tracePathEl.innerHTML = `All 5 advisor lineages (Saussure / Labov · Boas / Fillmore · Jakobson / Halle · Kuno / Baptista · Thomason) → <strong>Wilkinson Daniel Wong Gonzales</strong> → <strong>${nodeRec.name}</strong>`;
+    } else if (nodeRec && nodeRec.dir === "root") {
+      dossierRoleEl.textContent = "CENTER NODE · GEN 00 · CUHK / UNIVERSITY OF MICHIGAN";
+      tracePathEl.innerHTML = `<strong>${ROOT.name}</strong> — 5 Direct Advisors · 6 CUHK Supervisees · 7 Documented Generations`;
+    } else if (nodeRec && nodeRec.chain) {
+      dossierRoleEl.textContent = `${nodeRec.depth === 1 ? "DIRECT ADVISOR" : "ACADEMIC ANCESTOR"} · GEN −0${nodeRec.depth} · ${nodeRec.affiliation.toUpperCase()}`;
+      tracePathEl.innerHTML = nodeRec.chain.map(nm => nm === ROOT.name || nm === nodeRec.name ? `<strong>${nm}</strong>` : nm).join(" &nbsp;→&nbsp; ");
+    } else {
+      dossierRoleEl.textContent = "CLICK ANY SCHOLAR OR SUPERVISEE ABOVE TO OPEN PROFILE & ANIMATE LINEAGE ARROWS";
+      tracePathEl.innerHTML = `<strong>Wilkinson Daniel Wong Gonzales</strong> — 5 Direct Advisors · 6 CUHK Supervisees · 7 Documented Generations`;
+    }
+  }
+
+  function animateTo(nextTf) {
+    targetTf = nextTf;
+    function step() {
+      if (!targetTf) return;
+      tf.x += (targetTf.x - tf.x) * 0.2; tf.y += (targetTf.y - tf.y) * 0.2; tf.k += (targetTf.k - tf.k) * 0.2;
+      applyTransform();
+      if (Math.abs(targetTf.x - tf.x) < 0.5 && Math.abs(targetTf.y - tf.y) < 0.5 && Math.abs(targetTf.k - tf.k) < 0.003) {
+        tf = { ...targetTf }; targetTf = null; applyTransform(); return;
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function selectNode(key, shouldFocus = false) {
+    activeKey = key; activeSupervisee = null; activeBranchFilter = "all";
+    document.querySelectorAll(".schip").forEach(b => b.classList.remove("act"));
+    document.querySelectorAll(".bchip").forEach(b => b.classList.toggle("act", b.dataset.b === "all"));
+    btnReset.style.display = key ? "inline-block" : "none";
+    const rec = key ? laidOut.nodeByKey.get(key) : null;
+    applyHighlight(key ? traceKeys(key) : null, rec);
+    openBubble(rec);
+    if (rec && shouldFocus && !isCompact()) {
+      const r = svg.getBoundingClientRect();
+      const k = Math.max(tf.k, 0.82);
+      animateTo({ x: r.width * 0.38 - rec.x * k, y: r.height * 0.52 - rec.y * k, k });
+    }
+  }
+
+  // Dedicated 1-click Supervisee Lineage Finder!
+  window.traceSupervisee = function(name) {
+    if (viewMode !== "tree") setView("tree");
+    activeSupervisee = name; activeKey = null; activeBranchFilter = "all";
+    document.querySelectorAll(".schip").forEach(b => b.classList.toggle("act", b.dataset.stu === name));
+    document.querySelectorAll(".bchip").forEach(b => b.classList.remove("act"));
+    btnReset.style.display = "inline-block";
+
+    if (isCompact()) {
+      const c = ROOT.children.find(x => x.name === name);
+      if (c) openBubble({ key: `dn/${c.id}`, name: c.name, affiliation: c.affiliation, dir: "down", depth: 1, chain: [ROOT.name, c.name] });
+      return;
+    }
+    if (maxAncestorDepth < 3) setDepth(3);
+    const rec = laidOut.nodes.find(n => n.name === name);
+    if (rec) {
+      applyHighlight(traceSuperviseeSet(rec.key), rec);
+      openBubble(rec);
+      const r = svg.getBoundingClientRect();
+      const k = 0.50;
+      const goal = { k, x: r.width * 0.33, y: r.height * 0.62 };
+      targetTf = null; tf = goal; applyTransform();
+    }
+  };
+
+  window.resetAll = function() {
+    activeKey = null; activeSupervisee = null; activeBranchFilter = "all"; searchInput.value = "";
+    document.querySelectorAll(".schip").forEach(b => b.classList.remove("act"));
+    document.querySelectorAll(".bchip").forEach(b => b.classList.toggle("act", b.dataset.b === "all"));
+    btnReset.style.display = "none";
+    closeBubble();
+    applyHighlight(null, null);
+    fitView(true);
+  };
+
+  function applyTransform() { vp.setAttribute("transform", `translate(${tf.x.toFixed(1)}, ${tf.y.toFixed(1)}) scale(${tf.k.toFixed(4)})`); }
+
+  function fitView(smooth = false, allowWideZoomOut = false) {
+    if (isCompact()) return;
+    const r = svg.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const { minX, maxX, minY, maxY } = laidOut.bounds;
+    const bw = Math.max(100, maxX - minX), bh = Math.max(100, maxY - minY);
+    const pad = 16;
+    const rawK = Math.min((r.width - pad * 2) / bw, (r.height - pad * 2) / bh, 1.05);
+    const minReadable = allowWideZoomOut ? 0.36 : (maxAncestorDepth <= 2 ? 0.48 : (r.width < 680 ? 0.54 : 0.62));
+    const k = Math.max(minReadable, rawK);
+    const goal = rawK < minReadable
+      ? { k, x: r.width * 0.5, y: r.height * 0.60 }
+      : { k, x: (r.width - bw * k) / 2 - minX * k, y: (r.height - bh * k) / 2 - minY * k };
+    if (smooth) animateTo(goal);
+    else { targetTf = null; tf = goal; applyTransform(); }
+  }
+
+  function zoomBy(factor) {
+    targetTf = null;
+    const r = svg.getBoundingClientRect();
+    const cx = r.width / 2, cy = r.height / 2;
+    const nextK = Math.max(0.24, Math.min(2.4, tf.k * factor));
+    const ratio = nextK / tf.k;
+    tf.x = cx - (cx - tf.x) * ratio; tf.y = cy - (cy - tf.y) * ratio; tf.k = nextK;
+    applyTransform();
+  }
+
+  let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  svg.addEventListener("pointerdown", e => {
+    if (e.target.closest(".node-g")) return;
+    targetTf = null; dragging = true; sx = e.clientX; sy = e.clientY; ox = tf.x; oy = tf.y;
+    svg.classList.add("dragging");
+  });
+  window.addEventListener("pointermove", e => { if (!dragging) return; tf.x = ox + (e.clientX - sx); tf.y = oy + (e.clientY - sy); applyTransform(); });
+  window.addEventListener("pointerup", () => { dragging = false; svg.classList.remove("dragging"); });
+  svg.addEventListener("click", () => { if (activeKey || activeSupervisee || activeBranchFilter !== "all") resetAll(); });
+  svg.addEventListener("wheel", e => {
+    e.preventDefault(); targetTf = null;
+    const r = svg.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    const nextK = Math.max(0.24, Math.min(2.4, tf.k * (e.deltaY < 0 ? 1.12 : 0.89)));
+    const ratio = nextK / tf.k;
+    tf.x = mx - (mx - tf.x) * ratio; tf.y = my - (my - tf.y) * ratio; tf.k = nextK;
+    applyTransform();
+  }, { passive: false });
+
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (isCompact()) { renderMobileTree(q); return; }
+    if (!q) { resetAll(); return; }
+    if (viewMode !== "tree") setView("tree");
+    let found = laidOut.nodes.find(n => n.name.toLowerCase().includes(q) || (n.affiliation || "").toLowerCase().includes(q));
+    if (!found && maxAncestorDepth < 7) {
+      setDepth(7);
+      found = laidOut.nodes.find(n => n.name.toLowerCase().includes(q) || (n.affiliation || "").toLowerCase().includes(q));
+    }
+    if (found) {
+      if (found.dir === "down") traceSupervisee(found.name);
+      else selectNode(found.key, true);
+    }
+  });
+
+  window.highlightBranch = function(tag) {
+    if (tag === "all") { resetAll(); return; }
+    activeBranchFilter = tag; activeKey = null; activeSupervisee = null; searchInput.value = "";
+    document.querySelectorAll(".schip").forEach(b => b.classList.remove("act"));
+    document.querySelectorAll(".bchip").forEach(b => b.classList.toggle("act", b.dataset.b === tag));
+    if (viewMode !== "tree") setView("tree");
+    if (maxAncestorDepth < 7) setDepth(7);
+    const map = {
+      Labov: { match: n => n.name.includes("Saussure") || n.name.includes("Labov"), role: "SOCIOLINGUISTICS & STRUCTURALISM LINEAGE", body: "<strong>Ferdinand de Saussure</strong> → Antoine Meillet → André Martinet → Uriel Weinreich → <strong>William Labov</strong> → Penny Eckert → Andrew D. W. Wong → Mie Hiramoto → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "William Labov" },
+      Fillmore: { match: n => n.name.includes("Boas") || n.name.includes("Fillmore"), role: "ANTHROPOLOGICAL & CONSTRUCTION LINGUISTICS LINEAGE", body: "<strong>Franz Boas</strong> → Edward Sapir → Kenneth Pike → <strong>Charles Fillmore</strong> → Farrell Ackerman → Leslie Lee → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "Franz Boas" },
+      Halle: { match: n => n.name.includes("Jakobson") || n.name.includes("Halle"), role: "PHONOLOGY & PRAGUE / MIT LINEAGE", body: "<strong>Roman Jakobson</strong> → <strong>Morris Halle</strong> → John McCarthy → Andries W. Coetzee → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "Roman Jakobson" },
+      Kuno: { match: n => n.name.includes("Kuno") || n.name.includes("Baptista"), role: "CONTACT LINGUISTICS & HARVARD LINEAGE", body: "Howard Aiken → Anthony Oettinger → <strong>Susumu Kuno</strong> → <strong>Marlyse Baptista</strong> → <strong>Wilkinson Daniel Wong Gonzales</strong>", focus: "Marlyse Baptista" }
+    };
+    const cfg = map[tag];
+    if (cfg) {
+      btnReset.style.display = "inline-block";
+      applyHighlight(traceMultiKeys(cfg.match), null, { role: cfg.role, body: cfg.body });
+      const fn = laidOut.nodes.find(n => n.name === cfg.focus);
+      if (fn) openBubble(fn);
+      fitView(true, true);
+    }
+  };
+
+  function renderMobileTree(filterText = "") {
+    const q = filterText.trim().toLowerCase();
+    const advisors = ROOT.parents.filter(a => !q || a.name.toLowerCase().includes(q) || a.affiliation.toLowerCase().includes(q));
+    const advisees = ROOT.children.filter(c => !q || c.name.toLowerCase().includes(q));
+    mobileView.innerHTML = `
+      <div class="mt-lbl">↑ DIRECT ADVISORS (TAP ANY SCHOLAR FOR PROFILE &amp; LINEAGE)</div>
+      <div class="mt-group">
+        ${advisors.map(a => `<div class="mt-card" onclick="openMobileScholar('${a.name.replace(/'/g, "\\'")}', 'up')">
+          <div class="mt-name">${a.name}</div><div class="mt-aff">${a.affiliation} · GEN −01</div>
+        </div>`).join("")}
+      </div>
+      <div class="mt-root" onclick="openMobileScholar('Wilkinson Daniel Wong Gonzales', 'root')">
+        <div class="mt-root-name">Wilkinson Daniel<br/>Wong Gonzales</div>
+        <div class="mt-root-sub">CENTER · CUHK · PHD UNIVERSITY OF MICHIGAN</div>
+      </div>
+      <div class="mt-lbl">↓ CUHK SUPERVISEES (TAP YOUR NAME FOR FULL GENEALOGY)</div>
+      <div class="mt-group">
+        ${advisees.map(c => `<div class="mt-card" onclick="openMobileScholar('${c.name.replace(/'/g, "\\'")}', 'down')">
+          <div class="mt-name">${c.name}</div><div class="mt-aff">${c.affiliation} · GEN +01</div>
+        </div>`).join("")}
+      </div>`;
+  }
+
+  window.openMobileScholar = function(name, dir) {
+    const full = computeLayout(7);
+    const rec = full.nodes.find(n => n.name === name) || { name, affiliation: "CUHK", dir, depth: 1, chain: [ROOT.name, name] };
+    openBubble(rec);
+  };
+
+  function renderIndex() {
+    const full = computeLayout(7);
+    const notableNames = ["William Labov", "Penny Eckert", "Uriel Weinreich", "Ferdinand de Saussure", "Franz Boas", "Edward Sapir", "Charles Fillmore", "Roman Jakobson", "Morris Halle", "Susumu Kuno"];
+    const notables = [], seen = new Set();
+    full.nodes.forEach(n => { if (notableNames.includes(n.name) && !seen.has(n.name)) { seen.add(n.name); notables.push(n); } });
+    indexView.innerHTML = `
+      <div class="idx-grid">
+        <div>
+          <div class="idx-col-title">01 · DIRECT ADVISORS (${ROOT.parents.length})</div>
+          ${ROOT.parents.map(a => `<div class="idx-item" onclick="jumpToScholar('${a.name.replace(/'/g, "\\'")}')">
+            <div class="idx-name">${a.name}</div><div class="idx-aff">${a.affiliation}</div>
+            <div class="idx-chain">Advised by: ${(a.parents || []).map(p => p.name).join(", ")}</div>
+          </div>`).join("")}
+        </div>
+        <div>
+          <div class="idx-col-title">02 · CUHK SUPERVISEES (${ROOT.children.length})</div>
+          ${ROOT.children.map(c => `<div class="idx-item" onclick="traceSupervisee('${c.name.replace(/'/g, "\\'")}')">
+            <div class="idx-name">${c.name}</div><div class="idx-aff">${c.affiliation}</div>
+            <div class="idx-chain">Tap to trace full 7-generation intellectual lineage →</div>
+          </div>`).join("")}
+        </div>
+        <div>
+          <div class="idx-col-title">03 · FOUNDATIONAL LINEAGES</div>
+          ${notables.map(n => `<div class="idx-item" onclick="jumpToScholar('${n.name.replace(/'/g, "\\'")}')">
+            <div class="idx-name">${n.name}</div><div class="idx-aff">${n.affiliation} · GEN −${n.depth}</div>
+            <div class="idx-chain">${n.chain.join(" → ")}</div>
+          </div>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  window.setDepth = function(d) {
+    maxAncestorDepth = d;
+    [2, 3, 5, 7].forEach(x => document.getElementById(`btnDepth${x}`).classList.toggle("act", x === d));
+    renderTree(); fitView(false);
+  };
+  window.setView = function(m) {
+    viewMode = m;
+    document.getElementById("tabTree").classList.toggle("act", m === "tree");
+    document.getElementById("tabIndex").classList.toggle("act", m === "index");
+    document.getElementById("treeControls").style.display = (m === "tree" && !isCompact()) ? "flex" : "none";
+    document.getElementById("branchStrip").style.display = m === "tree" ? "flex" : "none";
+    indexView.classList.toggle("open", m === "index");
+    if (m === "index") { svg.style.display = "none"; mobileView.classList.remove("open"); closeBubble(); renderIndex(); }
+    else { renderTree(); fitView(false); }
+  };
+  window.jumpToScholar = function(name) {
+    setView("tree");
+    if (isCompact()) { openMobileScholar(name, "up"); return; }
+    let target = laidOut.nodes.find(n => n.name === name);
+    if (!target) { setDepth(7); target = laidOut.nodes.find(n => n.name === name); }
+    if (target) selectNode(target.key, true);
+  };
+
+  window.fitView = fitView; window.zoomBy = zoomBy; window.selectNode = selectNode;
+  window.addEventListener("resize", () => {
+    document.getElementById("treeControls").style.display = (viewMode === "tree" && !isCompact()) ? "flex" : "none";
+    if (viewMode === "tree") { renderTree(); fitView(false); }
+  });
+
+  window.addEventListener("message", ev => {
+    const d = ev.data || {};
+    if (d.type === "setLang" && d.lang) {
+      document.documentElement.lang = d.lang === "lnu" ? "nan-Latn" : d.lang;
+      const T = {
+        en: ["Organic Tree", "Lineage Index", "FIND SUPERVISEE LINEAGE:", "LINEAGE SPOTLIGHT:", "All", "Search scholar (Labov, Boas, Hiramoto...)"],
+        "zh-Hant": ["學術譜系圖", "師承名錄", "查詢指導學生譜系：", "譜系聚焦：", "全部", "搜尋學者姓名（Labov, Boas, Hiramoto...）"],
+        "zh-Hans": ["学术谱系图", "师承名录", "查询指导学生谱系：", "谱系聚焦：", "全部", "搜索学者姓名（Labov, Boas, Hiramoto...）"],
+        lnu: ["Organic Treè", "Lineage Indêx", "TSHÈ HAK-SEŪNG E LINEÂGE:", "LINEÂGE SPOTLÎGHT:", "Ló'ng-tsò'ng", "Tshè scholàr (Labov, Boas, Hiramoto...)"]
+      }[d.lang];
+      if (T) {
+        const t1 = document.getElementById("tabTree"), t2 = document.getElementById("tabIndex");
+        if (t1) t1.textContent = T[0];
+        if (t2) t2.textContent = T[1];
+        const sLbl = document.querySelector(".strip-lbl");
+        if (sLbl) sLbl.textContent = T[2];
+        const bLbl = document.getElementById("branchSpotLbl");
+        if (bLbl) bLbl.textContent = T[3];
+        const bAll = document.getElementById("branchAllBtn");
+        if (bAll) bAll.textContent = T[4];
+        const inp = document.getElementById("scholarSearch");
+        if (inp) inp.placeholder = T[5];
+        if (viewMode === "tree") renderTree();
+      }
+    }
+  });
+  renderTree();
+  requestAnimationFrame(() => {
+    fitView(false);
+    // Optional preview param (?stu=Arius%20Tse%20Wing%20Yan)
+    const st = new URLSearchParams(location.search).get("stu");
+    if (st) traceSupervisee(st);
+  });
+})();
+</script>
+</body>
+</html>

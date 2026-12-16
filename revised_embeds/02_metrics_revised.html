@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research Metrics — Wilkinson Daniel Wong Gonzales</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; }
+  :root {
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+    --ink: #0a0a0a;
+    --ink-2: #2b2b2b;
+    --mid: #595959;
+    --muted: #7c7c7c;
+    --hair: rgba(10, 10, 10, 0.10);
+    --hair-strong: rgba(10, 10, 10, 0.22);
+    --surface: rgba(255, 255, 255, 0.84);
+    --pill: rgba(10, 10, 10, 0.065);
+  }
+  html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html, body {
+    margin: 0; padding: 0; width: 100%;
+    background: transparent; color: var(--ink);
+    font-family: var(--sans); font-size: 14.5px; line-height: 1.56;
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+
+  .m-app { display: flex; flex-direction: column; gap: 18px; padding: 2px 0 12px; }
+
+  .m-nav {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px 16px; border-bottom: 1px solid var(--hair); padding-bottom: 10px;
+  }
+  .m-tabs { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .m-tab {
+    background: none; border: none; padding: 6px 0; cursor: pointer;
+    font-family: var(--sans); font-size: 14.5px; font-weight: 600; color: var(--muted);
+    letter-spacing: -0.015em; position: relative; min-height: 36px;
+    display: inline-flex; align-items: center; gap: 6px; transition: color 0.16s ease;
+  }
+  .m-tab .n { font-family: var(--mono); font-size: 10.5px; opacity: 0.65; }
+  .m-tab:hover, .m-tab.act { color: var(--ink); }
+  .m-tab.act::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink);
+  }
+  .live-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+    color: var(--mid); text-transform: uppercase; cursor: pointer;
+    background: rgba(10,10,10,0.045); border: none; border-radius: 2px; padding: 5px 10px;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .live-pill:hover { background: rgba(10,10,10,0.10); color: var(--ink); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .kpi-tile {
+    background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(243,243,243,0.72) 100%);
+    padding: 18px 18px 16px; border: 1px solid rgba(10,10,10,0.085); border-radius: 3px;
+    transition: transform 0.22s cubic-bezier(0.16,1,0.3,1), background 0.2s ease, box-shadow 0.22s ease;
+  }
+  .kpi-tile:hover {
+    transform: translateY(-2px); background: #ffffff;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+  }
+  .kpi-label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 7px;
+  }
+  .kpi-num { font-size: clamp(30px, 4vw, 44px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.98; color: var(--ink); }
+  .kpi-sub { font-size: 12px; color: var(--mid); margin-top: 7px; line-height: 1.38; }
+
+  .panel { background: var(--surface); padding: 20px 22px 22px; border: 1px solid rgba(10,10,10,0.06); border-radius: 3px; }
+  .panel-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 14px; margin-bottom: 14px;
+  }
+  .panel-title { font-size: 18px; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+  .panel-meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid); }
+
+  .seg-btns { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+  .sbtn {
+    background: var(--pill); color: var(--ink-2); border: none; border-radius: 2px;
+    padding: 6px 11px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.04em;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .sbtn:hover, .sbtn.act { background: var(--ink); color: #fff; }
+
+  .readout { font-family: var(--mono); font-size: 11.5px; color: var(--ink); min-height: 20px; margin-bottom: 8px; line-height: 1.45; }
+  svg.vis-svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  @keyframes arcFlow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+  @keyframes hubPing { 0% { r: 6; opacity: 0.65; } 100% { r: 22; opacity: 0; } }
+  .map-grat { fill: none; stroke: rgba(10,10,10,0.055); stroke-width: 0.7; stroke-dasharray: 2 4; }
+  .map-land { fill: #e6e6e6; stroke: #ffffff; stroke-width: 0.55; stroke-linejoin: round; }
+  .map-arc { fill: none; stroke: rgba(10,10,10,0.44); stroke-linecap: round; transition: stroke 0.2s, stroke-width 0.2s; }
+  .map-arc-flow { fill: none; stroke: #0a0a0a; stroke-width: 1.5; stroke-dasharray: 4 20; animation: arcFlow 2.2s linear infinite; pointer-events: none; }
+  .map-node { cursor: pointer; transition: transform 0.2s ease; }
+  .map-ping { fill: none; stroke: #0a0a0a; stroke-width: 1.1; animation: hubPing 2.8s ease-out infinite; pointer-events: none; }
+
+  .country-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .c-pill {
+    background: var(--pill); border: none; border-radius: 2px; padding: 7px 12px; cursor: pointer;
+    font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--ink);
+    display: inline-flex; align-items: baseline; gap: 6px; transition: all 0.16s ease;
+  }
+  .c-pill span { font-family: var(--mono); font-size: 10px; color: var(--mid); }
+  .c-pill:hover, .c-pill.act { background: var(--ink); color: #fff; }
+  .c-pill:hover span, .c-pill.act span { color: rgba(255,255,255,0.72); }
+
+  /* Real Multi-Edge 3D Rotatable + 2D Force Co-Author Network */
+  #netCanvasWrap {
+    position: relative; width: 100%; height: 420px; overflow: hidden;
+    background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0.92) 0%, rgba(242,242,242,0.70) 100%);
+    border: 1px solid rgba(10,10,10,0.08); border-radius: 3px;
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  canvas#net3dCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
+  canvas#net3dCanvas:active { cursor: grabbing; }
+  svg#netSvg { width: 100%; height: 100%; display: none; cursor: grab; touch-action: none; }
+  .net-hud {
+    position: absolute; top: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 5px; z-index: 4;
+  }
+  .hud-btn {
+    background: rgba(255,255,255,0.90); color: var(--ink); border: 1px solid rgba(10,10,10,0.14);
+    border-radius: 2px; padding: 4px 8px; font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .hud-btn:hover, .hud-btn.act { background: #0a0a0a; color: #fff; border-color: #0a0a0a; }
+  .net-legend {
+    position: absolute; left: 12px; bottom: 10px; pointer-events: none;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--mid); background: rgba(255,255,255,0.78); padding: 4px 8px; border-radius: 2px;
+  }
+
+  .net-edge { stroke: rgba(10,10,10,0.20); transition: stroke 0.2s, stroke-width 0.2s, opacity 0.22s; }
+  .net-edge.co { stroke: rgba(10,10,10,0.26); stroke-dasharray: 3 3; }
+  .net-edge.lit { stroke: #0a0a0a !important; stroke-dasharray: none !important; opacity: 1 !important; }
+  .net-edge.dim { opacity: 0.07 !important; }
+  .net-node { cursor: pointer; transition: opacity 0.22s ease; }
+  .net-node.dim { opacity: 0.16; }
+  .net-node:active { cursor: grabbing; }
+
+  .work-row {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px;
+    padding: 12px 6px; border-bottom: 1px solid var(--hair);
+    transition: padding-left 0.18s ease, background 0.18s ease;
+  }
+  .work-row:hover { padding-left: 12px; background: rgba(255,255,255,0.85); }
+  .work-yr { font-family: var(--mono); font-size: 11px; color: var(--mid); width: 42px; flex-shrink: 0; }
+  .work-title { font-size: 14px; font-weight: 600; color: var(--ink); flex: 1; min-width: 210px; text-decoration: none; }
+  .work-title:hover { text-decoration: underline; }
+  .work-venue { font-size: 12px; color: var(--mid); }
+  .work-cites { font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--ink); background: var(--pill); padding: 3px 8px; }
+
+  .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  .stat-row { border-bottom: 1px solid var(--hair); padding-bottom: 11px; margin-bottom: 11px; }
+  .stat-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .stat-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .stat-name { font-size: 13.5px; font-weight: 600; }
+  .stat-val { font-family: var(--mono); font-size: 12.5px; font-weight: 700; }
+  .bar-track { width: 100%; height: 5px; background: rgba(10,10,10,0.08); }
+  .bar-fill { height: 100%; background: #0a0a0a; transition: width 0.55s cubic-bezier(0.16,1,0.3,1); }
+
+  .idx-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .idx-box {
+    background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(244,244,244,0.72) 100%);
+    border: 1px solid rgba(10,10,10,0.085); border-radius: 3px; padding: 12px 14px;
+    text-decoration: none; display: block; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .idx-box:hover { transform: translateY(-2px); background: #ffffff; border-color: rgba(10,10,10,0.22); }
+  .idx-src { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--mid); margin-bottom: 4px; }
+  .idx-stat { font-size: 15px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+  .idx-sub { font-size: 11px; color: var(--mid); margin-top: 2px; }
+  .j-tags { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: 1px; }
+  .j-tag { font-family: var(--mono); font-size: 9px; letter-spacing: 0.05em; padding: 2px 6px; border-radius: 2px; background: rgba(10,10,10,0.07); color: #222; }
+  .j-tag.q1 { background: #0a0a0a; color: #fff; font-weight: 700; }
+
+  .pane { display: none; flex-direction: column; gap: 16px; }
+  .pane.act { display: flex; }
+
+  @media (max-width: 740px) {
+    .kpi-grid, .idx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr; }
+    .panel { padding: 16px 16px 18px; }
+  }
+  @media (max-width: 480px) {
+    .kpi-tile { padding: 14px 14px 13px; }
+    .kpi-num { font-size: 28px; }
+    .m-tabs { gap: 2px 14px; }
+    .m-tab { font-size: 13px; }
+    .work-title { min-width: 0; flex-basis: 100%; }
+    #netCanvasWrap { height: 330px; }
+  }
+</style>
+</head>
+<body>
+<div class="m-app">
+  <nav class="m-nav" aria-label="Research metrics sections">
+    <div class="m-tabs">
+      <button class="m-tab act" data-t="overview" onclick="setTab('overview')"><span class="n">01</span>Overview</button>
+      <button class="m-tab" data-t="map" onclick="setTab('map')"><span class="n">02</span>Global Map</button>
+      <button class="m-tab" data-t="network" onclick="setTab('network')"><span class="n">03</span>Collaborations</button>
+      <button class="m-tab" data-t="impact" onclick="setTab('impact')"><span class="n">04</span>Venues &amp; Impact</button>
+    </div>
+    <button class="live-pill" id="liveBadge" type="button" onclick="syncLiveOnline(true)" title="Refresh live data from OpenAlex & ORCID">
+      <span id="liveLabel">LIVE // GOOGLE SCHOLAR &amp; OPENALEX</span>
+    </button>
+  </nav>
+
+  <!-- 01. OVERVIEW -->
+  <section class="pane act" id="pane-overview">
+    <div class="kpi-grid" id="kpiMain"></div>
+    <div class="idx-strip" aria-label="Bibliometric databases">
+      <a class="idx-box" href="https://scholar.google.com/citations?user=VZFHIkAAAAAJ&hl=en" target="_blank" rel="noopener">
+        <div class="idx-src">Google Scholar ↗</div>
+        <div class="idx-stat" id="srcScholarStat">869 citations</div>
+        <div class="idx-sub">h-15 · i10-32 · 751 since 2021</div>
+      </a>
+      <a class="idx-box" href="https://www.webofscience.com" target="_blank" rel="noopener">
+        <div class="idx-src">Web of Science ↗</div>
+        <div class="idx-stat">39 WoS (SSCI/ESCI)</div>
+        <div class="idx-sub">28 SSCI · 11 ESCI</div>
+      </a>
+      <a class="idx-box" href="https://www.scopus.com" target="_blank" rel="noopener">
+        <div class="idx-src">Scopus ↗</div>
+        <div class="idx-stat">44 Indexed</div>
+        <div class="idx-sub">34 Q1 top-quartile articles</div>
+      </a>
+      <a class="idx-box" href="https://orcid.org/0000-0001-6073-256X" target="_blank" rel="noopener">
+        <div class="idx-src">OpenAlex / ORCID ↗</div>
+        <div class="idx-stat" id="srcOaStat">73 works · 828 cites</div>
+        <div class="idx-sub">Live map &amp; 3D co-author graph</div>
+      </a>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title" id="chartTitle">Annual Citations (Google Scholar)</h2>
+        <div class="seg-btns">
+          <button class="sbtn act" data-cm="cites" onclick="setChartMode('cites')">Citations / yr</button>
+          <button class="sbtn" data-cm="cum" onclick="setChartMode('cum')">Cumulative</button>
+          <button class="sbtn" data-cm="pubs" onclick="setChartMode('pubs')">Works / yr</button>
+        </div>
+      </div>
+      <div class="readout" id="chartReadout">Hover or tap any year to inspect exact Google Scholar figures.</div>
+      <div id="trajChartBox"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Most Cited Works (Google Scholar)</h2>
+        <span class="panel-meta">SCHOLAR CITATION COUNTS · CLICK TITLE TO OPEN</span>
+      </div>
+      <div id="topWorksBox"></div>
+    </div>
+  </section>
+
+  <!-- 02. WORLD MAP OF GLOBAL REACH -->
+  <section class="pane" id="pane-map">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Global Research Reach</h2>
+        <span class="panel-meta" id="mapMeta">11 COUNTRIES &amp; REGIONS · RADIATING FROM CUHK HONG KONG</span>
+      </div>
+      <div class="readout" id="mapReadout">Hover or tap any destination on the map to inspect partner institutions and joint output.</div>
+      <div id="worldMapBox"></div>
+      <div class="country-grid" id="countryPills"></div>
+    </div>
+  </section>
+
+  <!-- 03. INTERACTIVE 3D ROTATABLE + 2D CO-AUTHORSHIP NETWORK -->
+  <section class="pane" id="pane-network">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Co-Authorship Network</h2>
+        <div class="seg-btns">
+          <button class="sbtn act" data-nd="3d" onclick="setNetDim('3d')">3D Rotate</button>
+          <button class="sbtn" data-nd="2d" onclick="setNetDim('2d')">2D Force</button>
+          <button class="sbtn act" data-nf="all" onclick="setNetFilter('all')">All Co-Authors</button>
+          <button class="sbtn" data-nf="core" onclick="setNetFilter('core')">Core (3+ works)</button>
+        </div>
+      </div>
+      <div class="readout" id="netReadout">Drag to rotate in 3D · Click any scholar bubble or name below to highlight their immediate co-authorship network.</div>
+      <div id="netCanvasWrap">
+        <canvas id="net3dCanvas" aria-label="Interactive 3D rotatable co-authorship network"></canvas>
+        <svg id="netSvg" role="img" aria-label="Interactive 2D multi-edge co-author collaboration network"></svg>
+        <div class="net-hud" id="net3dHud">
+          <button class="hud-btn act" id="netSpinBtn" type="button" onclick="toggleNetSpin()">Auto-Spin</button>
+          <button class="hud-btn" type="button" onclick="zoomNet3d(1.18)" title="Zoom in">+</button>
+          <button class="hud-btn" type="button" onclick="zoomNet3d(0.84)" title="Zoom out">−</button>
+          <button class="hud-btn" id="netResetBtn" type="button" onclick="resetNet3d()">Reset 3D</button>
+        </div>
+        <div class="net-legend" id="net3dLegend">DRAG TO ROTATE 3D · HEAVIER LINES = MORE JOINT WORKS · CLICK ANY SCHOLAR TO INSPECT</div>
+      </div>
+      <div class="country-grid" id="coauthorPills"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Partner Institutions</h2>
+        <span class="panel-meta">ACTIVE RESEARCH AFFILIATIONS</span>
+      </div>
+      <div id="instBars"></div>
+    </div>
+  </section>
+
+  <!-- 04. VENUES & IMPACT -->
+  <section class="pane" id="pane-impact">
+    <div class="kpi-grid" id="kpiImpact"></div>
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Primary Publication Venues</h2>
+          <span class="panel-meta">INDEXED JOURNALS &amp; VOLUMES</span>
+        </div>
+        <div id="venueBars"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Open Science &amp; Reach</h2>
+          <span class="panel-meta">LIVE SCHOLARLY PROFILE</span>
+        </div>
+        <div id="impactStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-top:10px;border-top:1px solid var(--hair);font-family:var(--mono);font-size:10px;letter-spacing:0.06em;color:var(--mid);">
+    <span id="metFooterSrc">INDEXED SOURCES · GOOGLE SCHOLAR &amp; OPENALEX / ORCID</span>
+    <span style="display:inline-flex;flex-wrap:wrap;gap:14px;">
+      <a href="https://scholar.google.com/citations?user=VZFHIkAAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      <a href="https://orcid.org/0000-0001-6073-256X" target="_blank" rel="noopener">ORCID ↗</a>
+      <a href="https://openalex.org/authors/A5083833634" target="_blank" rel="noopener">OpenAlex ↗</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const ORCID_ID = "0000-0001-6073-256X";
+  const OPENALEX_AUTHOR_URL = `https://api.openalex.org/authors/https://orcid.org/${ORCID_ID}`;
+
+  // Exact Google Scholar VZFHIkAAAAAJ authority + WoS/Scopus + live OpenAlex A5083833634
+  const DATA = {
+    worksCount: 69,
+    citedByCount: 869,
+    scholarCitations: 869,
+    since2021Cites: 751,
+    hIndex: 15,
+    i10Index: 32,
+    twoYrCitedness: 4.91,
+    oaShare: 48,
+    yearly: [
+      { year: 2016, works: 5, cites: 6 }, { year: 2017, works: 4, cites: 19 },
+      { year: 2018, works: 2, cites: 27 }, { year: 2019, works: 2, cites: 24 },
+      { year: 2020, works: 3, cites: 42 }, { year: 2021, works: 4, cites: 52 },
+      { year: 2022, works: 8, cites: 79 }, { year: 2023, works: 9, cites: 72 },
+      { year: 2024, works: 14, cites: 149 }, { year: 2025, works: 11, cites: 195 },
+      { year: 2026, works: 7, cites: 204 }
+    ],
+    coauthors: [
+      { name: "Mie Hiramoto", count: 10, aff: "National University of Singapore" },
+      { name: "Jakob R. E. Leimgruber", count: 8, aff: "University of Freiburg / Regensburg" },
+      { name: "Jun Jie Lim", count: 8, aff: "UC San Diego / NUS" },
+      { name: "Yue Zhang", count: 4, aff: "EdUHK / CUHK" },
+      { name: "Mohamed Hafiz", count: 4, aff: "National University of Singapore" },
+      { name: "Shirley N. Dita", count: 3, aff: "De La Salle University" },
+      { name: "Daniel Jiandong Shen", count: 3, aff: "Hong Kong" },
+      { name: "Patrisha Lliane O. Torres", count: 2, aff: "Philippines" },
+      { name: "Paulina Pui Yun Wong", count: 2, aff: "Lingnan University" },
+      { name: "Marlyse Baptista", count: 2, aff: "University of Pennsylvania / Oxford" },
+      { name: "Ariana Bancu", count: 2, aff: "University of South Carolina" },
+      { name: "Joy P. G. Peltier", count: 2, aff: "University of South Carolina" },
+      { name: "Felicia Bisnath", count: 2, aff: "University of Michigan" },
+      { name: "Danielle Burgess", count: 2, aff: "University of Michigan" },
+      { name: "Alicia Stevers", count: 2, aff: "San Diego State University" },
+      { name: "Moira Saltzman", count: 2, aff: "University of Michigan" }
+    ],
+    coLinks: [
+      ["Jakob R. E. Leimgruber", "Jun Jie Lim", 8],
+      ["Jakob R. E. Leimgruber", "Mie Hiramoto", 8],
+      ["Jun Jie Lim", "Mie Hiramoto", 8],
+      ["Jakob R. E. Leimgruber", "Mohamed Hafiz", 4],
+      ["Jun Jie Lim", "Mohamed Hafiz", 4],
+      ["Mie Hiramoto", "Mohamed Hafiz", 4],
+      ["Daniel Jiandong Shen", "Paulina Pui Yun Wong", 2],
+      ["Alicia Stevers", "Ariana Bancu", 2],
+      ["Alicia Stevers", "Danielle Burgess", 2],
+      ["Alicia Stevers", "Felicia Bisnath", 2],
+      ["Alicia Stevers", "Joy P. G. Peltier", 2],
+      ["Alicia Stevers", "Marlyse Baptista", 2],
+      ["Alicia Stevers", "Moira Saltzman", 2],
+      ["Ariana Bancu", "Danielle Burgess", 2],
+      ["Ariana Bancu", "Felicia Bisnath", 2],
+      ["Ariana Bancu", "Joy P. G. Peltier", 2],
+      ["Ariana Bancu", "Marlyse Baptista", 2],
+      ["Ariana Bancu", "Moira Saltzman", 2],
+      ["Danielle Burgess", "Felicia Bisnath", 2],
+      ["Danielle Burgess", "Joy P. G. Peltier", 2],
+      ["Danielle Burgess", "Marlyse Baptista", 2],
+      ["Danielle Burgess", "Moira Saltzman", 2],
+      ["Felicia Bisnath", "Joy P. G. Peltier", 2],
+      ["Felicia Bisnath", "Marlyse Baptista", 2],
+      ["Felicia Bisnath", "Moira Saltzman", 2],
+      ["Joy P. G. Peltier", "Marlyse Baptista", 2],
+      ["Joy P. G. Peltier", "Moira Saltzman", 2],
+      ["Marlyse Baptista", "Moira Saltzman", 2]
+    ],
+    countries: [
+      { code: "HK", name: "Hong Kong SAR", count: 68, insts: "CUHK · PolyU · EdUHK · Lingnan" },
+      { code: "US", name: "United States", count: 35, insts: "Univ. of Michigan · UC San Diego · South Carolina" },
+      { code: "SG", name: "Singapore", count: 22, insts: "National University of Singapore (NUS)" },
+      { code: "GB", name: "United Kingdom", count: 10, insts: "University of Oxford" },
+      { code: "DE", name: "Germany", count: 8, insts: "University of Regensburg" },
+      { code: "PH", name: "Philippines", count: 8, insts: "De La Salle University · Manila" },
+      { code: "JP", name: "Japan", count: 4, insts: "Japanese Partner Institutions" },
+      { code: "CA", name: "Canada", count: 2, insts: "Canadian Collaborations" },
+      { code: "AU", name: "Australia", count: 2, insts: "Australian Collaborations" },
+      { code: "MY", name: "Malaysia", count: 2, insts: "Malaysian Collaborations" },
+      { code: "CH", name: "Switzerland", count: 1, insts: "Swiss Collaborations" }
+    ],
+    institutions: [
+      { name: "The Chinese University of Hong Kong", count: 52 },
+      { name: "National University of Singapore", count: 22 },
+      { name: "University of Michigan", count: 18 },
+      { name: "University of Oxford", count: 10 },
+      { name: "University of Regensburg", count: 7 },
+      { name: "UC San Diego", count: 5 },
+      { name: "De La Salle University", count: 4 }
+    ],
+    venues: [
+      { name: "Asian Englishes", count: 6, q: "Q1", idx: ["ESCI", "WoS", "Scopus"] },
+      { name: "Asia-Pacific Language Variation", count: 4, q: "Q2", idx: ["ESCI", "WoS", "Scopus"] },
+      { name: "World Englishes", count: 3, q: "Q1", idx: ["SSCI", "WoS", "Scopus"] },
+      { name: "English Language & Linguistics", count: 2, q: "Q1", idx: ["SSCI", "AHCI", "WoS"] },
+      { name: "Language & Communication", count: 2, q: "Q1", idx: ["SSCI", "AHCI", "WoS"] },
+      { name: "International Journal of Multilingualism", count: 2, q: "Q1", idx: ["SSCI", "WoS", "Scopus"] },
+      { name: "International Journal of Bilingualism", count: 2, q: "Q1", idx: ["SSCI", "WoS", "Scopus"] },
+      { name: "Applied Linguistics / MLJ / Lang. in Soc. / LVC", count: 4, q: "Q1", idx: ["SSCI", "WoS", "Scopus"] }
+    ],
+    topWorks: [
+      { year: 2017, cites: 112, title: "Philippine Englishes", venue: "Asian Englishes 19(1), 79–95", doi: "https://doi.org/10.1080/13488678.2016.1274574" },
+      { year: 2020, cites: 58, title: "Ethnic and gender variation in the use of Colloquial Singapore English discourse particles", venue: "English Language & Linguistics", doi: "https://doi.org/10.1017/S1360674320000453" },
+      { year: 2017, cites: 45, title: "Language contact in the Philippines: The history and ecology from a Chinese Filipino perspective", venue: "Language Ecology 1(2), 185–212", doi: "https://doi.org/10.1075/le.1.2.04gon" },
+      { year: 2016, cites: 42, title: "Trilingual Code-Switching Using Quantitative Lenses: An Exploratory Study on Hokaglish", venue: "Philippine Journal of Linguistics 47, 106–128", doi: "https://scholar.google.com/citations?user=VZFHIkAAAAAJ&hl=en" },
+      { year: 2021, cites: 38, title: "The Corpus of Singapore English Messages (CoSEM)", venue: "World Englishes", doi: "https://doi.org/10.1111/weng.12534" },
+      { year: 2016, cites: 37, title: "Filipino ESL Learners' Attitudes toward Cooperative Learning and Their Relationship to Reading Comprehension", venue: "TESOL International Journal 11(2), 70–90", doi: "https://scholar.google.com/citations?user=VZFHIkAAAAAJ&hl=en" },
+      { year: 2021, cites: 35, title: "Filipino, Chinese, neither, or both? The Lannang identity and its relationship with language", venue: "Language & Communication 77", doi: "https://doi.org/10.1016/j.langcom.2020.11.002" },
+      { year: 2023, cites: 28, title: "Broadening horizons in the diachronic and sociolinguistic study of Philippine English with the Twitter Corpus of Philippine Englishes (TCOPE)", venue: "World Englishes", doi: "https://doi.org/10.1111/weng.12604" }
+    ]
+  };
+
+  const COUNTRY_COORDS = {
+    HK: [114.2, 22.3, "Hong Kong SAR"], US: [-83.7, 42.3, "United States"],
+    SG: [103.8, 1.35, "Singapore"], GB: [-1.25, 51.75, "United Kingdom"],
+    DE: [12.1, 49.0, "Germany"], PH: [121.0, 14.6, "Philippines"],
+    JP: [139.7, 35.7, "Japan"], CA: [-79.4, 43.7, "Canada"],
+    AU: [151.2, -33.9, "Australia"], MY: [101.7, 3.1, "Malaysia"],
+    CH: [8.5, 47.4, "Switzerland"], CN: [116.4, 39.9, "Mainland China"],
+    NL: [4.9, 52.4, "Netherlands"], FR: [2.35, 48.85, "France"],
+    KR: [127.0, 37.5, "South Korea"], TW: [121.5, 25.0, "Taiwan"]
+  };
+
+  let chartMode = "cites";
+  let netFilter = "all";
+  let netDim = "3d";
+  let activeCountry = null;
+  let activeCoauthor = null;
+  let simRaf = null;
+  let currentLang = "en";
+  let hasScholarBridge = false;
+
+  const INST_ZH = {
+    "The Chinese University of Hong Kong": ["香港中文大學", "香港中文大学"],
+    "Chinese University of Hong Kong": ["香港中文大學", "香港中文大学"],
+    "National University of Singapore": ["新加坡國立大學", "新加坡国立大学"],
+    "University of Michigan": ["密歇根大學", "密歇根大学"],
+    "University of Michigan–Ann Arbor": ["密歇根大學安娜堡分校", "密歇根大学安娜堡分校"],
+    "University of Oxford": ["牛津大學", "牛津大学"],
+    "University of Regensburg": ["德國雷根斯堡大學", "德国雷根斯堡大学"],
+    "University of California San Diego": ["加州大學聖地牙哥分校", "加州大学圣地亚哥分校"],
+    "University of California, San Diego": ["加州大學聖地牙哥分校", "加州大学圣地亚哥分校"],
+    "UC San Diego": ["加州大學聖地牙哥分校", "加州大学圣地亚哥分校"],
+    "Hong Kong Polytechnic University": ["香港理工大學", "香港理工大学"],
+    "The Hong Kong Polytechnic University": ["香港理工大學", "香港理工大学"],
+    "De La Salle University": ["菲律賓德拉薩大學", "菲律宾德拉萨大学"],
+    "Education University of Hong Kong": ["香港教育大學", "香港教育大学"],
+    "The Education University of Hong Kong": ["香港教育大學", "香港教育大学"],
+    "Lingnan University": ["嶺南大學", "岭南大学"],
+    "University of Hong Kong": ["香港大學", "香港大学"],
+    "City University of Hong Kong": ["香港城市大學", "香港城市大学"],
+    "University of South Carolina": ["南卡羅來納大學", "南卡罗来纳大学"],
+    "University of Pennsylvania": ["賓夕法尼亞大學", "宾夕法尼亚大学"]
+  };
+  const COUNTRY_ZH = {
+    HK: ["香港特別行政區", "香港特别行政区"], US: ["美國", "美国"], SG: ["新加坡", "新加坡"],
+    GB: ["英國", "英国"], DE: ["德國", "德国"], PH: ["菲律賓", "菲律宾"],
+    JP: ["日本", "日本"], CA: ["加拿大", "加拿大"], AU: ["澳洲", "澳大利亚"],
+    MY: ["馬來西亞", "马来西亚"], CH: ["瑞士", "瑞士"], CN: ["中國內地", "中国内地"],
+    NL: ["荷蘭", "荷兰"], FR: ["法國", "法国"], KR: ["南韓", "韩国"], TW: ["台灣", "台湾"]
+  };
+  const COUNTRY_LNU = {
+    HK: "Hiō'ng-kâng", US: "Bí-kô'k", SG: "Sīng-kā-phō", GB: "Īng-kô'k",
+    DE: "Tiák-kô'k", PH: "Huī-li-pīn", JP: "Lip-pûn", CA: "Kā-ná-taì",
+    AU: "Ô-tsiū", MY: "Má-lai-sē-yā", CH: "Sui-sī", CN: "Tiō'ng-kô'k",
+    NL: "Ho-lán", FR: "Huát-kô'k", KR: "Han-kô'k", TW: "Tai-wán"
+  };
+  function trInst(name) {
+    if (currentLang === "en" || currentLang === "lnu") return name;
+    const hit = INST_ZH[name];
+    return hit ? (currentLang === "zh-Hant" ? hit[0] : hit[1]) : name;
+  }
+  function trCountry(c) {
+    if (currentLang === "en") return c.name;
+    if (currentLang === "lnu") return COUNTRY_LNU[c.code] || c.name;
+    const hit = COUNTRY_ZH[c.code];
+    return hit ? (currentLang === "zh-Hant" ? hit[0] : hit[1]) : c.name;
+  }
+
+  const M_I18N_ALL = {
+    en: {
+      tabs: ["Overview", "Global Map", "Collaborations", "Venues & Impact"],
+      kpis: ["Publications", "Google Scholar Citations", "h-index", "i10-index"],
+      kpiSubs: (r, avg, nC) => ["Published peer-reviewed & edited works", `${DATA.since2021Cites} since 2021 · ${r.cites} in ${r.year}`, `15 since 2021 · avg ${avg} / work`, `30 since 2021 · ${nC} partner regions`],
+      impKpis: ["2-Yr Mean Impact", "Open Access", "Collaborators", "Global Reach"],
+      impSubs: ["Mean citations / recent work", "Publicly accessible scholarship", "Distinct co-authors mapped", "Countries & regions connected"],
+      panels: ["Annual Citations (Google Scholar)", "Most Cited Works (Google Scholar)", "Global Research Reach", "Co-Authorship Network", "Partner Institutions", "Primary Publication Venues", "Open Science & Reach"],
+      metas: ["SCHOLAR CITATION COUNTS · CLICK TITLE TO OPEN", null, "ACTIVE RESEARCH AFFILIATIONS", "INDEXED JOURNALS & VOLUMES", "LIVE SCHOLARLY PROFILE"],
+      btns: ["Citations / yr", "Cumulative", "Works / yr", "3D Rotate", "2D Force", "All Co-Authors", "Core (3+ works)"],
+      hints: ["Hover or tap any year to inspect exact Google Scholar figures.", "Hover or tap any destination on the map to inspect partner institutions and joint output.", "Drag to rotate in 3D · Click any scholar bubble or name below to highlight their immediate network."],
+      spinOn: "Auto-Spin", spinOff: "Paused", reset3d: "Reset 3D",
+      legend3d: "DRAG TO ROTATE 3D · HEAVIER LINES = MORE JOINT WORKS · CLICK ANY SCHOLAR TO INSPECT",
+      footerSrc: "INDEXED SOURCES · GOOGLE SCHOLAR & OPENALEX / ORCID",
+      mapMeta: n => `${n} COUNTRIES & REGIONS · RADIATING FROM CUHK HONG KONG`,
+      openSci: ["Q1 Top-Quartile Journal Articles", "SSCI / AHCI Core Web of Science", "Web of Science & Scopus Indexed", "Open Access Publications", "International Country Reach"]
+    },
+    "zh-Hant": {
+      tabs: ["總覽", "全球合作地圖", "合著網絡", "期刊與影響力"],
+      kpis: ["發表著作", "Google Scholar 引用", "h 指數", "i10 指數"],
+      kpiSubs: (r, avg, nC) => ["已發表同儕評審與專書著作", `2021 年起 ${DATA.since2021Cites} 次 · ${r.year} 年 ${r.cites} 次`, `2021 年起 15 · 篇均 ${avg} 次`, `2021 年起 30 · ${nC} 個合作地區`],
+      impKpis: ["近兩年篇均引用", "開放取用比例", "合著學者", "國際合作地區"],
+      impSubs: ["近年著作篇均引用次數", "公眾可自由閱覽學術成果", "已收錄合著研究學者", "跨國及跨區合作網絡"],
+      panels: ["年度引用趨勢（Google Scholar）", "高被引代表作（Google Scholar）", "全球研究合作網絡", "3D 多邊合著網絡", "主要合作機構", "主要發表期刊（Q1 / SSCI / ESCI）", "期刊索引與開放取用"],
+      metas: ["Google Scholar 引用次數 · 點擊標題開啟", null, "主要合作研究機構", "收錄期刊與專書系列", "即時學術影響力概覽"],
+      btns: ["年度引用", "累計引用", "年度著作", "3D 旋轉", "2D 力導向", "全部合著者", "核心合著者（3+ 篇）"],
+      hints: ["懸停或點擊任一年份即可檢視精確 Google Scholar 引用數據。", "懸停或點擊地圖上任一國家／地區以檢視合作機構與合著成果。", "拖曳旋轉 3D 網絡 · 點擊任一學者氣泡或下方姓名以高亮其直接合著網絡。"],
+      spinOn: "自動旋轉", spinOff: "已暫停", reset3d: "重設視角",
+      legend3d: "拖曳 3D 旋轉 · 線條越粗代表合著越多 · 點擊任一學者氣泡檢視其合作網絡",
+      footerSrc: "數據來源 · GOOGLE SCHOLAR 與 OPENALEX / ORCID",
+      mapMeta: n => `${n} 個國家及地區 · 以香港中文大學為核心輻射全球`,
+      openSci: ["Q1 頂級期刊論文", "SSCI / AHCI 核心合集收錄", "Web of Science 與 Scopus 收錄", "開放取用（Open Access）比例", "國際研究合作地區"]
+    },
+    "zh-Hans": {
+      tabs: ["总览", "全球合作地图", "合著网络", "期刊与影响力"],
+      kpis: ["发表著作", "Google Scholar 引用", "h 指数", "i10 指数"],
+      kpiSubs: (r, avg, nC) => ["已发表同行评审与专书著作", `2021 年起 ${DATA.since2021Cites} 次 · ${r.year} 年 ${r.cites} 次`, `2021 年起 15 · 篇均 ${avg} 次`, `2021 年起 30 · ${nC} 个合作地区`],
+      impKpis: ["近两年篇均引用", "开放获取比例", "合著学者", "国际合作地区"],
+      impSubs: ["近年著作篇均引用次数", "公众可自由阅览学术成果", "已收录合著研究学者", "跨国及跨区合作网络"],
+      panels: ["年度引用趋势（Google Scholar）", "高被引代表作（Google Scholar）", "全球研究合作网络", "3D 多边合著网络", "主要合作机构", "主要发表期刊（Q1 / SSCI / ESCI）", "期刊索引与开放获取"],
+      metas: ["Google Scholar 引用次数 · 点击标题打开", null, "主要合作研究机构", "收录期刊与专书系列", "实时学术影响力概览"],
+      btns: ["年度引用", "累计引用", "年度著作", "3D 旋转", "2D 力导向", "全部合著者", "核心合著者（3+ 篇）"],
+      hints: ["悬停或点击任一年份即可查看精确 Google Scholar 引用数据。", "悬停或点击地图上任一国家／地区以查看合作机构与合著成果。", "拖拽旋转 3D 网络 · 点击任一学者气泡或下方姓名以高亮其直接合著网络。"],
+      spinOn: "自动旋转", spinOff: "已暂停", reset3d: "重设视角",
+      legend3d: "拖拽 3D 旋转 · 线条越粗代表合著越多 · 点击任一学者气泡查看其合作网络",
+      footerSrc: "数据来源 · GOOGLE SCHOLAR 与 OPENALEX / ORCID",
+      mapMeta: n => `${n} 个国家及地区 · 以香港中文大学为核心辐射全球`,
+      openSci: ["Q1 顶级期刊论文", "SSCI / AHCI 核心合集收录", "Web of Science 与 Scopus 收录", "开放获取（Open Access）比例", "国际研究合作地区"]
+    },
+    lnu: {
+      tabs: ["Overvièw", "Global Mâp", "Collaboratiôns", "Venuès & Impâct"],
+      kpis: ["Publicatiôns", "Google Scholar Citatiôns", "h-index", "i10-index"],
+      kpiSubs: (r, avg, nC) => ["Peer-reviewed kap editêd tî-tsô'k", `${DATA.since2021Cites} uî 2021 · ${r.cites} ti ${r.year}`, `15 uî 2021 · avg ${avg} / wôrk`, `30 uî 2021 · ${nC} partner regiòns`],
+      impKpis: ["2-Yr Mean Impâct", "Open Accêss", "Collaboratòrs", "Global Reâch"],
+      impSubs: ["Avg citatiôns / recênt wôrk", "Publîcly accessiblè scholarship", "Co-authòrs ti netwôrk", "Kó'k-kā kap regiòns connêcted"],
+      panels: ["Annual Citatiôns (Google Scholar)", "Té Tsuè Cited Wôrks (Google Scholar)", "Globàl Gién-kiû Reâch", "3D Co-Authorship Netwôrk", "Partner Tua-óh", "Primary Journâls (Q1 / SSCI / ESCI)", "Open Sciencê & Reâch"],
+      metas: ["GOOGLE SCHOLAR CITATIÒNS · CLÎCK TITLÈ LAI KHUĪ", null, "ACTÎVE RESEARCH AFFILIATIÒNS", "INDEXÊD JOURNÀLS & VOLUMÈS", "LÎVE SCHOLARLỲ PROFILÈ"],
+      btns: ["Citatiôns / ní", "Cumulatîve", "Wôrks / ní", "3D Rotâte", "2D Forcè", "Ló'ng-tsò'ng", "Corè (3+ wôrks)"],
+      hints: ["Hovèr a-sī clîck jim-ho tsit ní to e-saî khuâⁿ exâct Google Scholar figurês.", "Hovèr a-sī clîck jim-ho kó'k-kā ti te-tó' lai khuâⁿ partnèr tua-óh kap joint outpût.", "Drâg lai rotâte 3D · Clîck jim-ho scholàr bubblè lai khuâⁿ īn e hap-tsok netwôrk."],
+      spinOn: "Auto-Spìn", spinOff: "Paûsed", reset3d: "Resêt 3D",
+      legend3d: "DRÂG LAI ROTÂTE 3D · KHÂH TSHŌ E SUÀⁿ = KHÂH TSUÈ JOINT WÔRKS · CLÎCK SCHOLÀR LAI KHUÀⁿ",
+      footerSrc: "INDEXÊD SOURCÊS · GOOGLE SCHOLAR KAP OPENALEX / ORCID",
+      mapMeta: n => `${n} KÓ'K-KĀ KAP REGIÒNS · UÎ CUHK HIŌ'NG-KÂNG`,
+      openSci: ["Q1 Tôp-Quartilè Journàl Articlês", "SSCI / AHCI Corè Web of Sciênce", "Web of Sciênce kap Scopûs", "Open Accêss Publicatiôns", "Internationàl Countrỳ Reâch"]
+    }
+  };
+
+  function applyMetricsI18n() {
+    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+    document.querySelectorAll(".m-tab").forEach((el, i) => { if (t.tabs[i]) el.innerHTML = `<span class="n">0${i+1}</span>${t.tabs[i]}`; });
+    document.querySelectorAll(".panel-title").forEach((el, i) => { if (t.panels[i]) el.textContent = t.panels[i]; });
+    document.querySelectorAll(".panel-meta").forEach((el, i) => { if (t.metas[i]) el.textContent = t.metas[i]; });
+    document.querySelectorAll(".sbtn").forEach((el, i) => { if (t.btns[i]) el.textContent = t.btns[i]; });
+    const r1 = document.getElementById("chartReadout"), r2 = document.getElementById("mapReadout"), r3 = document.getElementById("netReadout");
+    if (r1) r1.textContent = t.hints[0];
+    if (r2) r2.textContent = t.hints[1];
+    if (r3 && !activeCoauthor) r3.textContent = t.hints[2];
+    const sb = document.getElementById("netSpinBtn");
+    if (sb) sb.textContent = net3d.autoSpin ? t.spinOn : t.spinOff;
+    const rb = document.getElementById("netResetBtn");
+    if (rb) rb.textContent = t.reset3d;
+    const lg = document.getElementById("net3dLegend");
+    if (lg) lg.textContent = t.legend3d;
+    const fs = document.getElementById("metFooterSrc");
+    if (fs) fs.textContent = t.footerSrc;
+    const mm = document.getElementById("mapMeta");
+    if (mm) mm.textContent = t.mapMeta(DATA.countries.length);
+  }
+
+  function animateValue(el, target, isFloat = false) {
+    const start = performance.now();
+    const dur = 640;
+    function step(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const cur = target * ease;
+      el.textContent = isFloat ? cur.toFixed(2) : Math.round(cur).toLocaleString();
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  window.setTab = function(name) {
+    document.querySelectorAll(".m-tab").forEach(b => b.classList.toggle("act", b.dataset.t === name));
+    document.querySelectorAll(".pane").forEach(p => p.classList.toggle("act", p.id === "pane-" + name));
+    if (name === "network") renderNetworkActive();
+    if (name === "map") renderWorldMap();
+    requestAnimationFrame(reportMetricsHeight);
+  };
+  window.setChartMode = function(m) {
+    chartMode = m;
+    document.querySelectorAll(".sbtn[data-cm]").forEach(b => b.classList.toggle("act", b.dataset.cm === m));
+    const titles = { cites: "Annual Citations (Google Scholar)", cum: "Cumulative Citation Growth", pubs: "Annual Publications" };
+    document.getElementById("chartTitle").textContent = titles[m] || titles.cites;
+    renderTrajectory();
+  };
+  window.setNetFilter = function(f) {
+    netFilter = f;
+    document.querySelectorAll(".sbtn[data-nf]").forEach(b => b.classList.toggle("act", b.dataset.nf === f));
+    renderNetworkActive();
+  };
+  window.setNetDim = function(d) {
+    netDim = d;
+    document.querySelectorAll(".sbtn[data-nd]").forEach(b => b.classList.toggle("act", b.dataset.nd === d));
+    renderNetworkActive();
+  };
+
+  function renderKPIs() {
+    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+    const recentRow = DATA.yearly.length ? DATA.yearly[DATA.yearly.length - 1] : { year: 2026, cites: 204 };
+    const avg = DATA.worksCount ? (DATA.citedByCount / DATA.worksCount).toFixed(1) : "12.6";
+    const subs = t.kpiSubs(recentRow, avg, DATA.countries.length);
+    const cards = [
+      [t.kpis[0], DATA.worksCount, subs[0]],
+      [t.kpis[1], DATA.citedByCount, subs[1]],
+      [t.kpis[2], DATA.hIndex, subs[2]],
+      [t.kpis[3], DATA.i10Index, subs[3]]
+    ];
+    const box = document.getElementById("kpiMain");
+    box.innerHTML = cards.map(([l, v, s], idx) => `
+      <div class="kpi-tile">
+        <div class="kpi-label">${l}</div>
+        <div class="kpi-num" id="kpiN${idx}">0</div>
+        <div class="kpi-sub">${s}</div>
+      </div>`).join("");
+    cards.forEach(([, v], idx) => animateValue(document.getElementById("kpiN" + idx), v));
+
+    const impCards = [
+      [t.impKpis[0], DATA.twoYrCitedness, t.impSubs[0]],
+      [t.impKpis[1], `${DATA.oaShare}%`, t.impSubs[1]],
+      [t.impKpis[2], DATA.coauthors.length + "+", t.impSubs[2]],
+      [t.impKpis[3], DATA.countries.length, t.impSubs[3]]
+    ];
+    document.getElementById("kpiImpact").innerHTML = impCards.map(([l, v, s]) => `
+      <div class="kpi-tile">
+        <div class="kpi-label">${l}</div>
+        <div class="kpi-num">${v}</div>
+        <div class="kpi-sub">${s}</div>
+      </div>`).join("");
+  }
+
+  function renderTrajectory() {
+    const box = document.getElementById("trajChartBox");
+    const readout = document.getElementById("chartReadout");
+    const series = DATA.yearly.filter(d => d.year >= 2016);
+    const isMob = (window.innerWidth || 720) < 480;
+    const W = isMob ? 350 : 680, H = isMob ? 210 : 228;
+    const pL = 38, pR = 14, pT = 24, pB = 34;
+    const cw = W - pL - pR, ch = H - pT - pB;
+
+    if (chartMode === "cum") {
+      let sum = 0;
+      const pts = series.map(d => { sum += d.cites; return { year: d.year, val: sum }; });
+      const maxV = Math.max(sum, 10);
+      const xy = pts.map((d, i) => [pL + (i / Math.max(1, pts.length - 1)) * cw, pT + ch - (d.val / maxV) * ch, d]);
+      const lineD = xy.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${xy[xy.length - 1][0].toFixed(1)},${pT + ch} L${xy[0][0].toFixed(1)},${pT + ch} Z`;
+      box.innerHTML = `<svg class="vis-svg" viewBox="0 0 ${W} ${H}">
+        <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a0a0a" stop-opacity="0.22"/><stop offset="100%" stop-color="#0a0a0a" stop-opacity="0.01"/></linearGradient></defs>
+        <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="rgba(10,10,10,0.2)"/>
+        <path d="${areaD}" fill="url(#cg)"/><path d="${lineD}" fill="none" stroke="#0a0a0a" stroke-width="2.4"/>
+        ${xy.map(([x, y, d], i) => `
+          <g class="pt-g" style="cursor:pointer" data-yr="${d.year}" data-val="${d.val} cumulative citations">
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#0a0a0a"/>
+            ${(!isMob || i % 2 === 0 || i === xy.length - 1) ? `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="#444">${isMob ? String(d.year).slice(2) : d.year}</text>` : ''}
+          </g>`).join("")}
+        <text x="${xy[xy.length - 1][0]}" y="${xy[xy.length - 1][1] - 10}" text-anchor="end" font-family="var(--mono)" font-size="12" font-weight="700" fill="#0a0a0a">${sum} total</text>
+      </svg>`;
+    } else {
+      const vals = series.map(d => chartMode === "cites" ? d.cites : d.works);
+      const maxV = Math.max(...vals, 4);
+      const step = cw / Math.max(series.length, 1);
+      const bw = Math.min(40, step * 0.62);
+      const unit = chartMode === "cites" ? "citations" : "works published";
+      let svg = `<svg class="vis-svg" viewBox="0 0 ${W} ${H}">`;
+      [0, Math.round(maxV * 0.5), maxV].forEach(tv => {
+        const y = pT + ch - (tv / maxV) * ch;
+        svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="rgba(10,10,10,0.08)" stroke-dasharray="3 4"/>`;
+        svg += `<text x="${pL - 8}" y="${y + 4}" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="#666">${tv}</text>`;
+      });
+      series.forEach((d, i) => {
+        const v = vals[i];
+        const cx = pL + i * step + step * 0.5;
+        const bh = Math.max(3, (v / maxV) * ch);
+        const y = pT + ch - bh;
+        const shade = Math.round(176 - (i / Math.max(1, series.length - 1)) * 166);
+        svg += `<g class="pt-g" style="cursor:pointer" data-yr="${d.year}" data-val="${v} ${unit}">
+          <rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="rgb(${shade},${shade},${shade})"/>
+          <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-family="var(--mono)" font-size="${isMob ? 9.5 : 10.5}" font-weight="700" fill="#0a0a0a">${v}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-family="var(--mono)" font-size="${isMob ? 9.5 : 10.5}" fill="#444">${isMob ? String(d.year).slice(2) : d.year}</text>
+        </g>`;
+      });
+      svg += `</svg>`;
+      box.innerHTML = svg;
+    }
+    box.querySelectorAll(".pt-g").forEach(g => {
+      const show = () => { readout.innerHTML = `<strong>${g.dataset.yr}</strong> — <strong>${g.dataset.val}</strong>`; };
+      g.addEventListener("mouseenter", show);
+      g.addEventListener("click", show);
+    });
+  }
+
+  // Real Natural Earth 110m Country Outlines
+  const REAL_WORLD_LAND_D = "M748.1,261.7L749.4,262.0L749.0,263.3L747.7,263.7L746.6,263.4L746.4,262.2L747.2,261.4L748.1,261.7ZM750.7,259.9L749.4,260.5L749.1,259.5L750.1,259.0L750.8,258.9L752.0,258.1ZM8.0,258.1L8.4,258.0L8.2,259.2L8.0,259.3L8.0,258.1ZM450.1,220.1L457.9,225.5L458.1,226.9L461.0,229.4L460.1,232.5L460.2,234.0L461.5,234.9L461.0,237.1L461.1,237.8L461.0,239.0L461.7,240.6L462.6,243.1L461.7,245.1L459.4,246.1L458.2,246.0L457.4,246.8L456.0,246.8L453.0,246.4L451.4,246.7L450.8,243.2L450.1,242.1L447.7,240.9L446.5,240.1L445.2,239.7L444.4,239.3L443.5,238.7L442.4,235.5L441.2,234.1L440.8,232.6L441.0,231.3L440.6,229.0L441.5,228.9L442.2,228.0L443.0,226.7L443.5,225.3L443.0,223.8L443.7,222.0L442.9,220.5L443.6,220.2L445.9,220.3L450.1,220.1ZM362.1,148.1L362.1,148.8L362.0,152.6L355.3,152.5L355.3,158.9L353.4,159.1L352.9,160.4L353.3,164.1L345.2,164.0L344.7,164.9L344.8,163.8L349.5,163.6L349.8,162.7L350.6,161.6L351.3,158.1L354.2,155.4L355.1,152.2L356.5,150.1L358.2,149.8L359.9,150.1L361.8,149.5L361.8,148.1ZM126.1,94.5L121.9,92.0L120.4,90.9L116.6,89.9L115.5,87.7L115.8,86.1L113.1,85.0L112.8,83.0L110.3,81.2L110.2,79.9L111.4,78.7L111.3,77.1L107.8,75.5L105.7,72.6L104.4,70.8L102.5,69.7L101.1,68.7L100.0,67.4L97.9,68.2L95.9,69.6L94.1,67.9L92.7,66.8L90.6,66.1L88.6,66.1L88.6,51.7L88.6,42.4L92.5,43.0L95.7,44.2L97.9,44.5L99.7,43.4L102.2,42.6L105.3,42.9L108.4,41.8L111.8,41.2L113.2,42.2L114.7,41.7L115.2,40.5L116.6,40.7L120.1,43.0L122.9,41.3L123.1,43.2L125.7,42.8L126.5,42.0L129.0,42.2L132.1,43.2L137.0,44.2L139.8,44.6L141.8,44.4L144.6,45.7L141.7,47.0L145.4,47.5L151.0,47.2L152.8,46.8L155.0,48.3L157.2,47.0L155.1,45.9L156.5,45.1L159.0,45.0L160.6,44.7L162.3,45.3L164.4,46.7L166.7,46.5L170.3,47.6L173.5,47.2L176.5,47.3L176.3,45.7L178.1,45.3L181.4,46.1L181.3,48.5L182.7,46.5L184.3,46.6L185.3,44.0L183.0,42.5L180.6,41.5L180.8,38.7L183.2,36.9L186.0,37.3L188.0,38.4L190.9,41.2L189.0,42.4L192.9,43.0L192.9,45.5L195.6,43.6L198.1,45.2L197.5,47.0L199.5,48.7L201.6,46.9L203.1,44.7L203.3,42.0L206.2,42.2L209.2,42.5L212.0,43.8L212.1,45.0L210.6,46.4L212.1,47.7L211.8,49.0L207.8,50.7L204.9,51.1L202.7,50.3L202.1,51.6L200.1,53.7L199.5,54.8L197.1,56.5L194.2,56.7L192.5,57.8L192.4,59.4L190.0,59.7L187.5,61.7L185.2,64.6L184.4,66.6L184.3,69.5L187.4,69.9L188.3,72.2L189.3,74.2L192.1,73.7L196.0,74.7L198.0,75.7L199.5,76.9L202.1,77.6L204.3,78.6L207.7,78.8L210.0,79.0L209.6,81.2L210.3,83.7L211.8,86.5L214.8,88.9L216.4,88.1L217.6,85.5L216.5,81.6L215.0,80.2L218.3,79.1L220.7,77.3L221.8,75.5L221.6,73.9L220.2,71.7L217.7,69.8L220.2,67.2L219.3,64.9L218.6,61.0L220.0,60.4L223.6,61.1L225.7,61.3L227.4,60.7L229.3,61.5L231.9,63.0L232.5,64.0L236.2,64.2L236.1,66.3L236.8,69.4L238.7,69.8L240.2,71.3L243.2,69.9L245.2,67.2L246.5,66.0L248.1,68.2L250.8,71.4L253.1,74.5L252.3,76.0L255.0,77.5L256.9,78.9L260.2,79.5L261.5,80.3L262.3,82.5L263.9,82.8L264.8,83.7L264.9,86.6L263.4,87.5L261.9,88.4L258.5,89.3L255.9,91.4L252.4,91.8L248.0,91.2L244.9,91.2L242.8,91.4L241.0,93.2L238.4,94.3L235.4,97.6L233.0,100.0L234.8,99.5L238.1,96.2L242.5,94.1L245.5,93.9L247.4,95.1L245.4,96.8L246.1,99.5L246.8,101.4L249.4,102.7L252.9,102.3L254.9,99.5L255.1,101.3L256.4,102.2L253.8,103.9L249.3,105.4L247.2,106.4L244.9,108.2L243.3,108.0L243.3,105.9L246.9,103.8L243.5,103.9L241.2,104.2L239.9,102.8L239.9,99.3L239.0,98.6L237.6,99.0L235.3,100.3L234.7,102.2L234.0,103.4L233.1,103.8L232.2,104.5L228.4,104.5L225.3,104.5L224.3,105.0L222.2,106.8L221.2,108.0L219.3,108.0L217.3,108.0L216.4,108.4L216.9,109.7L214.2,111.2L212.0,111.6L209.6,112.9L208.4,112.5L208.7,111.0L209.6,109.6L210.3,108.1L209.8,105.9L209.4,103.7L207.2,102.5L207.2,101.7L206.2,101.3L205.1,100.9L204.6,99.8L203.0,99.0L201.3,98.1L199.3,97.1L197.3,96.2L195.5,96.9L192.3,96.3L190.6,96.6L188.6,95.9L186.5,95.5L185.1,95.3L184.0,93.5L183.3,94.5L179.1,94.5L172.0,94.5L165.0,94.5L158.8,94.5L152.6,94.5L146.5,94.5L140.2,94.5L138.1,94.5L132.0,94.5L126.1,94.5ZM206.4,60.7L208.0,59.5L210.8,59.5L208.3,61.4L206.9,61.3ZM215.1,34.6L212.9,33.3L212.9,32.4L213.9,32.2L218.7,32.5L222.2,33.9L222.4,34.6L220.2,34.5L218.0,34.5L215.7,34.8ZM214.0,61.6L214.8,60.8L215.7,60.9L215.4,62.7L214.5,62.5L213.9,61.8ZM186.5,29.2L185.4,30.1L182.4,30.0L179.9,29.3L181.0,28.2L184.0,27.5L185.8,28.4L186.5,29.2ZM186.1,22.8L185.1,22.9L181.2,22.7L184.9,22.0L186.3,22.5ZM180.0,19.6L182.5,20.5L181.9,21.4L178.9,21.9L177.2,21.4L176.3,20.4L176.2,19.4L178.8,19.5L180.0,19.6ZM197.8,30.6L194.5,30.3L189.0,29.5L188.3,28.1L188.0,26.9L186.0,25.8L181.7,25.5L179.3,24.7L180.1,23.7L184.3,23.8L186.6,24.6L190.7,24.6L192.5,25.5L192.0,26.4L194.4,27.0L195.7,27.6L198.5,27.7L201.5,27.9L204.8,27.4L209.0,27.1L212.3,27.3L214.6,28.3L215.0,29.3L213.7,30.0L210.6,30.5L208.0,30.2L202.1,30.6L197.8,30.6ZM150.1,21.2L153.0,21.6L148.4,23.1L145.4,22.2L147.0,21.4L150.1,21.2ZM150.7,19.5L153.4,20.1L150.8,20.5L147.4,20.5L149.6,19.4L150.7,19.5ZM265.1,88.7L264.0,90.2L262.6,92.4L264.0,91.6L265.4,92.1L264.6,93.0L266.5,93.7L267.4,93.1L269.5,93.9L268.8,95.7L270.3,95.3L270.6,96.6L271.2,98.2L270.3,100.4L269.4,100.5L268.0,100.0L268.5,97.9L265.5,99.8L264.3,99.7L265.7,98.5L263.7,97.9L261.5,98.1L257.5,98.0L257.2,97.3L258.5,96.4L257.6,95.7L259.3,94.2L261.5,90.2L262.7,88.7L264.5,87.9L265.5,88.0L265.1,88.7ZM206.6,54.0L208.9,54.8L211.3,55.6L211.5,56.8L213.0,56.6L214.5,57.5L212.6,58.3L209.4,57.6L208.2,56.5L206.2,57.9L203.2,59.2L202.5,57.7L199.7,57.9L201.5,56.7L201.8,54.7L202.5,52.4L204.0,52.6L204.4,53.7L205.4,53.3L206.6,54.0ZM217.2,35.8L219.2,34.8L223.7,36.0L226.6,37.2L226.9,38.3L230.7,37.8L232.9,39.4L237.8,40.4L239.6,41.4L241.6,43.7L237.8,44.9L242.7,46.5L245.9,47.1L248.9,49.4L252.2,49.6L251.5,51.3L247.9,54.3L245.4,53.2L242.1,50.8L239.4,51.1L239.2,52.5L241.4,54.0L244.2,55.1L245.0,55.8L246.4,58.3L245.6,60.1L243.0,59.4L237.8,57.4L240.8,59.6L242.9,61.1L243.3,62.0L237.7,61.0L233.2,59.5L230.7,58.3L231.4,57.6L228.4,56.3L225.3,55.1L219.4,56.2L217.7,55.3L219.0,53.5L222.9,53.4L227.1,53.1L226.5,52.2L227.2,51.0L229.9,48.5L229.3,47.4L228.5,46.5L225.3,45.3L221.1,44.5L222.5,43.8L220.3,42.3L218.4,42.1L216.8,41.3L215.7,42.0L212.0,42.3L204.4,41.8L200.1,41.0L196.7,40.7L195.0,39.8L197.2,38.6L194.2,38.6L193.6,36.1L195.2,33.8L197.3,32.8L202.6,32.1L201.1,33.7L202.7,35.3L204.6,33.3L209.9,32.3L213.4,34.9L213.1,36.5L217.2,35.8ZM184.7,31.3L189.0,31.4L192.9,32.0L189.9,34.2L187.4,34.7L185.2,36.6L182.8,36.5L181.5,34.3L181.6,33.0L182.6,32.0L184.7,31.3ZM126.1,26.3L129.6,24.4L133.8,22.8L137.0,22.8L139.9,22.5L139.6,24.4L138.0,25.3L136.1,25.4L132.2,26.5L128.9,26.9L126.1,26.3ZM105.7,81.8L107.7,81.6L107.1,84.5L108.9,86.5L108.1,86.5L106.8,85.3L106.1,84.2L105.0,83.4L104.6,82.3L104.8,81.5L105.7,81.8ZM162.0,18.3L166.0,18.6L171.6,19.6L173.2,20.8L174.0,21.8L170.6,21.5L167.2,20.7L162.6,20.6L164.6,19.9L162.1,19.3L162.0,18.3ZM124.7,95.7L123.7,96.1L120.3,94.9L119.7,94.0L117.8,93.2L117.5,92.4L115.3,92.0L114.5,90.6L116.9,90.6L118.2,91.0L120.1,91.2L120.8,92.1L121.8,93.3L123.9,94.3L124.7,95.7ZM128.8,30.5L131.8,31.0L137.0,31.2L139.1,31.9L141.3,32.9L138.7,33.6L133.6,35.3L131.1,37.1L131.1,38.2L125.6,39.4L124.5,38.3L119.7,37.0L120.6,35.9L122.1,34.1L123.9,32.4L121.8,30.9L128.8,30.5ZM157.2,27.0L159.0,26.6L161.2,26.7L161.5,27.9L160.3,29.1L153.3,29.5L148.1,30.6L144.9,30.6L144.7,29.8L149.0,28.7L139.6,29.0L136.7,28.6L139.5,26.1L141.5,25.4L147.3,26.2L151.0,27.7L154.6,27.9L151.6,25.5L153.5,24.6L155.7,24.9L156.4,26.1L157.2,27.0ZM159.9,33.9L162.2,35.0L163.5,37.4L164.1,39.2L167.6,40.4L171.3,41.6L171.1,42.7L167.7,42.9L169.0,43.9L168.3,44.8L164.6,44.4L161.0,43.7L158.6,43.9L154.7,44.8L149.5,45.1L145.8,45.4L144.7,44.2L141.9,43.5L140.0,43.8L137.5,41.8L138.9,41.5L142.1,41.1L145.0,41.2L147.7,40.8L143.7,40.2L139.3,40.4L136.3,40.3L135.2,39.4L140.0,38.4L136.8,38.4L133.2,37.8L135.0,35.9L136.4,34.9L141.9,33.4L144.1,33.8L143.0,35.0L147.6,34.3L150.5,35.5L152.8,34.2L154.7,35.1L156.4,37.5L157.4,36.5L156.0,33.9L157.8,33.5L159.9,33.9ZM172.4,34.9L170.1,33.2L172.6,32.0L175.1,32.5L178.7,32.2L179.3,33.0L177.4,34.2L180.5,35.2L180.1,37.5L176.7,38.5L174.7,38.3L173.3,37.3L168.2,35.4L168.2,34.6L172.4,34.9ZM159.7,32.6L162.5,32.5L164.0,33.1L162.2,34.7L159.0,33.0ZM176.4,24.8L178.0,26.0L178.1,27.2L177.1,29.1L173.7,29.4L171.5,29.0L171.5,27.5L168.2,27.7L168.0,25.8L170.3,25.8L173.4,25.0L176.3,25.1ZM181.6,15.0L183.0,14.3L185.1,14.1L184.2,13.5L189.0,13.4L191.7,14.7L195.1,15.3L198.5,15.7L200.2,17.4L202.6,18.2L199.8,19.0L196.0,20.9L192.3,21.0L188.1,20.7L185.8,19.7L185.9,18.8L187.5,18.1L183.7,18.1L181.4,17.3L180.1,16.1L181.6,15.0ZM190.7,11.8L193.8,11.3L196.2,11.2L200.3,10.8L203.3,9.9L205.9,10.0L208.1,10.7L209.7,9.4L212.4,9.0L216.1,9.0L222.4,9.0L223.5,9.0L229.5,9.0L234.0,9.0L238.4,9.0L244.0,9.0L248.4,9.3L252.2,9.9L247.0,11.7L242.0,12.2L240.2,12.8L244.7,12.8L239.8,14.3L236.4,15.0L232.9,17.0L228.6,17.5L227.3,18.0L221.1,18.2L223.9,18.6L222.5,19.0L224.2,20.3L222.2,21.1L219.0,21.8L218.0,22.8L215.2,23.6L219.0,24.0L213.5,26.2L208.1,25.5L202.0,25.8L199.0,25.5L195.1,25.4L194.8,24.2L198.6,23.6L197.6,21.8L198.9,21.6L204.4,22.7L201.6,21.1L198.2,20.6L199.9,19.7L203.5,19.1L204.1,18.2L201.2,17.2L200.3,15.9L206.0,16.0L207.6,16.3L210.8,15.4L206.2,15.1L199.0,15.2L195.3,14.4L193.6,13.4L191.2,12.6L190.7,11.8ZM224.6,48.1L223.2,48.9L220.9,49.0L220.4,47.8L221.3,46.3L223.2,46.0L224.8,46.7L224.8,47.8ZM181.1,43.0L182.3,43.9L181.0,44.8L178.3,44.0L176.6,44.3L173.7,43.2L175.6,42.4L177.0,41.3L179.2,42.0L180.4,42.5ZM246.7,92.3L247.4,92.1L250.1,92.7L252.2,93.8L251.3,94.3L248.6,93.5L246.7,92.3ZM247.7,99.4L248.4,100.6L249.9,101.0L251.8,100.9L250.8,101.9L250.1,102.1L247.4,101.0L246.9,100.2L247.7,99.4ZM126.1,94.5L132.0,94.5L138.1,94.5L140.2,94.5L146.5,94.5L152.6,94.5L158.8,94.5L165.0,94.5L172.0,94.5L179.1,94.5L183.3,94.5L183.3,93.5L184.4,94.9L186.5,95.5L188.6,95.9L190.6,96.6L192.3,96.3L194.8,97.0L197.3,96.2L199.3,97.1L201.3,98.1L203.0,99.0L204.6,99.8L205.3,100.7L206.1,100.7L206.6,101.7L207.5,102.0L209.4,103.7L209.8,105.9L210.3,108.1L209.6,109.6L208.7,111.0L208.2,111.9L209.1,112.9L212.0,111.6L214.2,111.2L216.9,109.9L216.7,108.9L217.3,108.0L219.3,108.0L221.2,108.0L221.9,107.0L224.3,105.0L225.3,104.5L228.4,104.5L232.2,104.5L233.1,103.8L234.0,103.4L234.7,102.2L235.3,100.3L236.9,98.4L239.0,98.6L239.9,99.3L239.9,102.8L241.2,104.2L241.6,105.0L239.4,106.2L237.3,107.1L235.1,107.9L234.0,109.3L233.6,111.2L234.3,112.6L235.2,112.6L235.0,111.7L235.4,113.0L234.0,113.4L233.0,113.4L231.5,113.8L230.6,113.9L229.4,114.0L227.7,114.8L230.7,114.3L228.4,115.5L227.1,115.5L226.7,117.8L225.2,119.8L225.0,119.1L223.9,118.4L224.3,119.7L224.9,121.1L224.2,122.1L223.1,124.1L223.5,122.3L222.5,121.3L222.2,119.3L221.8,120.3L222.3,121.9L220.9,121.5L222.3,122.4L222.4,124.7L223.2,125.8L223.5,128.3L222.2,130.2L220.0,130.9L218.7,132.4L217.7,132.5L216.6,133.5L216.3,134.3L214.0,135.9L212.9,137.1L211.9,138.6L211.6,140.4L212.0,142.2L212.6,144.3L213.6,146.1L213.6,147.2L214.6,150.1L214.5,151.8L214.4,152.8L213.9,154.3L212.2,154.3L211.9,153.2L211.1,152.6L210.0,150.5L209.1,148.6L208.8,147.6L209.2,145.9L208.6,144.5L207.0,142.4L206.2,142.0L204.1,143.2L202.7,141.9L201.4,141.2L199.1,141.6L197.3,141.3L195.7,141.5L194.8,141.9L195.2,143.5L195.2,144.4L193.7,144.5L192.2,144.4L190.6,143.1L188.8,143.4L187.3,142.8L186.0,143.0L184.3,143.6L182.4,145.4L180.4,146.5L179.2,147.7L178.8,148.8L178.7,150.6L178.9,151.8L179.2,152.6L178.4,152.7L177.0,152.2L175.4,151.4L174.8,150.2L174.3,148.4L173.1,147.0L172.4,145.5L171.4,143.8L169.9,142.8L168.2,142.9L166.9,144.8L165.2,144.1L164.1,143.3L163.6,142.0L162.9,140.6L161.7,139.5L160.6,138.7L159.9,137.8L156.3,137.8L156.3,138.9L154.7,138.9L150.6,138.9L145.8,137.1L142.7,135.9L140.3,135.7L137.9,135.9L137.6,134.6L136.3,133.2L135.3,132.8L135.1,132.1L133.9,132.0L133.2,131.3L131.2,131.1L130.5,129.3L128.5,126.8L126.7,123.3L125.9,121.9L124.3,119.8L124.0,117.7L122.9,116.3L123.4,114.2L123.3,112.1L122.6,110.2L123.4,107.8L123.7,105.5L123.9,103.2L123.6,99.9L122.9,97.7L122.3,96.5L125.6,96.9L126.7,99.3L127.2,98.6L126.8,96.5L126.1,94.5ZM58.8,167.2L59.5,167.8L60.1,168.6L59.2,169.3L58.5,169.7L57.7,169.8L57.8,169.1L57.4,168.1L57.8,167.0L58.8,167.2ZM57.6,165.5L56.7,166.0L56.2,165.2L57.1,165.1ZM53.4,163.1L54.2,164.1L53.2,164.1L53.4,163.1ZM36.0,65.9L37.6,66.1L37.8,67.1L36.5,67.4L35.2,67.0L33.9,66.3L36.0,65.9ZM63.3,71.9L64.7,72.1L65.6,72.9L63.8,74.1L61.7,75.0L60.7,74.4L60.3,73.2L62.2,72.3L63.3,71.9ZM88.6,42.4L88.6,51.7L88.6,66.1L90.6,66.1L92.7,66.8L94.1,67.9L95.9,69.6L97.9,68.2L100.0,67.4L101.1,68.7L102.5,69.7L104.4,70.8L105.7,72.6L107.8,75.5L111.3,77.1L111.4,78.7L110.2,79.9L109.1,78.9L107.3,78.1L106.7,76.0L104.0,73.9L102.9,71.5L100.9,71.4L97.6,71.3L95.2,70.6L90.9,68.0L89.0,67.5L85.3,66.6L82.5,66.8L78.4,65.7L76.0,64.6L73.7,65.1L74.1,66.9L73.0,67.0L70.6,67.6L68.7,68.4L66.4,69.0L66.2,67.5L67.1,65.0L69.3,64.2L66.1,65.0L64.7,66.7L61.7,68.5L63.2,69.7L61.3,71.5L59.0,72.5L57.0,73.3L56.4,74.4L53.2,75.7L52.6,76.9L50.2,78.0L48.7,77.8L46.8,78.5L44.7,79.3L43.0,80.2L39.4,80.9L41.4,79.3L43.4,78.5L45.6,77.1L48.2,76.9L49.2,75.8L52.1,74.3L54.0,72.9L54.4,71.0L55.4,69.5L53.1,70.3L52.4,69.9L51.3,70.8L49.9,69.5L49.4,70.4L48.6,69.2L46.5,70.2L45.3,70.2L45.1,68.7L45.5,67.8L44.1,66.9L41.4,67.3L39.7,66.2L38.3,65.6L38.3,64.1L36.7,63.1L37.5,61.6L39.2,60.2L39.9,58.9L41.6,58.7L43.0,59.1L44.7,57.9L46.2,58.1L47.7,57.4L47.4,56.2L46.2,55.8L47.7,54.8L46.5,54.8L44.3,55.4L42.0,55.4L39.1,55.6L36.1,55.0L35.2,54.0L32.6,52.6L35.5,51.5L40.1,50.3L41.8,50.3L41.5,51.6L45.9,51.5L44.2,49.9L41.6,48.9L40.2,47.7L38.2,46.6L35.4,45.8L36.5,44.5L40.2,44.4L42.8,43.3L43.3,42.0L45.4,40.8L47.4,40.6L51.3,39.4L53.2,39.6L56.4,38.3L59.5,38.8L61.0,39.9L61.9,39.4L65.4,39.6L68.5,40.6L70.6,40.4L74.9,41.1L78.9,41.4L80.5,41.7L83.2,41.3L86.4,42.1L88.6,42.4ZM25.1,57.3L26.4,57.8L27.6,57.5L29.3,58.2L31.4,58.5L29.6,59.3L28.1,58.8L27.3,58.3L25.5,58.5L25.1,57.3ZM560.5,93.9L559.0,95.6L557.3,95.9L557.2,98.4L556.0,99.5L551.9,98.7L550.4,103.2L549.4,103.7L545.3,104.7L547.1,109.1L545.7,109.8L545.9,111.2L544.6,110.8L543.6,109.9L540.5,109.7L537.1,109.6L536.3,109.9L533.4,108.8L532.2,109.3L531.9,110.8L528.5,110.0L527.1,110.3L526.7,111.4L525.5,111.9L522.7,113.6L521.8,115.4L520.5,114.3L517.9,114.2L517.5,112.1L516.4,112.1L516.6,109.6L514.1,107.7L510.6,107.9L508.2,108.3L506.2,106.0L504.5,105.1L501.3,103.3L495.6,104.6L495.7,113.8L494.6,113.9L493.2,112.0L491.8,111.3L489.4,111.8L488.5,112.6L488.9,111.0L488.5,110.1L486.1,109.2L485.2,107.0L484.0,106.3L484.0,105.5L486.0,105.8L486.1,103.9L487.8,103.5L489.6,103.9L490.0,101.4L489.6,99.9L487.5,100.0L485.8,99.4L483.4,100.5L481.5,101.0L480.4,100.6L480.6,99.3L479.3,97.6L477.8,97.7L476.0,96.0L477.2,94.1L478.3,90.8L480.4,92.3L480.7,90.5L484.9,87.7L488.1,87.7L492.7,89.4L495.1,90.4L497.3,89.3L500.6,89.3L503.3,90.6L506.8,90.0L507.3,88.8L503.9,87.0L505.9,85.8L505.5,85.1L507.5,84.5L506.0,82.8L507.0,81.9L514.7,81.0L515.7,80.4L520.9,79.5L522.7,78.4L526.5,79.0L527.1,81.6L529.3,81.0L531.9,81.8L531.7,83.2L533.7,83.1L538.9,80.7L538.1,81.5L540.8,83.4L545.4,89.8L546.5,88.5L549.4,89.9L552.3,89.3L553.5,89.7L554.5,91.2L555.9,91.7L556.8,92.7L559.5,92.4L560.5,93.9ZM495.7,113.8L495.6,104.6L500.9,103.1L504.5,105.1L506.2,106.0L508.2,108.3L510.6,107.9L514.1,107.7L516.6,109.6L516.4,112.1L517.5,112.1L517.9,114.2L520.5,114.3L521.1,115.4L522.7,113.6L525.5,111.9L526.7,111.4L525.5,113.3L527.1,114.2L528.5,113.6L531.0,114.9L528.3,116.7L526.8,116.5L525.9,116.6L526.0,114.7L523.3,115.3L522.6,116.9L521.6,118.3L519.9,118.2L519.4,119.3L520.9,119.9L521.3,121.7L520.2,124.3L518.6,123.8L517.5,123.7L517.5,122.2L514.8,121.1L512.6,119.9L511.3,118.7L508.9,117.0L507.9,114.4L505.0,114.0L504.2,113.5L503.9,111.5L501.2,110.2L499.4,111.7L497.7,112.5L498.0,113.8L495.7,113.8ZM671.4,224.2L675.0,226.0L678.8,227.4L680.2,228.7L681.4,229.9L681.7,231.4L685.1,233.0L685.6,234.3L683.7,234.6L684.2,236.3L686.0,237.9L687.4,240.6L688.6,240.5L688.5,241.6L690.1,242.0L691.7,243.6L691.4,244.3L690.1,244.5L687.8,243.5L685.7,243.2L684.1,241.6L682.9,240.2L681.8,238.0L679.1,236.9L677.4,237.6L676.1,238.4L676.4,240.3L674.8,241.1L673.6,240.7L671.5,240.6L671.4,232.4L671.4,224.2ZM695.5,226.9L696.2,227.7L696.5,229.0L695.8,229.7L695.5,228.2L695.0,227.2L694.0,226.4L692.9,225.3L691.4,224.6L693.1,224.7L694.6,225.8L695.5,226.9ZM692.7,232.4L691.6,233.0L690.5,233.6L689.4,233.6L687.7,232.8L686.5,232.1L688.6,231.7L689.7,231.5L690.0,230.3L690.5,231.6L691.7,231.4L692.2,230.5L693.4,229.6L693.2,228.2L694.4,228.1L694.8,229.9L694.1,231.5L693.0,231.7L692.7,232.4ZM699.8,231.1L700.5,231.7L701.5,233.3L702.4,234.1L702.2,234.8L700.7,234.1L699.8,232.5L699.3,230.6ZM671.4,224.2L671.4,232.4L671.5,240.6L669.6,238.5L667.5,238.0L667.0,238.8L664.4,238.8L665.3,236.8L666.6,236.1L666.0,233.4L665.0,231.2L661.0,229.1L659.3,228.9L656.2,226.6L655.6,227.8L654.8,228.0L654.4,227.1L654.4,226.0L652.8,224.8L655.0,223.9L656.5,223.9L653.3,223.3L652.5,221.8L650.6,221.3L649.7,220.0L652.5,219.4L653.6,218.6L656.9,219.6L657.2,220.6L657.8,224.6L659.9,226.2L661.7,223.5L664.0,222.0L665.9,222.0L667.7,222.8L669.2,223.7L671.4,224.2ZM638.3,240.0L638.5,241.3L637.2,243.2L635.4,243.7L635.3,242.6L636.2,241.0L638.3,240.0ZM657.4,235.0L657.2,233.1L657.5,232.2L658.0,231.4L658.4,233.3L657.4,235.0ZM623.6,207.3L622.4,209.6L624.0,211.9L623.6,213.1L625.9,215.4L623.5,215.7L622.8,217.4L622.9,219.7L620.9,221.4L620.8,223.9L620.0,227.8L619.7,226.9L617.4,228.0L616.6,226.5L615.1,226.3L614.1,225.5L611.6,226.4L610.9,225.2L609.5,225.4L607.8,225.1L607.5,221.7L606.4,221.0L605.5,218.8L605.2,216.6L605.4,214.3L606.6,212.6L607.0,214.3L608.4,215.7L609.7,215.2L611.0,215.4L612.3,214.1L613.2,213.9L615.2,214.6L616.9,214.1L617.9,210.6L618.7,209.7L619.5,206.9L621.8,206.9L623.6,207.3ZM647.4,224.7L649.6,225.5L650.4,227.4L648.6,226.3L646.9,226.1L645.8,226.3L644.3,226.2L644.8,224.8L647.4,224.7ZM642.2,227.2L640.8,226.8L640.4,225.7L642.5,225.6L643.0,226.4L642.2,227.2ZM644.4,212.2L644.5,213.6L645.8,213.8L646.0,214.8L645.8,217.0L644.8,216.8L644.5,218.3L645.3,219.6L643.9,218.4L643.3,215.1L643.7,213.1L644.4,212.2ZM634.1,215.5L636.4,215.4L638.5,213.6L637.2,216.6L635.6,217.1L633.6,216.6L630.2,216.7L628.4,217.1L628.1,219.0L629.9,221.2L631.0,220.1L634.9,219.2L634.7,220.4L633.8,220.0L632.9,221.5L631.1,222.5L633.1,225.7L632.7,226.6L634.6,229.5L634.5,231.1L633.4,231.9L632.6,231.0L633.6,228.9L631.6,229.9L631.1,229.2L631.3,228.2L629.9,226.7L630.0,224.3L628.6,225.1L628.8,228.0L628.9,231.6L627.6,231.9L626.7,231.2L627.3,228.9L627.0,226.5L626.1,226.5L625.5,224.7L626.3,223.1L626.6,221.1L627.6,217.3L628.1,216.3L629.8,214.4L631.4,215.1L634.1,215.5ZM628.6,243.5L625.9,241.7L627.8,241.2L628.9,242.0L629.6,242.8L628.6,243.5ZM630.8,239.1L632.1,239.0L634.0,238.0L633.7,239.4L630.6,240.1L627.8,239.8L627.8,238.9L629.5,238.4L630.8,239.1ZM624.4,238.7L625.7,238.5L626.2,239.6L623.8,240.1L622.4,240.4L621.3,240.4L622.0,238.9L623.1,238.9L623.7,238.0ZM604.2,233.8L604.5,234.7L608.5,235.0L608.9,233.9L612.7,235.1L613.5,236.8L616.6,237.2L619.1,238.7L616.8,239.7L614.5,238.7L612.6,238.7L610.5,238.6L608.5,238.1L606.2,237.1L604.6,236.9L603.8,237.2L600.0,236.2L599.6,235.1L597.8,234.9L599.2,232.5L601.7,232.7L603.3,233.6L604.2,233.8ZM595.7,220.4L596.0,222.2L596.8,223.6L598.3,223.8L599.3,225.4L598.8,228.5L598.7,232.4L596.4,232.5L594.7,230.3L592.0,228.3L591.1,226.8L589.6,224.7L588.5,222.8L587.0,219.3L585.1,217.2L584.5,215.1L583.8,213.1L581.9,211.5L580.8,209.4L579.3,208.0L577.1,205.2L576.9,203.9L578.3,204.0L581.5,204.5L583.3,207.0L584.9,208.7L586.0,209.7L588.0,212.4L590.1,212.4L591.8,214.2L593.0,216.3L594.6,217.4L593.8,219.5L595.0,220.3L595.7,220.4ZM238.2,350.0L238.9,351.2L240.0,353.1L242.7,354.6L245.6,355.2L244.6,356.5L242.7,356.6L241.6,355.7L240.4,355.6L238.2,355.6L238.2,350.0ZM260.9,293.7L260.4,295.7L259.8,298.3L259.9,300.8L259.3,302.9L259.1,304.3L261.7,306.4L261.5,308.1L262.7,309.2L262.6,310.5L260.7,313.7L257.6,315.0L253.4,315.6L251.2,315.3L251.6,316.8L251.2,318.7L251.6,320.0L250.3,320.8L248.2,321.2L246.2,320.3L245.4,320.9L245.7,323.4L247.1,324.2L248.2,323.4L248.9,324.7L247.0,325.5L245.3,327.0L245.0,329.6L244.5,330.9L242.5,330.9L240.9,332.2L240.3,334.1L242.4,335.9L244.3,336.4L243.6,338.7L241.2,340.1L239.8,343.1L238.0,344.1L237.1,345.2L237.8,347.9L239.2,349.3L238.3,349.2L236.4,348.8L231.4,348.4L230.5,347.0L230.6,345.1L229.2,345.3L228.5,344.4L228.3,341.7L229.9,340.6L230.5,339.0L230.3,337.7L231.4,335.6L232.1,332.2L231.9,330.8L232.8,330.3L232.6,329.3L231.6,328.8L232.3,327.8L231.4,326.8L230.9,323.9L231.7,323.4L231.4,320.4L231.9,317.8L232.4,315.5L233.7,314.6L233.0,312.2L233.0,309.9L234.6,308.2L234.5,306.1L235.7,303.7L235.7,301.3L234.2,296.5L235.5,294.0L235.3,291.5L236.0,289.2L237.4,286.9L238.9,285.3L238.2,284.3L238.7,283.5L238.6,279.3L240.9,278.1L241.6,275.5L243.0,272.6L245.7,273.2L247.0,275.0L247.8,273.0L250.1,273.1L254.3,277.7L255.9,278.1L258.5,280.0L260.6,281.0L260.9,282.1L258.9,285.9L260.9,286.6L263.3,287.0L264.9,286.5L266.8,284.6L267.1,282.4L268.1,281.9L269.2,283.4L269.1,285.4L267.4,286.8L266.0,287.8L263.7,290.2L260.9,293.7ZM238.2,350.0L238.2,355.6L240.4,355.6L241.6,355.7L240.9,356.7L239.2,357.5L238.1,357.4L236.9,357.2L235.4,356.5L233.3,356.1L230.7,354.7L228.5,353.4L225.7,350.5L227.4,351.1L230.3,352.7L233.0,353.6L234.1,352.5L234.8,350.8L236.7,349.7L238.2,350.0ZM236.2,261.9L237.2,263.6L237.5,265.4L238.6,266.5L237.9,268.9L239.0,271.7L239.8,275.2L241.3,274.8L240.9,278.1L238.6,279.3L238.7,283.5L238.2,284.3L238.9,285.3L237.4,286.9L236.0,289.2L235.3,291.5L235.5,294.0L234.2,296.5L235.2,300.9L235.7,303.7L234.5,306.1L234.6,308.2L233.0,309.9L233.0,312.2L233.7,314.6L232.4,315.5L231.9,317.8L231.4,320.4L231.7,323.4L230.9,323.9L231.4,326.8L232.3,327.8L231.6,328.8L232.6,329.3L232.8,330.3L231.9,330.8L232.1,332.2L231.4,335.6L230.3,337.7L230.5,339.0L229.9,340.6L228.3,341.7L228.5,344.4L229.2,345.3L230.6,345.1L230.5,347.0L231.4,348.4L236.4,348.8L238.3,349.2L236.4,349.2L235.5,349.8L233.6,350.7L233.3,353.0L232.4,353.1L230.0,352.3L227.7,350.5L225.1,349.1L224.5,347.5L225.0,346.0L224.0,344.4L223.7,340.1L224.6,337.6L226.8,335.7L223.7,335.0L225.6,332.8L226.3,328.6L228.6,329.5L229.7,324.2L228.3,323.6L227.7,326.7L226.4,326.4L227.0,322.8L227.7,318.1L228.7,316.4L228.1,313.9L227.9,311.1L228.8,311.0L230.1,307.0L231.5,302.9L232.4,299.2L231.9,295.4L232.5,293.4L232.3,290.3L233.5,287.2L233.8,282.3L234.5,277.1L235.1,271.5L235.0,267.4L234.6,263.8L235.6,263.2L236.2,261.9ZM440.6,229.0L441.0,231.3L440.8,232.6L441.2,234.1L442.4,235.5L443.5,238.7L442.7,238.4L439.9,238.8L438.8,240.7L439.3,241.8L438.9,244.8L438.6,247.3L440.6,248.8L441.4,251.0L439.8,251.0L439.0,249.6L438.2,248.5L436.6,248.2L436.1,246.9L434.9,247.7L433.2,247.3L432.5,246.2L431.2,245.9L430.2,246.0L430.1,245.2L429.4,245.2L428.5,245.0L427.2,245.4L426.3,245.3L425.9,242.6L425.2,241.6L425.1,240.1L425.4,238.6L424.9,237.6L424.9,236.0L422.4,236.0L422.6,235.1L421.5,235.1L420.1,235.7L419.6,237.1L419.3,237.8L418.2,237.4L416.1,238.0L415.3,236.7L414.8,235.8L414.3,234.3L413.7,232.5L407.6,232.4L406.9,232.7L405.5,233.0L405.2,232.2L405.8,230.9L406.1,230.2L406.9,229.7L408.1,229.0L409.2,229.0L410.1,230.2L411.4,228.6L412.6,227.4L413.1,226.6L413.0,224.5L413.9,222.1L414.9,220.8L416.2,219.6L416.5,218.8L416.5,217.8L416.8,217.0L416.7,215.5L417.0,213.3L417.4,211.7L418.0,210.4L418.1,208.9L418.3,207.1L419.1,205.8L420.2,205.0L421.9,205.9L423.3,206.8L424.8,207.1L426.3,207.6L426.9,206.0L428.1,206.1L430.4,204.8L431.3,205.4L432.2,204.7L433.0,204.5L434.6,204.7L435.9,204.8L436.6,204.5L437.8,206.6L438.8,206.9L440.3,206.6L441.4,206.1L441.9,207.2L443.7,208.9L443.6,211.8L444.4,212.1L443.8,213.0L443.0,213.7L442.2,215.0L441.7,216.2L441.6,218.2L441.1,219.2L441.1,221.1L440.5,221.8L440.5,223.3L440.0,224.8L440.5,226.0L440.6,229.0ZM465.9,221.9L464.7,219.8L464.7,210.7L466.5,207.8L467.1,207.0L468.4,207.0L470.2,205.2L472.9,205.1L478.8,197.6L480.2,195.5L481.1,193.9L481.1,192.6L481.1,190.1L481.1,189.0L482.8,188.6L483.9,188.3L484.8,187.5L485.6,187.5L485.5,189.6L485.5,190.9L485.1,191.8L484.5,194.6L483.5,197.4L482.2,200.6L480.4,204.3L478.7,207.1L476.2,210.5L474.2,212.5L471.1,215.0L469.2,217.0L466.9,220.0L466.4,221.3ZM461.0,229.4L458.1,226.9L457.9,225.5L450.4,220.4L450.0,217.4L450.6,216.4L451.7,214.7L452.4,212.9L451.5,210.0L451.3,208.7L450.3,207.0L451.5,205.5L452.9,203.8L454.0,204.3L454.0,205.7L454.7,206.5L456.2,206.5L458.8,208.6L459.9,208.6L461.8,209.1L462.4,208.0L464.3,207.0L465.1,207.8L466.5,207.8L464.7,210.7L464.7,219.8L465.9,221.9L464.5,222.9L464.0,224.0L463.2,224.2L462.9,225.9L462.3,226.9L461.9,228.6L461.0,229.4ZM430.8,197.0L429.2,195.9L428.5,195.2L428.3,194.4L428.7,193.3L428.7,192.3L427.5,190.7L427.3,189.7L426.5,188.3L426.5,186.9L426.1,185.9L425.3,186.0L425.5,185.1L426.1,184.1L425.8,183.0L426.1,181.7L426.6,180.1L427.6,178.3L429.4,178.4L429.3,168.5L429.3,167.4L431.7,167.4L431.7,162.4L440.0,162.4L448.0,162.4L456.2,162.4L456.9,164.8L456.7,167.9L457.5,170.9L458.3,171.5L459.4,172.4L458.3,173.9L456.8,174.3L456.2,175.1L456.0,176.7L455.1,180.4L455.3,181.4L455.0,183.6L454.1,186.1L452.9,187.3L452.0,189.2L451.8,190.3L450.8,191.0L450.2,193.6L450.2,195.8L450.2,193.9L449.9,192.6L449.7,191.7L448.6,190.7L448.4,188.9L448.6,187.1L447.7,186.9L446.3,187.6L446.8,188.3L447.0,189.8L445.8,191.2L444.8,193.0L443.7,193.3L442.0,191.8L441.2,192.3L441.0,193.1L439.9,193.5L437.8,194.1L436.0,193.5L434.7,193.7L433.7,192.2L431.8,191.9L431.2,193.0L430.7,195.3L429.4,196.0L430.8,197.0ZM429.3,168.5L429.4,178.4L427.6,178.3L426.6,180.1L426.1,181.7L425.8,183.0L426.1,184.1L425.5,185.1L425.3,186.0L426.1,185.9L426.5,186.9L426.5,188.3L427.3,189.1L425.9,190.1L424.9,191.1L423.4,193.9L421.5,195.0L419.5,194.9L419.1,196.0L418.0,196.9L417.1,197.8L414.5,198.8L413.7,198.2L411.6,199.0L411.3,196.6L411.0,195.6L410.1,195.1L408.8,193.7L409.3,192.5L410.2,192.7L412.0,192.6L410.8,190.3L410.9,188.6L410.8,187.0L410.0,185.4L410.2,184.2L408.8,184.1L408.8,182.5L408.0,181.6L408.9,178.3L411.5,175.9L411.6,172.6L412.4,167.5L412.9,166.4L412.0,165.6L412.0,164.8L411.2,164.1L410.7,160.2L412.8,158.8L421.0,163.6L429.3,168.5ZM231.8,168.1L232.0,169.5L231.8,170.5L231.8,171.6L231.8,172.3L230.4,171.9L229.5,172.1L228.2,171.9L227.2,172.3L226.1,171.6L226.3,170.8L228.2,171.1L229.8,171.3L229.6,169.7L229.6,168.7L228.3,168.3L228.7,167.6L230.0,167.7L231.8,168.1ZM231.8,172.3L231.8,171.6L231.8,170.5L232.0,169.5L231.8,168.1L233.7,167.7L234.9,168.3L235.8,169.2L236.9,169.1L236.9,169.9L237.8,170.0L238.8,170.9L238.0,171.9L237.1,171.4L236.1,171.5L235.1,171.8L234.3,172.0L233.3,171.7L232.4,173.4L231.8,172.3ZM573.8,14.0L578.3,13.4L582.3,14.7L587.1,17.1L586.5,19.4L582.0,19.7L576.3,18.9L572.8,18.0L571.3,16.2L568.4,15.7L573.8,14.0ZM592.5,18.3L597.8,19.8L597.2,20.8L585.5,21.8L589.3,18.5L591.0,18.2L592.5,18.3ZM666.9,26.3L672.4,26.4L679.8,27.7L678.2,29.6L670.6,29.5L667.2,30.1L663.1,28.5L664.2,26.7L666.9,26.3ZM686.3,28.2L691.5,28.9L689.1,29.9L685.8,29.7L682.0,28.7L682.5,27.9L686.3,28.2ZM669.1,33.2L671.0,32.2L673.6,32.0L676.5,32.9L676.8,33.6L673.6,33.6L669.4,33.3ZM472.7,15.1L476.7,14.6L479.9,14.6L480.3,15.3L481.5,14.6L483.4,14.2L486.5,14.8L485.7,15.2L482.9,15.5L481.0,15.7L478.3,16.5L476.1,15.9L477.3,15.1L472.7,15.1ZM427.0,81.1L423.2,81.1L420.6,80.8L421.1,79.7L424.0,78.9L426.1,79.4L427.0,79.8L426.8,80.5ZM490.6,32.3L495.5,30.1L495.0,28.9L499.6,27.6L506.4,26.0L513.3,25.5L516.8,24.6L520.9,24.2L522.3,25.2L520.9,26.0L513.6,27.3L507.3,28.5L500.9,30.9L497.8,33.3L494.5,35.7L495.0,37.8L498.9,39.9L497.7,40.1L490.9,39.8L490.4,38.7L486.6,38.0L486.3,36.6L488.5,36.1L488.4,34.7L492.5,32.6L490.6,32.3ZM675.4,82.7L676.1,85.1L676.0,87.6L676.9,90.1L679.0,94.5L675.9,93.7L674.6,97.3L676.6,99.9L676.6,101.7L675.0,100.2L673.7,102.1L673.3,100.0L673.5,97.6L673.3,94.8L673.7,92.9L673.8,89.6L672.6,87.1L672.8,83.7L674.7,82.5L673.9,81.3L674.8,81.0L675.4,82.7ZM650.3,111.5L650.0,111.1L650.0,109.8L651.0,109.7L651.3,106.8L650.8,104.6L652.6,103.7L655.1,104.2L656.5,101.7L657.2,99.0L658.0,98.1L659.1,95.8L655.6,96.5L653.9,97.5L650.7,97.5L649.9,95.2L647.4,93.4L643.8,92.6L643.1,90.1L642.3,88.6L641.6,87.5L640.3,84.9L638.5,84.0L635.4,83.3L632.6,83.3L630.1,83.8L628.4,85.0L629.5,85.6L629.5,87.0L628.4,87.8L626.5,90.5L626.5,91.6L623.6,93.2L621.1,92.3L618.7,92.5L617.6,91.6L616.4,91.3L613.3,93.1L610.6,93.5L608.7,94.2L606.1,93.7L604.2,93.8L602.9,92.5L600.9,91.3L598.8,90.9L596.2,91.3L594.3,91.7L591.3,90.7L590.9,88.8L588.5,88.2L586.6,87.9L584.3,86.8L582.2,89.4L583.0,90.9L581.0,92.7L578.0,92.0L576.0,91.9L574.6,90.8L572.4,90.7L570.6,90.0L567.5,91.1L563.5,93.3L561.4,93.7L560.5,93.9L559.5,92.4L556.8,92.7L555.9,91.7L554.5,91.2L553.5,89.7L552.3,89.3L549.4,89.9L546.5,88.5L545.4,89.8L540.8,83.4L538.1,81.5L538.9,80.7L533.7,83.1L531.7,83.2L531.9,81.8L529.3,81.0L527.1,81.6L526.5,79.0L522.7,78.4L520.9,79.5L515.7,80.4L514.7,81.0L507.0,81.9L506.0,82.8L507.5,84.5L505.5,85.1L505.9,85.8L503.9,87.0L507.3,88.8L506.8,90.0L503.9,89.9L503.3,90.6L500.6,89.3L497.3,89.3L495.1,90.4L492.7,89.4L488.1,87.7L484.9,87.7L480.7,90.5L480.4,92.3L478.3,90.8L476.6,93.6L477.2,94.1L476.0,96.0L477.8,97.7L479.3,97.6L480.6,99.3L480.4,100.6L481.5,101.0L480.5,102.5L478.5,102.9L476.5,105.5L478.4,107.9L478.2,109.6L480.4,112.6L479.2,113.6L478.8,114.2L477.9,114.0L476.5,112.5L475.9,112.4L474.6,111.9L474.0,110.8L472.0,110.3L470.8,110.7L470.4,110.2L467.6,109.0L464.6,108.6L462.8,108.2L462.6,108.5L459.9,106.4L457.6,105.4L455.8,103.9L457.3,103.5L459.0,101.4L457.9,100.4L460.9,99.4L460.8,98.9L459.0,99.3L459.1,98.1L460.1,97.4L462.1,97.3L462.5,96.4L462.0,95.0L462.8,93.7L462.8,93.0L459.8,92.2L458.6,92.2L457.3,91.0L455.7,91.4L453.1,90.5L453.1,90.0L452.4,88.9L450.7,88.8L450.6,88.0L451.1,87.5L449.8,86.1L447.6,86.3L447.0,86.2L446.5,86.8L445.7,86.7L445.2,85.1L444.7,84.2L445.1,84.0L446.8,84.1L447.6,83.5L447.0,82.9L445.6,82.4L445.7,82.0L444.9,81.5L443.6,79.9L444.0,79.2L443.8,78.0L441.8,77.4L440.7,77.7L440.4,77.1L438.2,76.5L437.6,75.0L437.4,73.8L436.4,73.2L437.3,72.4L436.7,70.0L438.1,68.6L437.8,68.1L440.2,66.8L438.0,65.6L442.4,62.4L444.4,60.9L445.1,59.6L442.1,57.9L442.9,56.3L441.1,54.4L442.4,52.2L440.0,49.4L441.9,47.5L438.8,45.8L439.1,44.0L440.8,43.8L444.3,42.8L446.4,41.9L449.8,43.4L455.5,44.0L463.3,46.9L464.9,48.1L465.0,49.8L462.7,51.1L459.3,51.7L450.1,49.8L448.6,50.2L451.9,52.0L452.1,53.2L452.2,55.7L454.9,56.5L456.5,57.1L456.8,55.9L455.5,54.8L456.8,53.9L461.8,55.5L463.6,54.8L462.2,53.0L467.0,50.5L468.9,50.7L470.8,51.6L472.0,49.8L470.3,48.3L471.3,46.8L469.8,45.3L475.6,46.1L476.8,47.5L474.2,47.8L474.2,49.2L475.8,50.1L479.0,49.5L479.5,47.9L483.8,46.7L491.0,44.6L492.6,44.7L490.5,46.2L493.1,46.5L494.6,45.6L498.5,45.5L501.5,44.5L503.9,46.0L506.2,44.4L504.1,42.9L505.1,42.1L511.2,42.8L514.1,43.6L521.6,46.5L523.0,45.2L520.9,43.8L520.8,43.3L518.3,43.1L519.0,41.9L517.9,39.9L517.8,39.1L521.6,36.8L523.0,34.5L524.5,34.0L530.0,34.7L530.4,36.1L528.5,38.1L529.8,38.9L530.4,40.7L530.0,44.1L532.2,45.7L531.4,47.4L527.3,50.9L529.7,51.3L530.5,50.4L532.8,49.8L533.3,48.5L535.1,47.3L533.9,45.9L534.9,44.2L532.6,44.0L532.1,42.6L533.8,40.1L531.1,38.0L534.8,36.4L534.3,34.6L535.3,34.5L536.4,35.9L535.6,38.3L537.8,38.8L536.9,37.0L540.3,36.0L544.6,35.9L548.4,37.3L546.6,35.2L546.4,32.5L550.0,32.0L555.0,32.1L559.4,31.8L557.8,30.5L560.1,28.8L562.5,28.8L566.5,27.5L572.0,27.2L572.7,26.5L578.1,26.2L579.8,26.8L584.4,25.5L588.2,25.5L588.8,24.4L590.8,23.4L595.7,22.3L599.2,23.1L596.4,23.8L601.1,24.1L601.6,25.4L603.5,24.8L609.6,24.8L614.2,26.0L615.9,27.0L615.4,28.3L613.1,29.0L607.6,30.4L606.1,31.2L608.7,31.5L611.7,32.2L613.6,31.7L614.6,33.3L615.5,32.6L618.8,32.3L625.5,32.7L626.0,33.8L634.6,34.2L634.7,32.3L639.1,32.7L642.4,32.7L645.8,34.0L646.7,35.7L645.5,36.7L648.1,38.7L651.3,39.7L653.3,37.1L656.6,38.2L660.2,37.5L664.2,38.3L665.7,37.6L669.1,37.9L667.6,35.6L670.3,34.5L689.0,36.2L690.7,37.6L696.1,39.6L704.5,39.1L708.6,39.5L710.3,40.5L710.1,42.4L712.6,43.1L715.4,42.6L719.0,42.5L722.9,43.0L726.9,42.7L730.5,45.0L733.0,44.2L731.4,42.6L732.3,41.4L738.9,42.1L743.2,42.0L749.1,43.2L752.0,54.3L749.3,55.4L746.7,55.2L748.5,56.6L749.7,58.7L750.7,59.3L750.9,60.4L750.4,61.0L746.6,60.5L740.8,62.4L738.9,62.7L735.8,64.4L732.8,66.0L732.0,67.1L729.1,65.4L723.7,67.4L722.7,66.4L720.7,67.5L718.0,67.2L717.3,68.8L714.8,71.2L714.9,72.3L717.3,72.8L717.0,76.5L715.1,76.6L714.2,78.7L715.0,79.8L711.4,81.1L710.7,83.9L707.6,84.5L707.0,87.1L704.0,89.4L703.3,87.7L702.4,84.0L701.2,78.4L702.2,75.0L704.0,73.5L704.1,72.3L707.3,71.7L711.0,68.6L714.5,66.0L718.3,64.0L719.9,60.4L717.4,60.6L716.2,62.7L710.9,65.5L709.2,62.4L703.9,63.2L698.7,67.4L700.4,69.0L695.8,69.6L692.6,69.9L692.8,68.1L689.6,67.7L687.0,68.9L680.7,68.5L673.9,69.2L667.2,74.1L659.3,80.1L662.5,80.4L663.5,82.0L665.5,82.5L666.9,81.3L669.1,81.4L672.1,84.2L672.2,86.3L670.6,88.9L670.4,91.9L669.5,95.9L666.3,99.5L665.7,101.3L662.8,104.2L660.1,107.1L658.7,108.6L656.0,110.0L654.7,110.1L653.4,108.9L650.6,110.7L650.3,111.5ZM8.0,44.3L13.1,46.2L18.5,48.7L18.3,50.3L19.7,50.9L19.2,49.1L24.8,49.4L28.9,51.8L26.8,52.9L23.4,53.2L23.4,55.6L22.6,56.1L20.6,56.1L19.0,55.2L16.3,54.5L15.8,53.4L13.7,53.0L11.4,53.3L10.3,52.4L10.7,51.5L8.2,52.1L9.2,53.2L8.0,54.3ZM8.0,37.9L8.3,37.8L10.0,37.8L13.0,38.5L12.8,38.8L10.7,39.4L8.0,39.6L8.0,37.9ZM449.1,102.1L451.1,102.0L452.0,102.6L453.4,103.5L455.5,103.4L455.1,104.3L452.8,104.7L450.0,106.1L448.9,105.6L449.3,104.5L447.1,103.7L449.4,102.4ZM216.8,150.3L217.7,150.1L219.1,150.2L219.2,150.9L216.9,151.3L216.8,150.3ZM219.2,149.7L220.9,150.8L220.5,152.6L220.2,151.0L219.2,150.0ZM218.4,154.3L219.8,156.5L219.8,157.9L218.7,156.6L218.4,154.3ZM253.5,348.0L256.0,346.5L257.8,347.2L259.0,346.2L260.7,347.3L260.0,348.2L257.2,348.9L256.3,348.0L254.6,349.2L253.5,348.0ZM411.3,17.4L412.1,16.5L415.1,16.4L417.7,17.3L424.5,19.2L419.3,20.2L418.2,22.0L416.4,22.5L415.4,24.6L412.9,24.7L408.4,23.1L410.3,22.2L407.2,21.5L403.2,19.4L401.6,17.4L407.2,16.5L408.4,17.4L411.3,17.4ZM444.3,42.8L440.8,43.8L439.1,44.0L440.0,42.3L437.3,41.3L434.1,42.1L433.1,44.0L431.1,45.1L428.9,44.5L426.2,44.6L423.9,43.3L422.7,43.9L421.4,44.0L421.1,45.7L417.2,45.3L416.6,46.7L414.7,46.7L413.3,48.5L411.2,51.3L408.0,54.8L408.8,55.7L408.0,56.6L406.0,56.6L404.7,59.0L404.8,62.3L406.1,63.6L405.4,66.5L403.7,68.3L402.8,69.7L401.4,68.2L397.3,71.1L394.6,71.7L391.7,70.4L391.0,67.7L390.3,61.9L392.2,60.3L397.7,58.1L401.8,55.6L405.5,52.0L410.5,47.2L414.0,45.3L419.6,42.1L424.2,41.0L427.6,41.2L430.7,39.1L434.5,39.2L438.2,38.7L444.7,40.5L442.0,41.2L444.3,42.8ZM436.6,16.4L433.6,17.8L427.6,18.1L421.5,17.6L421.1,16.9L418.2,16.9L415.9,15.7L422.3,15.0L425.3,15.6L427.4,14.9L432.6,15.5L436.6,16.4ZM431.1,21.9L426.5,23.0L422.8,22.4L424.3,21.7L423.0,20.9L427.3,20.4L428.1,21.4L431.1,21.9ZM283.4,9.9L290.3,9.0L297.5,9.0L300.2,9.0L307.5,9.0L324.0,9.0L336.9,9.7L333.1,10.7L325.2,10.8L314.1,11.0L315.1,11.5L322.4,11.2L328.7,12.1L332.7,11.3L334.4,12.2L332.1,13.6L337.4,12.7L347.4,11.7L353.6,12.2L354.8,13.3L346.3,15.1L345.2,15.7L338.6,16.1L343.4,16.2L340.9,18.1L339.3,19.7L339.3,22.5L341.8,24.1L338.6,24.2L335.2,25.0L339.0,26.4L339.5,28.5L337.3,28.7L340.0,30.9L335.4,31.1L337.8,32.1L337.1,33.0L334.2,33.4L331.3,33.4L333.9,35.1L333.9,36.2L329.8,35.2L328.8,35.8L331.6,36.5L334.3,38.0L335.0,40.0L331.4,40.5L329.8,39.5L327.2,38.1L327.9,39.8L325.5,41.1L331.0,41.2L333.8,41.4L328.3,43.6L322.7,45.5L316.6,46.4L314.3,46.4L312.2,47.4L309.3,50.0L304.9,51.8L303.4,51.9L300.7,52.5L297.7,53.1L296.0,54.7L295.9,56.4L294.9,58.1L291.5,60.1L292.3,62.0L291.4,64.1L290.4,66.6L287.4,66.7L284.4,64.7L280.3,64.7L278.3,63.3L276.9,60.8L273.3,57.7L272.2,56.1L272.0,53.8L269.1,51.5L269.8,49.6L268.5,48.8L270.5,45.8L273.6,44.9L274.4,43.8L274.9,41.9L272.5,42.8L271.4,43.1L269.5,43.5L267.0,42.7L266.8,41.0L267.7,39.6L269.6,39.6L273.8,40.3L270.2,38.7L268.4,37.8L266.3,38.2L264.6,37.5L266.9,35.2L265.7,34.2L264.0,32.5L261.5,29.8L258.9,28.9L258.9,27.8L253.4,26.3L249.0,26.2L243.5,26.3L238.4,26.4L236.0,25.6L232.4,24.1L237.9,23.3L242.0,23.1L233.2,22.5L228.5,21.5L228.8,20.5L236.6,19.3L244.2,18.1L245.0,17.2L239.4,16.2L241.2,15.2L248.4,13.5L251.4,13.2L250.5,12.1L255.4,11.4L261.8,11.0L268.1,11.0L270.4,11.8L275.9,10.4L280.8,11.4L283.7,11.5L288.0,12.4L283.1,11.0L283.4,9.9ZM522.5,339.9L523.8,340.7L525.8,341.0L525.2,342.7L522.1,342.8L522.0,341.5L522.3,340.5ZM638.3,240.0L640.3,238.9L641.7,238.8L643.2,238.8L642.4,239.5L640.3,240.6L638.5,241.3L638.5,240.5ZM413.8,289.5L414.8,288.3L415.6,289.0L415.9,290.1L416.9,290.2L418.2,290.7L419.3,290.5L421.1,289.2L421.1,280.0L422.9,282.7L422.7,284.3L423.2,285.1L424.7,284.9L425.7,283.8L426.7,283.0L427.2,281.8L428.2,281.2L429.0,281.5L430.0,282.2L431.7,282.4L433.0,281.8L433.3,281.0L433.6,279.8L434.7,279.6L435.4,278.6L436.0,277.0L437.9,275.1L440.8,273.2L441.7,273.3L442.7,273.7L444.5,273.6L445.5,277.2L446.0,279.0L445.6,281.8L445.8,282.7L444.8,282.2L444.0,283.1L443.4,284.1L443.4,284.9L444.7,286.3L445.9,286.0L446.3,284.9L447.8,284.9L447.3,286.8L447.1,288.8L446.6,290.0L445.1,291.2L443.9,292.9L443.3,294.2L442.1,296.0L439.8,298.6L438.3,300.1L436.8,301.2L434.6,302.2L433.5,302.3L432.0,302.7L431.0,303.1L428.8,302.7L427.5,303.0L426.7,302.8L424.5,303.8L422.8,304.2L421.5,305.2L420.5,305.2L419.7,304.3L418.1,303.2L417.7,301.4L417.0,299.7L417.7,297.3L416.3,294.9L415.3,292.8L413.8,289.5ZM439.9,290.5L439.0,289.7L438.0,290.2L436.9,291.2L435.8,292.8L437.4,294.7L438.1,294.5L438.5,293.7L439.6,293.3L440.0,292.5L440.6,291.2L439.9,290.5ZM439.9,290.5L440.6,291.2L440.0,292.5L439.6,293.3L438.5,293.7L438.1,294.5L437.4,294.7L435.8,292.8L436.9,291.2L438.0,290.2L439.0,289.7L439.9,290.5ZM137.9,135.9L140.3,135.7L142.9,135.4L145.8,137.1L150.6,138.9L154.7,138.9L156.3,138.9L156.3,137.8L159.9,137.8L160.6,138.7L161.7,139.5L162.9,140.6L163.6,142.0L164.1,143.3L165.2,144.1L166.9,144.8L168.2,142.9L169.9,142.8L171.4,143.8L172.4,145.5L173.1,147.0L174.3,148.4L174.8,150.2L175.4,151.4L177.0,152.2L178.4,152.7L179.2,152.6L178.4,154.8L178.1,156.7L177.9,160.0L177.7,161.3L178.1,162.6L178.7,163.9L179.1,165.8L180.5,167.7L181.0,169.1L181.8,170.3L184.0,171.0L184.9,172.1L186.7,171.4L188.2,171.1L189.8,170.7L191.1,170.2L192.4,169.2L192.9,167.7L193.1,165.6L194.8,164.2L197.0,163.6L198.8,163.7L200.1,163.5L200.5,165.3L199.4,166.8L198.9,168.3L199.0,169.8L198.5,171.8L197.9,171.1L197.1,171.2L196.4,172.7L193.9,172.9L191.9,172.9L191.9,174.3L191.0,174.3L191.8,175.1L192.8,176.3L193.0,177.3L190.4,177.3L189.4,179.3L189.4,180.4L187.1,178.4L186.0,177.6L184.3,176.9L183.1,177.1L181.5,178.1L180.4,178.3L179.0,177.7L177.4,177.2L175.5,176.0L174.0,175.7L171.6,174.5L169.9,173.3L169.4,172.6L168.2,172.5L166.1,171.7L165.2,170.5L163.0,169.1L162.0,167.5L161.5,166.3L162.0,165.3L162.4,163.8L161.8,162.7L161.6,161.7L160.9,160.4L159.1,157.9L157.0,156.0L156.0,154.4L154.2,153.4L154.1,151.2L153.1,150.6L151.9,149.4L151.3,147.6L150.2,147.4L149.0,146.1L148.1,144.9L148.0,144.1L146.9,142.2L146.1,140.3L146.2,139.3L144.7,138.3L142.8,137.7L142.5,138.8L142.8,140.0L143.0,141.8L143.7,142.9L145.2,144.6L145.9,145.4L146.2,146.3L147.0,147.8L148.0,149.4L149.3,150.6L150.0,153.0L150.6,154.1L151.2,155.3L151.3,156.6L152.3,156.7L153.1,157.8L153.9,158.9L153.0,160.3L152.1,158.8L150.7,157.3L149.2,156.1L148.2,155.5L148.2,153.6L147.9,152.3L146.9,151.5L145.5,150.4L144.7,150.1L143.4,149.4L142.2,148.0L143.2,147.9L144.0,147.0L144.1,145.9L142.5,144.1L141.3,143.4L140.5,141.8L139.7,140.2L138.8,138.1L137.9,135.9ZM260.9,293.7L262.2,293.4L264.3,295.3L265.1,295.3L267.2,296.9L268.8,298.3L270.0,300.0L269.1,301.2L269.7,302.6L268.8,304.2L266.5,305.6L264.9,305.1L263.8,305.3L261.9,304.3L260.5,304.3L259.3,302.9L259.4,301.3L259.8,298.3L260.4,295.7L260.9,293.7ZM269.7,302.6L269.1,301.2L270.0,300.0L268.8,298.3L267.2,296.9L265.1,295.3L264.3,295.3L262.2,293.4L260.9,293.7L263.7,290.2L266.0,287.8L267.4,286.8L269.1,285.4L269.2,283.4L268.1,281.9L267.1,282.4L267.5,281.0L267.8,279.5L267.8,278.1L267.0,277.6L265.5,277.9L265.3,277.0L265.1,274.6L264.7,273.9L263.3,273.2L262.4,273.7L260.3,273.2L260.4,269.8L259.8,268.4L260.2,266.5L260.8,265.4L261.2,263.4L260.7,261.8L259.6,261.1L259.3,260.1L259.6,258.7L255.7,258.6L254.9,255.6L255.5,254.5L255.0,252.3L253.8,251.6L252.5,251.6L251.6,250.9L250.2,250.4L249.4,249.4L247.1,249.0L244.8,246.8L245.0,245.1L244.8,244.1L245.0,242.2L242.3,242.7L241.2,243.6L239.4,244.6L238.9,245.4L237.8,245.4L236.3,245.2L235.1,245.7L234.2,245.4L234.3,241.5L232.6,243.0L230.8,243.0L230.0,241.6L228.7,241.5L229.1,240.4L228.0,238.9L227.1,236.6L227.6,235.1L228.9,234.4L228.7,233.0L229.2,232.1L229.4,230.9L231.7,229.2L233.4,228.8L235.6,228.5L236.5,221.6L236.5,220.5L236.2,219.1L235.3,218.2L235.3,216.3L236.5,215.9L236.9,215.2L235.7,214.9L235.7,213.4L239.7,213.4L240.4,212.6L241.0,213.4L241.4,214.8L242.9,215.9L244.5,215.7L244.9,214.9L246.5,214.3L247.3,213.9L247.6,212.9L249.0,212.2L247.2,211.4L246.9,209.8L247.0,208.1L246.0,207.5L248.0,207.6L249.6,208.2L251.7,207.2L254.0,206.3L254.8,205.3L254.5,204.6L255.6,204.5L255.8,206.2L257.0,207.7L256.4,208.6L256.1,210.8L256.6,212.0L256.7,213.2L258.0,214.4L259.0,214.5L259.9,213.9L260.8,213.5L262.7,213.0L264.3,213.1L264.1,212.1L265.2,211.6L266.1,211.3L267.3,211.9L268.2,212.4L268.9,211.7L269.6,212.5L270.6,212.3L271.4,211.4L272.0,209.5L273.2,207.2L274.5,208.5L275.6,212.9L276.7,213.3L276.8,215.1L275.2,217.1L275.9,217.9L279.5,218.3L279.6,220.8L281.2,219.1L283.8,220.1L287.2,221.6L288.2,223.1L287.9,224.5L290.3,223.7L294.3,225.0L297.4,224.9L300.4,227.0L303.1,229.8L304.7,230.5L306.4,230.6L307.2,231.4L307.9,234.6L308.2,236.1L307.4,240.3L306.3,241.9L303.4,245.4L302.1,248.3L300.6,250.5L299.5,252.4L299.6,257.1L299.1,261.0L298.8,262.6L298.2,263.6L297.8,267.0L295.7,270.2L295.4,272.8L293.7,273.9L293.2,275.4L291.0,275.4L287.7,276.4L286.3,277.5L284.0,278.3L281.5,280.3L279.8,282.7L279.5,284.6L279.8,286.0L279.4,288.6L279.0,289.8L277.5,291.2L275.2,295.6L273.4,297.6L272.0,298.8L271.1,301.2L269.7,302.6ZM236.3,245.2L237.8,245.4L238.9,245.4L239.4,244.6L241.2,243.6L242.3,242.7L245.0,242.2L244.8,244.1L245.0,245.1L244.8,246.8L247.1,249.0L249.4,249.4L250.2,250.4L251.6,250.9L252.5,251.6L253.8,251.6L255.0,252.3L255.0,253.8L255.5,255.6L255.7,258.6L259.6,258.7L259.3,260.1L259.6,261.1L260.7,261.8L261.2,263.4L260.8,265.4L260.2,266.5L260.4,267.9L257.8,266.4L255.9,266.3L252.3,267.0L251.3,269.3L251.3,270.6L250.4,273.6L247.8,273.0L247.0,275.0L245.7,273.2L243.0,272.6L241.3,274.8L239.8,275.2L239.0,271.7L237.9,268.9L238.6,266.5L237.5,265.4L237.2,263.6L236.2,261.9L237.5,259.2L236.6,257.1L237.1,256.2L236.7,255.3L237.5,254.0L237.5,251.9L237.6,250.1L238.1,249.3L236.3,245.2ZM235.6,228.5L233.7,228.4L231.7,229.2L229.4,230.9L229.2,232.1L228.7,233.0L228.9,234.4L227.6,235.1L227.6,236.1L228.0,238.9L229.1,240.4L228.7,241.5L230.0,241.6L230.8,243.0L232.6,243.0L234.3,241.5L234.2,245.4L235.1,245.7L236.3,245.2L238.1,249.3L237.6,250.1L237.5,251.9L237.5,254.0L236.7,255.3L237.1,256.2L236.6,257.1L237.5,259.2L236.2,261.9L235.6,263.2L234.6,263.8L232.5,262.4L232.3,261.3L228.2,258.8L224.5,256.1L222.9,254.5L222.1,252.4L222.4,251.7L220.6,248.4L218.6,243.8L216.7,238.8L215.8,237.6L215.2,235.8L213.6,234.1L212.1,233.1L212.8,232.0L211.8,229.6L212.4,227.8L214.0,226.2L214.3,227.3L213.8,228.8L214.6,228.6L215.4,228.9L216.3,230.2L217.5,229.1L217.9,227.4L219.1,225.2L221.6,224.2L223.9,221.6L224.5,220.0L224.2,218.1L226.2,219.0L226.8,220.2L227.8,220.9L229.0,223.5L230.5,223.8L231.7,223.1L232.4,223.6L233.7,223.4L235.2,224.5L233.9,227.1L235.6,228.5ZM241.8,214.5L241.0,213.4L240.4,212.6L239.7,213.4L235.7,213.4L235.7,214.9L236.9,215.2L236.9,216.2L235.3,216.3L235.3,218.2L236.2,219.1L236.5,220.5L236.5,221.6L235.6,228.5L234.5,227.2L235.2,224.5L233.7,223.4L232.4,223.6L231.7,223.1L230.5,223.8L229.0,223.5L227.8,220.9L226.8,220.2L226.2,219.0L224.8,217.8L223.3,217.5L222.3,216.6L220.0,216.7L219.5,215.6L217.0,214.2L216.8,213.4L217.4,212.0L217.9,211.1L218.9,210.9L219.8,209.3L220.6,208.0L219.8,207.4L220.2,205.9L219.8,203.6L219.9,200.9L219.0,199.5L219.3,198.3L220.4,197.7L219.9,196.3L221.2,196.0L222.8,194.2L223.6,193.9L223.6,193.1L224.0,191.0L225.2,189.8L226.5,189.8L228.3,189.5L229.9,188.2L230.7,187.6L231.7,186.4L232.4,186.6L232.6,188.1L231.3,188.5L230.7,189.8L229.9,190.5L229.3,191.4L229.1,193.2L228.5,194.7L229.6,194.8L229.8,196.0L230.5,197.6L230.2,198.5L231.3,200.1L233.9,199.9L235.1,200.2L236.6,202.3L237.4,202.1L238.9,202.2L240.1,201.9L240.8,202.4L240.5,203.7L240.0,204.6L239.8,206.4L240.2,208.0L240.8,208.8L239.9,210.6L241.2,212.0L241.8,214.5ZM220.1,195.9L220.4,197.7L220.0,198.5L219.0,199.5L217.9,197.4L217.9,196.6L217.5,195.8L216.5,195.1L215.6,195.2L215.2,196.1L214.3,196.7L214.7,198.7L213.8,199.4L212.8,199.5L212.5,198.0L211.5,198.3L211.1,197.3L210.3,197.1L208.8,196.8L208.8,196.0L209.0,195.2L208.6,193.9L209.4,193.6L210.1,194.5L210.9,195.2L211.7,195.6L212.7,195.4L213.6,194.8L214.8,194.3L215.5,193.5L216.7,193.7L217.8,194.0L218.7,194.4L219.4,195.2L220.1,195.9ZM209.4,193.6L208.6,193.9L208.6,194.9L208.8,196.0L208.5,197.0L207.4,196.4L207.2,195.5L206.6,194.3L205.8,193.8L205.1,193.5L204.4,192.3L204.5,193.1L203.6,193.0L202.7,192.2L202.7,191.4L203.0,190.6L202.9,189.8L204.5,190.1L205.7,190.0L206.6,190.7L207.6,191.5L208.4,192.6L209.4,193.6ZM207.1,190.2L206.0,190.5L205.0,189.8L203.2,189.5L202.1,189.0L201.2,188.0L200.7,187.2L199.9,186.4L198.8,185.2L200.2,184.9L200.7,183.1L201.6,183.1L202.7,182.9L204.0,181.6L204.5,180.5L205.5,180.9L206.4,180.6L207.2,180.3L208.2,180.0L207.9,180.8L208.1,181.7L207.6,182.6L207.4,183.6L207.3,184.7L207.5,186.5L207.0,187.8L206.7,189.1L206.8,189.8ZM208.2,180.0L207.2,180.3L206.4,180.6L205.5,180.9L204.7,180.4L204.0,181.6L203.3,182.3L202.1,182.4L201.2,183.0L200.8,184.3L199.5,185.0L198.6,184.0L198.7,183.0L197.1,182.9L196.4,182.1L195.3,181.4L195.6,180.3L196.7,179.1L197.7,178.1L198.9,177.8L200.4,178.1L201.4,178.0L202.3,177.4L203.4,177.7L204.4,177.5L205.3,177.8L206.3,178.3L207.6,179.3ZM195.3,181.4L196.4,182.1L197.1,182.9L198.0,182.6L198.6,184.0L197.1,184.6L195.5,183.8L194.4,183.7L193.9,182.8L195.0,181.9ZM189.4,181.1L189.7,179.8L190.4,177.3L193.0,177.3L193.1,176.4L192.5,175.7L191.0,174.3L191.9,174.3L191.9,172.9L193.9,172.9L195.8,172.9L195.8,174.9L195.6,177.7L196.9,178.2L197.7,178.1L196.7,179.1L195.8,179.8L195.8,180.8L194.9,181.6L193.9,182.8L192.7,182.7L191.4,182.7L190.5,182.2L189.4,181.1ZM195.8,172.9L197.1,171.2L197.9,171.6L197.5,173.3L197.5,174.6L197.4,176.1L197.0,176.8L196.2,177.7L195.8,174.9L195.8,172.9ZM254.5,204.6L254.8,205.3L254.0,206.3L251.7,207.2L250.2,207.6L248.0,207.6L246.4,207.3L247.0,208.1L246.9,209.8L247.2,211.4L248.9,211.6L247.6,212.9L247.3,213.9L246.5,214.3L244.9,214.9L244.5,215.7L242.9,215.9L241.8,214.5L241.2,212.0L240.6,211.1L240.9,209.3L240.2,208.0L239.8,206.4L240.0,204.6L240.5,203.7L240.8,202.4L240.1,201.9L238.9,202.2L237.4,202.1L236.6,202.3L235.1,200.2L233.9,199.9L231.3,200.1L230.8,199.2L230.5,197.6L230.3,196.6L229.6,194.8L228.5,194.7L229.1,193.2L229.3,191.4L229.9,190.5L230.7,189.8L231.3,188.5L232.6,188.1L231.3,189.0L232.0,190.1L232.0,191.4L231.0,192.9L231.8,194.9L232.7,194.7L233.2,192.9L232.5,192.0L232.4,190.1L235.0,189.1L234.7,187.9L235.5,187.1L236.2,188.9L237.6,188.9L239.0,190.3L239.1,191.1L240.9,191.2L243.1,190.9L244.3,192.0L245.9,192.4L247.0,191.6L249.6,190.8L252.1,190.7L250.4,191.5L251.1,192.7L252.7,192.9L254.3,194.1L254.6,196.1L255.7,196.1L256.5,196.6L254.9,198.1L254.7,199.0L255.4,200.0L253.6,200.8L253.6,202.0L254.5,204.6ZM263.1,212.9L261.5,212.8L259.9,213.9L259.0,214.5L258.0,214.4L256.7,213.2L256.6,212.0L256.1,210.8L256.4,208.6L257.0,207.7L256.5,206.6L256.0,205.1L254.5,204.6L253.1,202.7L253.6,200.8L254.9,200.4L254.7,199.0L254.9,198.1L256.5,196.6L257.9,197.6L259.1,199.2L259.2,200.5L260.0,200.6L261.1,201.8L261.9,202.7L261.6,204.9L260.3,205.6L260.0,207.5L261.0,209.3L261.9,210.7L263.1,212.9ZM267.3,211.9L266.1,211.3L265.2,211.6L264.3,211.4L264.5,212.6L263.1,212.9L261.9,210.7L261.6,209.3L260.0,207.5L260.4,206.2L261.6,204.9L261.9,202.7L264.4,203.2L266.3,202.5L268.5,203.2L267.4,205.4L267.6,207.1L268.4,208.6L268.0,209.7L267.8,210.8L267.3,211.9ZM273.2,207.2L272.0,209.5L271.4,211.4L270.6,212.3L269.6,212.5L268.9,211.7L268.2,212.4L267.3,211.9L267.8,210.8L268.0,209.7L268.4,208.6L267.6,207.1L267.4,205.4L268.5,203.2L270.7,204.1L272.9,206.2L273.2,207.2ZM392.8,93.3L393.8,94.0L396.7,94.4L395.7,96.2L395.4,98.0L393.9,98.2L392.5,100.2L392.4,101.3L393.4,100.9L394.1,102.1L394.1,102.8L394.7,103.7L393.9,104.5L394.5,106.4L395.6,106.7L395.4,107.8L393.5,109.2L389.4,108.6L386.4,109.4L386.2,110.9L383.8,111.2L381.4,110.1L376.9,109.5L376.1,108.5L377.1,107.0L377.5,102.0L375.4,99.4L373.9,98.1L370.7,97.1L370.5,95.3L373.2,94.7L376.7,95.4L376.0,92.5L378.0,93.6L382.8,91.7L383.4,89.6L385.2,89.1L385.5,90.0L386.5,90.0L387.4,91.0L388.9,92.2L389.9,92.0L391.7,93.2L392.8,93.3ZM398.1,110.5L399.4,109.5L399.8,111.7L399.1,113.6L398.1,113.1L397.7,111.4L398.1,110.5ZM224.2,218.1L224.5,220.0L223.9,221.6L221.6,224.2L219.1,225.2L217.9,227.4L217.5,229.1L216.3,230.2L215.4,228.9L214.6,228.6L213.8,228.8L213.7,227.9L214.0,226.2L215.1,224.4L214.7,223.3L213.9,224.4L212.7,223.3L213.1,222.6L212.7,220.3L213.5,220.0L213.8,218.4L214.6,216.8L214.5,215.8L215.6,215.2L217.0,214.2L219.1,215.7L220.0,216.7L221.7,217.0L223.3,217.5L224.2,218.1ZM243.0,171.1L244.1,171.4L243.9,172.5L242.4,172.5L241.1,172.6L241.0,171.5L243.0,171.1ZM219.7,171.2L221.1,171.4L222.2,172.0L221.1,172.8L219.3,172.8L218.1,171.9L219.2,171.1ZM210.0,159.4L211.8,159.6L213.4,159.6L215.3,160.4L216.2,161.4L218.1,161.1L218.8,161.7L220.6,163.2L221.9,164.4L223.8,164.8L223.6,165.6L225.1,165.7L226.7,166.7L225.1,167.6L223.7,167.7L222.3,167.5L219.3,167.8L220.7,166.4L219.8,165.7L218.5,165.5L217.3,163.4L216.1,163.5L214.2,162.8L210.9,161.9L210.2,161.4L211.0,160.8L208.9,160.6L207.4,161.9L206.6,162.0L205.3,162.9L204.4,162.6L205.5,161.9L205.9,160.9L206.9,160.4L207.9,159.9L209.5,159.7ZM444.5,273.6L443.4,273.4L441.7,273.3L440.8,273.2L439.5,272.1L437.9,271.7L437.3,270.1L437.3,269.2L436.4,269.0L434.1,266.2L433.4,264.7L432.2,262.3L434.5,262.6L435.9,262.8L437.0,261.2L438.8,259.1L439.6,258.9L439.8,258.0L441.0,257.0L442.6,256.7L442.7,257.6L444.4,257.6L445.4,258.1L446.8,258.9L447.9,259.7L447.9,262.9L447.5,264.6L447.4,266.5L447.7,267.3L447.5,268.7L446.6,270.8L444.5,273.6ZM440.8,273.2L437.9,275.1L436.0,277.0L435.4,278.6L434.7,279.6L433.6,279.8L433.3,281.0L433.0,281.8L431.7,282.4L430.0,282.2L429.0,281.5L428.2,281.2L427.2,281.8L426.7,283.0L425.7,283.8L424.7,284.9L423.2,285.1L422.7,284.3L422.9,282.7L421.7,280.3L421.1,272.6L423.2,272.5L423.2,263.6L424.8,263.5L427.9,262.6L428.7,263.6L430.0,262.7L431.8,262.1L433.0,264.3L434.1,266.2L436.4,269.0L437.3,269.2L437.3,270.1L437.9,271.7L439.5,272.1L440.8,273.2ZM421.1,280.0L421.1,289.2L419.3,290.5L418.2,290.7L416.9,290.2L415.9,290.1L415.6,289.0L414.8,288.3L413.8,289.5L412.2,287.6L411.4,285.8L411.0,283.4L410.5,281.5L409.8,277.7L409.7,274.6L409.5,273.3L408.7,272.2L407.6,270.2L406.5,267.2L406.1,265.6L404.4,263.1L404.3,261.2L405.2,260.7L406.5,260.3L407.8,260.4L409.1,261.5L417.7,261.2L419.2,262.4L424.2,262.8L428.0,261.7L429.7,261.2L431.0,261.3L431.8,261.9L430.7,262.7L428.7,263.6L427.9,262.6L424.8,263.5L423.2,263.6L423.2,272.5L421.1,272.6L421.1,280.0ZM345.5,183.5L344.6,181.5L343.6,180.7L344.5,180.2L345.5,178.4L346.0,177.1L346.7,176.3L347.7,176.5L348.7,176.0L349.9,176.0L350.9,176.7L352.2,177.4L353.5,179.2L354.8,180.9L354.9,182.5L355.3,183.9L356.1,184.6L356.3,185.6L356.2,186.4L354.8,186.3L352.7,186.1L351.7,186.0L347.9,185.9L346.6,186.1L345.5,186.5L345.2,184.6L347.1,184.7L347.9,184.3L348.7,183.7L349.6,184.2L350.5,184.3L351.4,183.7L350.3,183.4L348.8,182.8L347.7,183.4L345.5,183.5ZM356.2,186.4L356.3,185.6L356.1,184.6L355.3,183.9L354.9,182.5L354.8,180.9L355.9,179.0L358.0,179.6L359.2,179.1L360.0,179.3L368.6,178.7L369.0,176.9L367.7,165.8L366.7,154.9L369.8,154.9L376.8,160.4L383.8,165.9L384.3,167.0L385.5,167.8L386.5,168.2L386.5,169.8L388.8,169.5L388.8,175.3L387.7,177.0L387.5,178.5L385.7,178.9L382.9,179.2L382.1,180.1L380.8,180.2L379.5,180.2L377.8,180.0L375.9,181.1L375.5,181.9L373.9,183.0L372.7,184.2L371.7,183.8L370.9,186.2L369.2,188.2L369.3,189.1L368.7,190.2L368.8,191.6L368.0,192.0L367.2,191.2L366.2,191.5L364.2,192.2L363.4,192.0L362.9,190.6L362.3,189.7L361.8,188.0L361.1,186.7L360.2,187.0L359.0,187.9L358.1,187.7L357.2,187.0L356.3,187.3L356.2,186.4ZM344.7,164.9L345.2,164.0L353.3,164.1L352.9,160.4L353.4,159.1L355.3,158.9L355.3,152.5L362.0,152.6L362.1,148.8L369.8,154.9L366.7,154.9L367.7,165.8L368.7,176.6L368.6,178.7L360.3,178.8L359.2,179.1L358.0,179.6L356.5,178.9L355.5,180.5L353.5,179.2L352.2,177.4L350.9,176.7L349.9,176.0L348.7,176.0L347.7,176.5L346.7,176.3L346.0,177.1L345.8,175.8L346.4,174.5L346.6,172.2L346.4,169.7L346.2,168.4L346.4,167.2L345.8,166.0L344.7,164.9ZM385.6,201.9L383.9,202.2L383.3,200.5L383.4,194.7L382.9,193.0L382.2,192.1L381.9,190.0L382.6,189.8L383.0,188.7L384.0,188.4L384.5,187.7L385.1,186.9L385.9,186.9L387.5,188.4L387.4,189.2L387.8,190.7L387.4,191.7L387.7,192.4L386.7,193.9L386.0,194.7L385.6,196.3L385.7,197.9L385.6,201.9ZM410.7,160.2L411.2,164.1L412.0,164.8L412.0,165.6L412.9,166.4L412.4,167.5L411.6,172.6L411.5,175.9L408.9,178.3L408.0,181.6L408.8,182.5L408.8,184.1L410.2,184.2L410.0,185.4L409.3,186.3L407.5,183.6L405.4,184.9L403.8,184.2L402.7,184.0L400.9,184.3L399.7,185.4L398.6,185.4L396.1,184.1L395.2,184.8L394.1,184.7L393.3,183.8L391.2,182.8L389.0,183.1L388.2,185.1L387.6,186.1L387.5,188.4L385.9,186.9L385.1,186.9L384.5,187.7L384.5,185.9L382.1,185.4L382.0,184.2L380.9,182.5L380.6,181.4L380.8,180.2L382.1,180.1L382.9,179.2L385.7,178.9L387.5,178.5L387.7,177.0L388.8,175.3L388.8,169.5L391.7,168.4L397.7,163.5L404.8,158.7L408.1,159.8L409.2,161.1L410.7,160.2ZM385.6,201.9L385.7,197.9L385.6,196.3L386.0,194.7L386.7,193.9L387.7,192.4L387.4,191.7L387.8,190.7L387.4,189.2L387.5,188.4L387.6,186.1L388.2,185.1L388.5,183.7L391.2,182.8L393.3,183.8L394.1,184.7L395.2,184.8L396.1,184.1L398.6,185.4L399.7,185.4L400.9,184.3L402.1,184.4L403.8,184.2L405.4,184.9L407.0,183.5L408.9,186.4L410.1,187.3L409.8,188.6L408.1,190.5L407.5,192.1L407.2,193.4L406.4,195.8L405.3,196.8L404.9,198.1L404.5,199.1L404.3,200.1L402.9,201.0L401.7,199.9L400.9,200.0L399.7,201.5L398.1,203.9L397.6,205.7L395.4,206.6L394.6,206.5L393.8,207.0L392.2,207.0L391.1,205.4L390.4,203.6L388.9,201.9L387.4,202.0L385.6,201.9ZM410.0,185.4L410.8,187.0L410.9,188.6L410.8,190.3L412.0,192.6L410.8,192.6L409.3,192.5L408.8,193.7L410.1,195.1L411.0,195.6L411.3,196.6L411.9,198.3L410.5,201.6L409.9,204.0L410.1,205.0L409.9,205.8L410.9,207.1L411.1,208.0L411.8,209.3L412.8,210.1L412.9,211.3L412.9,213.3L411.3,212.7L409.6,212.1L407.0,212.0L405.5,212.2L404.3,211.8L403.3,212.0L399.9,211.9L400.2,210.0L399.4,208.3L398.5,207.9L398.1,206.7L397.6,205.7L398.1,203.9L399.1,201.5L400.9,200.0L401.7,199.9L402.9,201.0L404.3,200.1L404.5,199.1L404.9,198.1L405.3,196.8L406.4,195.8L406.8,194.0L407.5,192.1L408.1,190.5L409.8,188.6L409.9,187.8L409.3,186.3L409.4,185.5ZM381.9,190.0L381.6,191.4L382.9,193.0L383.0,194.2L383.3,200.5L383.9,202.2L382.2,202.8L381.7,201.9L381.2,200.3L381.0,199.0L381.5,196.8L381.0,195.9L380.8,193.9L380.8,192.1L379.9,190.8L380.0,190.0L381.9,190.0ZM380.0,190.0L379.9,190.8L380.8,192.1L380.8,193.9L381.0,195.9L381.5,196.8L381.0,199.0L381.2,200.3L381.7,201.9L382.2,202.8L378.9,204.2L377.8,205.1L375.9,205.8L374.1,205.1L374.2,204.1L373.3,202.0L373.8,199.1L374.7,197.0L374.2,193.4L373.9,191.6L373.9,190.1L377.5,190.0L378.4,190.2L379.1,189.8L380.0,190.0ZM363.4,192.0L364.2,192.2L365.8,192.2L366.6,191.5L367.5,192.3L368.8,191.6L369.8,192.2L370.1,193.0L371.1,193.5L372.7,192.8L374.2,193.4L374.7,197.0L373.8,199.1L373.3,202.0L374.2,204.1L374.1,205.1L373.2,205.2L371.7,204.7L370.4,204.7L367.9,205.1L366.5,205.9L364.5,206.8L364.2,204.6L364.4,203.3L363.5,202.3L362.2,201.4L362.7,200.3L362.5,199.1L363.0,197.3L363.0,196.4L363.8,196.1L363.3,194.1L362.8,193.1L363.0,192.2ZM351.7,186.0L352.7,186.1L354.2,186.7L355.9,186.5L356.3,187.3L357.2,187.0L358.1,187.7L359.0,187.9L360.2,187.0L361.1,186.7L361.8,188.0L362.7,189.0L362.2,190.5L362.8,191.3L363.0,192.2L362.8,193.1L363.3,194.1L363.8,196.1L363.0,196.4L363.0,197.3L362.9,198.4L362.0,198.3L361.6,199.3L360.6,198.8L360.7,197.8L359.8,196.2L358.9,196.6L358.3,195.8L358.0,195.1L357.6,193.3L357.0,192.4L355.4,192.4L354.3,193.0L353.7,194.2L352.6,195.3L351.7,193.8L350.9,192.8L349.9,192.0L349.6,190.9L348.7,189.9L349.6,188.7L350.8,188.3L351.6,188.0L351.4,187.2L351.7,186.0ZM345.5,186.5L346.6,186.1L347.9,185.9L351.7,186.0L351.6,186.9L351.6,188.0L350.8,188.3L349.6,188.7L348.7,189.9L347.6,188.9L346.8,188.7L346.3,187.6L345.5,186.5ZM362.6,198.4L362.7,200.3L362.2,201.4L363.5,202.3L364.4,203.3L364.4,204.3L364.1,206.7L361.4,205.5L359.5,203.6L357.8,202.2L356.4,200.6L356.9,199.8L357.0,199.1L357.9,197.7L358.9,196.6L359.8,196.2L360.7,197.8L360.6,198.8L361.6,199.3L362.0,198.3ZM352.6,195.3L353.7,194.2L354.3,193.0L355.4,192.4L357.0,192.4L357.6,193.3L358.0,194.4L358.3,195.8L358.3,196.7L357.9,197.7L357.0,199.1L356.9,199.8L356.4,200.6L354.3,199.4L353.2,198.1L352.9,197.2L352.6,195.3ZM368.8,191.6L368.7,190.2L369.3,189.1L369.2,188.2L370.9,186.2L371.2,184.4L372.7,184.2L373.6,183.6L375.5,181.9L375.9,181.1L377.8,180.0L378.9,179.7L380.8,180.2L380.6,181.4L380.9,182.5L382.0,184.2L382.1,185.4L384.5,185.9L384.5,187.7L384.0,188.4L383.0,188.7L382.6,189.8L381.9,190.0L380.0,190.0L379.1,189.8L378.4,190.2L377.5,190.0L373.9,190.1L373.9,191.6L374.2,193.4L372.7,192.8L371.8,192.9L370.1,193.0L369.8,192.2L368.8,191.6ZM436.6,204.5L435.9,204.8L434.6,204.7L433.0,204.5L432.2,204.7L431.3,205.4L430.4,204.8L428.1,206.1L427.2,205.8L426.3,207.6L424.8,207.1L423.3,206.8L421.9,205.9L420.2,205.0L419.1,205.8L418.3,207.1L418.1,208.9L416.8,208.7L415.4,208.3L414.2,209.6L413.1,212.0L412.8,210.1L411.8,209.3L411.1,208.0L410.9,207.1L409.9,205.8L410.1,205.0L409.9,204.0L410.0,202.0L411.6,199.0L413.3,198.8L414.5,198.8L417.1,197.8L418.0,196.9L419.1,196.0L418.9,195.1L421.5,195.0L423.4,193.9L424.9,191.1L425.9,190.1L427.3,189.7L427.5,190.7L428.7,192.3L428.7,193.3L428.3,194.4L428.5,195.2L429.2,195.9L430.8,197.0L431.9,198.0L431.9,198.8L433.3,200.1L434.2,201.2L434.7,202.7L436.2,203.7L436.6,204.5ZM418.1,208.9L418.0,210.4L417.4,211.7L417.0,213.3L416.7,215.5L416.8,217.0L416.5,217.8L416.5,218.8L416.2,219.6L414.9,220.8L413.9,222.1L413.0,224.5L413.1,226.6L412.6,227.4L411.4,228.6L410.1,230.2L409.4,229.7L408.1,229.0L407.4,230.0L406.1,228.8L404.6,230.4L402.9,227.7L404.5,226.3L403.7,224.6L405.8,223.7L406.0,222.6L407.1,223.8L408.9,223.9L409.5,222.7L409.8,221.0L409.6,219.1L408.6,217.6L409.5,214.7L407.5,214.4L406.9,213.1L407.0,212.0L409.6,212.1L411.3,212.7L412.9,213.3L413.1,212.0L414.2,209.6L415.4,208.3L416.8,208.7L418.1,208.9ZM403.3,212.0L404.3,211.8L405.5,212.2L406.8,211.8L406.9,213.1L407.5,214.4L409.0,214.2L408.6,217.6L409.6,219.1L409.8,221.0L409.5,222.7L408.9,223.9L407.1,223.8L406.0,222.6L405.8,223.7L404.4,224.0L404.5,226.3L402.9,227.7L400.8,225.2L399.4,223.1L398.2,220.5L398.2,219.6L398.7,218.8L399.2,217.0L399.6,215.1L403.3,215.0L403.3,212.0ZM399.9,211.9L403.3,212.0L403.3,215.0L400.3,215.0L399.2,214.8L399.9,211.9ZM443.5,238.7L444.4,239.3L445.2,239.7L446.5,240.1L447.7,240.9L448.7,242.0L449.2,244.1L448.9,244.8L448.4,246.9L448.8,249.0L448.2,249.8L447.6,252.2L448.6,252.8L442.4,254.9L442.6,256.7L441.0,257.0L439.8,258.0L439.6,258.9L438.8,259.1L437.0,261.2L435.9,262.8L434.5,262.6L432.2,262.3L431.0,261.3L429.7,261.2L428.0,261.7L426.6,260.2L425.2,258.1L425.3,250.1L429.6,250.1L429.5,249.3L429.8,248.3L429.4,247.2L429.6,245.9L429.4,245.2L430.1,245.2L430.2,246.0L431.2,245.9L432.5,246.2L433.2,247.3L434.9,247.7L436.1,246.9L436.6,248.2L438.2,248.5L439.0,249.6L439.8,251.0L441.4,251.0L441.2,248.3L439.2,247.8L438.9,244.8L439.3,241.8L438.8,240.7L439.4,239.1L442.7,238.4L443.5,238.7ZM447.7,240.9L449.7,241.4L450.8,243.2L451.4,246.7L450.8,248.6L451.4,251.8L452.1,251.8L452.9,252.6L453.7,254.4L453.9,257.7L453.0,258.2L452.4,259.9L451.1,258.4L450.9,256.6L451.3,255.4L451.2,254.4L450.4,253.8L448.6,252.8L447.6,252.2L448.2,249.8L448.8,249.0L448.4,246.9L448.9,244.8L449.2,244.1L448.7,242.0L447.7,240.9ZM451.4,246.7L453.0,246.4L455.5,247.2L457.4,246.8L458.2,246.0L459.4,246.1L461.7,245.1L463.3,243.6L463.7,244.8L463.6,247.3L463.8,249.5L463.9,253.4L464.3,254.6L463.7,256.4L462.8,258.2L461.5,259.7L459.6,260.7L457.3,261.9L455.0,264.6L454.2,265.1L452.7,266.8L451.9,267.4L451.7,269.2L452.7,271.1L453.1,272.6L453.1,273.4L453.4,275.7L453.1,276.9L453.3,278.3L452.4,279.2L450.7,280.1L448.2,281.4L447.3,282.4L447.5,283.4L447.8,284.9L446.3,284.9L446.1,283.8L445.8,282.7L445.6,281.8L446.0,279.0L445.5,277.2L444.5,273.6L446.6,270.8L447.2,269.0L447.7,267.3L447.4,266.5L447.5,264.6L447.9,262.9L447.9,259.7L446.8,258.9L445.8,258.7L444.4,257.6L442.7,257.6L442.6,256.7L442.4,254.9L448.6,252.8L449.8,254.0L451.2,254.4L451.3,255.4L450.9,256.6L451.1,258.4L452.4,259.9L453.0,258.2L453.9,257.7L453.7,254.4L452.9,252.6L452.1,251.8L451.4,251.8L450.8,248.6L451.4,246.7ZM446.3,284.9L445.9,286.0L444.7,286.3L443.4,284.9L443.4,284.1L444.0,283.1L444.2,282.4L445.8,282.7L446.1,283.8L446.3,284.9ZM406.9,229.7L406.1,230.2L405.8,230.9L405.7,232.0L404.6,230.4L405.5,229.3L406.9,229.7ZM405.5,233.0L406.3,232.7L407.6,232.4L413.7,232.5L414.3,234.3L414.8,235.8L415.3,236.7L416.1,238.0L417.5,237.8L419.3,237.8L419.6,237.1L420.1,235.7L421.4,235.6L422.6,235.1L422.4,236.0L424.9,236.0L424.9,237.6L425.4,238.6L425.1,240.1L425.2,241.6L425.9,242.6L425.8,245.6L427.2,245.4L428.5,245.0L429.4,245.2L429.6,245.9L429.4,247.2L429.8,248.3L429.5,249.3L429.6,250.1L425.3,250.1L425.2,258.1L426.6,260.2L428.0,261.7L424.2,262.8L419.2,262.4L417.7,261.2L409.4,261.3L407.8,260.4L406.5,260.3L405.2,260.7L404.3,261.2L404.1,259.6L404.3,257.4L405.1,255.1L405.2,254.0L405.8,251.8L406.3,250.7L407.5,249.1L408.2,248.0L408.4,246.1L408.3,244.7L407.7,243.8L407.1,242.2L406.6,240.7L407.4,239.2L406.7,236.8L406.3,235.1L405.3,233.5ZM443.0,223.8L443.1,224.7L443.6,226.1L442.2,228.0L441.5,228.9L440.6,229.0L440.5,226.0L440.0,224.8L441.2,225.0L441.9,223.6L443.0,223.8ZM453.8,135.4L453.5,136.2L452.7,135.9L452.3,137.6L452.2,138.9L453.2,138.5L453.2,139.5L452.2,143.5L450.8,139.2L451.4,138.4L451.8,137.0L452.2,135.1L453.3,134.5L454.1,135.0ZM454.0,134.0L452.6,134.5L453.3,132.4L454.4,130.7L455.3,130.7L455.7,131.7L454.5,132.6L454.0,134.0ZM482.4,249.0L482.9,250.1L483.5,251.8L483.8,254.8L484.3,256.0L484.1,257.2L483.0,256.4L482.7,257.2L483.0,259.0L482.9,260.1L482.2,262.8L481.4,265.8L480.3,269.2L479.1,274.0L478.3,277.5L477.3,280.4L475.7,281.0L473.8,282.1L472.7,281.4L471.0,280.5L470.4,279.2L470.3,277.0L469.6,275.0L469.4,273.1L469.8,271.3L470.7,270.9L470.7,270.1L471.7,268.2L471.9,266.6L471.4,265.4L471.0,263.8L470.9,261.5L471.6,260.1L471.9,258.5L472.9,258.4L474.0,257.8L474.8,257.4L475.7,257.4L476.9,255.9L478.6,254.4L479.2,253.1L478.9,252.0L479.8,252.3L480.9,250.6L481.0,249.1L481.7,248.0L482.4,249.0ZM453.2,138.5L452.2,138.9L452.3,138.2L452.7,135.9L453.5,136.2L453.5,137.8ZM345.5,183.5L347.7,183.4L348.8,182.8L349.6,183.4L351.0,183.0L350.5,184.3L349.6,184.2L348.7,183.7L347.9,184.3L347.1,184.7L345.2,184.6L345.5,183.5ZM399.6,141.5L398.7,137.0L397.4,136.0L395.7,133.8L395.6,132.0L396.8,130.6L397.3,128.5L397.0,126.1L397.4,124.8L399.7,123.8L401.1,124.1L401.0,125.4L402.8,124.4L401.9,126.1L401.9,127.3L402.6,127.9L402.3,130.1L401.0,131.4L401.4,132.7L402.4,132.8L403.0,134.0L403.6,136.3L402.6,137.0L402.0,137.8L400.6,138.8L400.8,139.8L400.6,140.9L399.6,141.5ZM362.1,148.8L362.1,148.1L362.1,145.2L365.4,143.3L367.5,142.9L369.2,142.3L370.0,141.0L372.4,140.0L372.5,138.1L373.7,137.9L374.6,137.0L377.3,136.6L377.7,135.6L376.4,132.4L376.3,130.9L375.5,129.3L377.5,127.9L379.7,127.5L381.0,126.4L383.0,125.6L386.5,125.2L390.0,125.0L391.0,125.4L392.9,124.4L395.2,124.4L396.0,124.9L397.4,124.8L397.0,126.1L397.3,128.5L396.8,130.6L395.6,132.0L395.7,133.8L397.4,135.3L398.7,137.0L399.6,141.5L400.3,143.7L400.4,144.9L400.0,146.9L400.2,148.1L399.9,149.4L400.1,151.0L399.3,152.1L400.5,153.9L400.6,155.0L401.3,156.4L402.3,155.9L403.9,157.1L404.8,158.7L397.7,163.5L391.7,168.4L388.8,169.5L386.5,169.8L386.5,168.2L385.5,167.8L384.3,167.0L383.8,165.9L376.8,160.4L369.8,154.9L362.1,148.8ZM453.5,136.2L453.8,135.4L456.1,136.4L460.2,133.8L461.0,136.8L456.5,138.5L458.5,141.0L457.5,142.2L455.9,142.6L455.4,143.5L454.5,144.3L452.2,143.9L453.2,139.5L453.2,138.5L453.5,136.2ZM486.6,156.7L488.7,156.9L490.4,157.0L491.6,157.0L493.0,155.3L494.6,153.7L495.9,152.2L496.3,153.0L496.6,155.0L495.5,155.0L495.3,156.7L494.8,157.5L494.8,158.5L494.1,159.6L494.1,160.6L487.5,159.9L486.7,157.3ZM485.0,155.4L484.9,153.6L485.4,152.3L486.6,152.8L486.7,154.3L486.2,155.8L485.0,155.4ZM479.2,142.3L479.6,143.4L480.1,145.9L478.6,146.0L478.1,144.8L476.2,144.5L477.8,142.1L479.2,142.3ZM461.0,136.8L460.2,133.8L464.7,131.1L465.5,128.1L465.3,126.3L466.5,125.6L467.5,124.1L468.4,123.7L470.8,124.0L471.5,124.7L472.5,124.2L473.9,127.2L475.2,128.0L475.4,129.4L474.3,130.3L473.9,132.3L475.3,134.7L477.8,136.0L478.9,138.0L478.5,139.8L479.2,141.1L480.4,142.4L479.2,142.3L477.8,142.1L476.2,144.5L472.4,144.3L466.6,139.3L463.5,137.5L461.0,136.8ZM494.1,160.6L494.1,159.6L494.8,158.5L494.8,157.5L495.7,157.0L495.5,155.0L496.6,155.0L497.5,156.7L498.6,157.6L500.1,158.0L501.4,158.4L502.3,159.9L502.9,160.7L503.6,161.0L502.8,163.1L502.5,163.8L501.6,164.6L500.9,166.3L499.9,166.2L499.2,168.1L499.4,169.7L498.3,170.0L497.0,171.0L496.8,172.2L495.0,172.7L494.2,173.4L494.2,174.4L493.2,175.1L492.1,174.8L490.7,175.7L489.8,175.8L489.1,174.1L487.5,169.9L493.7,167.4L495.0,162.4L494.1,160.6ZM496.3,153.0L495.9,152.2L496.5,151.3L496.5,152.6ZM724.7,257.1L724.4,256.4L724.4,254.5L725.4,255.2L725.7,257.3L724.7,257.1ZM592.0,187.0L591.5,184.0L592.8,181.9L595.5,181.4L597.5,181.8L599.2,182.8L600.1,181.1L601.9,182.0L602.4,183.7L602.1,186.7L598.7,188.6L599.6,190.1L597.4,190.3L595.6,191.3L593.9,191.0L593.1,189.6L592.0,187.0ZM597.5,181.8L595.5,181.4L592.8,181.9L591.5,184.0L592.0,187.0L590.2,185.9L588.4,185.9L588.7,184.0L586.9,184.0L586.7,186.7L585.6,190.4L584.9,192.6L585.1,194.5L586.4,194.5L587.2,196.8L587.6,199.0L588.8,200.4L590.0,200.7L591.1,202.0L590.4,203.1L589.1,203.4L588.9,202.1L587.2,201.0L586.0,200.5L585.7,199.2L584.6,197.8L583.6,196.6L583.2,198.1L582.8,196.7L583.1,195.1L583.7,192.7L584.7,190.1L585.8,187.8L585.0,185.5L585.0,184.3L584.8,182.9L583.4,180.9L582.9,179.7L583.6,179.2L584.4,177.0L583.6,175.3L582.2,173.5L581.2,171.3L582.1,170.9L583.1,168.1L584.5,168.0L585.7,166.9L586.9,166.3L587.8,167.1L587.9,168.6L589.3,168.7L588.8,171.4L588.9,173.7L591.0,172.2L591.7,172.6L592.9,172.5L593.3,171.7L594.8,171.8L596.4,173.9L596.5,176.3L598.2,178.5L598.1,180.7L597.5,181.8ZM601.9,182.0L600.1,181.1L599.2,182.8L597.5,181.8L598.1,180.7L598.2,178.5L596.5,176.3L596.4,173.9L594.8,171.8L593.3,171.7L592.9,172.5L591.7,172.6L591.0,172.2L588.9,173.7L588.8,171.4L589.3,168.7L587.9,168.6L587.8,167.1L586.9,166.3L587.3,165.4L589.1,163.8L590.4,164.4L590.1,161.6L591.2,161.2L592.4,163.2L593.3,165.5L595.8,165.5L596.6,167.7L595.3,168.3L594.7,169.2L597.2,170.7L598.9,173.7L600.2,175.9L601.8,177.7L602.3,179.5L601.9,182.0ZM586.9,166.3L585.7,166.9L584.5,168.0L583.1,168.1L582.1,170.9L581.2,171.3L582.2,173.5L583.6,175.3L584.4,177.0L583.6,179.2L582.9,179.7L583.4,180.9L584.8,182.9L585.0,184.3L585.0,185.5L585.8,187.8L584.7,190.1L583.7,192.7L583.5,190.8L584.1,188.9L583.4,187.4L583.6,184.7L582.7,183.4L582.1,180.4L581.7,177.2L580.8,175.1L579.4,176.4L577.1,178.2L575.9,177.9L574.7,177.4L575.4,174.2L574.9,171.9L573.3,169.0L573.6,168.1L572.4,167.8L570.9,165.7L570.8,163.7L571.5,164.1L571.5,162.3L572.5,161.7L572.3,160.6L572.8,159.7L572.9,157.1L574.5,157.7L575.4,155.6L575.5,154.4L576.7,152.3L576.6,150.9L579.3,149.1L580.7,149.6L580.6,148.0L581.1,146.6L582.4,146.4L583.0,147.9L583.9,148.5L584.0,150.4L583.9,152.5L582.0,154.6L581.7,157.6L583.9,157.2L584.4,159.5L585.7,160.0L585.1,162.1L586.6,163.0L587.5,163.5L589.0,162.7L589.1,163.8L587.3,165.4L586.9,166.3ZM595.6,191.3L597.4,190.3L599.6,190.1L598.7,188.6L602.1,186.7L602.4,183.7L601.9,182.0L602.3,179.5L601.8,177.7L600.2,175.9L598.9,173.7L597.2,170.7L594.7,169.2L595.3,168.3L596.6,167.7L595.8,165.5L593.3,165.5L592.4,163.2L591.2,161.2L592.3,160.6L593.9,160.6L595.9,160.3L597.7,159.0L598.7,159.9L600.6,160.4L600.2,161.8L601.2,162.8L603.3,163.5L600.5,165.6L598.8,168.0L598.4,169.8L599.9,172.4L601.9,175.7L603.8,177.3L605.0,179.3L606.0,183.9L605.7,188.4L604.0,190.0L601.6,191.6L599.9,193.7L597.3,196.1L596.6,194.5L597.2,192.7L595.6,191.3ZM650.0,111.1L648.6,112.2L648.0,113.1L648.1,114.9L647.0,115.4L645.8,116.6L644.5,117.0L643.6,117.7L643.5,118.8L644.1,119.5L645.3,120.6L644.1,121.4L642.6,121.5L641.8,122.6L640.9,122.5L639.8,122.3L638.9,123.0L638.3,122.3L638.3,120.8L638.6,120.0L639.1,118.7L637.8,118.0L636.8,117.3L638.5,115.7L640.8,114.3L642.2,112.5L643.2,113.3L645.0,113.4L644.6,112.1L647.8,111.0L648.7,109.6L650.0,111.1ZM640.8,122.8L641.8,122.6L642.6,121.5L644.1,121.4L645.0,121.2L647.0,123.6L647.5,125.2L647.6,128.1L646.8,129.5L644.9,130.0L643.3,131.0L641.4,131.2L641.2,129.8L641.6,128.0L640.6,125.3L642.2,124.9L640.8,122.8ZM561.4,93.7L563.5,93.3L567.5,91.1L570.6,90.0L572.4,90.7L574.6,90.8L576.0,91.9L578.0,92.0L581.0,92.7L583.0,90.9L582.2,89.4L584.3,86.8L586.6,87.9L588.5,88.2L590.9,88.8L591.3,90.7L594.3,91.7L596.2,91.3L598.8,90.9L600.9,91.3L602.9,92.5L604.2,93.8L606.1,93.7L608.7,94.2L610.6,93.5L613.3,93.1L616.4,91.3L617.6,91.6L618.7,92.5L621.1,92.3L620.1,94.1L618.7,96.7L619.2,97.7L620.4,97.4L622.4,97.8L624.0,96.8L625.7,97.6L627.5,99.4L627.3,100.3L625.7,100.0L622.7,100.3L621.2,101.1L619.7,102.7L616.6,103.7L614.5,105.0L612.4,104.5L611.2,104.3L610.1,105.9L610.8,106.9L611.1,107.7L609.7,108.6L608.2,109.9L605.8,110.8L602.7,110.9L599.3,111.7L596.9,113.1L596.0,112.3L593.5,112.3L590.5,110.8L588.4,110.4L585.7,110.8L581.4,110.2L579.1,110.3L577.9,108.8L577.0,106.5L575.7,106.2L573.2,104.6L570.4,104.3L568.0,103.8L567.2,102.7L568.0,99.8L566.6,97.8L563.6,96.8L561.9,95.5L561.4,93.7ZM581.1,146.6L581.3,147.6L580.7,149.6L579.3,149.1L576.6,150.9L576.7,152.3L575.5,154.4L575.4,155.6L574.5,157.7L572.9,157.1L572.8,159.7L572.3,160.6L572.5,161.7L571.5,162.3L570.4,158.3L569.5,159.9L568.4,158.6L569.0,157.2L570.0,157.0L570.9,154.9L569.7,154.5L567.8,154.5L565.8,154.1L565.7,152.4L564.7,152.3L563.0,151.2L562.3,152.9L563.8,154.2L562.5,155.2L562.0,156.1L563.3,156.8L563.0,158.3L563.7,160.2L564.0,162.2L563.7,163.1L562.3,163.1L559.7,163.6L559.9,165.5L558.8,167.0L555.8,168.7L553.5,171.7L551.9,173.3L549.9,174.9L549.9,176.1L548.8,176.7L547.0,177.6L546.0,177.7L545.4,179.6L545.8,182.9L545.9,185.0L545.0,187.4L545.0,191.6L544.0,191.8L543.0,193.7L543.7,194.5L541.8,195.2L541.1,196.9L540.2,197.7L538.3,195.3L537.3,191.8L536.5,189.3L535.8,188.1L534.7,185.6L534.2,182.5L533.8,180.9L532.0,177.5L531.1,172.6L530.5,169.4L530.5,166.3L530.1,164.0L527.1,165.5L525.6,165.2L522.9,162.1L523.9,161.2L523.3,160.3L520.9,158.1L522.3,156.4L526.8,156.4L526.4,154.3L525.2,153.0L525.0,151.1L523.7,149.9L525.9,147.3L528.3,147.5L530.5,144.9L531.8,142.3L533.8,139.8L533.8,138.0L535.5,136.5L533.9,135.3L533.2,133.6L532.4,131.4L533.4,130.3L536.6,130.9L538.9,130.6L540.9,128.4L543.1,131.4L542.9,133.4L543.7,134.7L543.6,136.0L542.1,135.7L542.7,138.4L544.8,140.0L547.6,141.8L546.3,142.9L545.5,145.3L547.5,146.2L549.5,147.5L552.2,148.9L555.0,149.2L556.2,150.5L557.8,150.7L560.3,151.3L562.0,151.3L562.2,150.3L562.0,148.7L562.1,147.6L563.4,147.1L563.6,149.0L565.5,150.5L566.8,150.1L568.5,150.3L570.2,150.2L570.4,148.7L569.5,147.9L571.2,147.5L573.1,145.7L575.4,144.1L577.2,144.7L578.6,143.6L579.6,145.2L578.9,146.3L581.1,146.6ZM571.5,162.3L571.5,164.1L570.8,163.7L570.9,165.7L570.3,164.4L570.2,163.1L569.8,161.9L568.9,160.4L567.0,160.3L567.2,161.4L566.6,162.8L565.7,162.3L564.8,162.5L564.0,162.2L563.7,160.2L563.0,158.3L563.3,156.8L562.0,156.1L562.5,155.2L563.8,154.2L562.3,152.9L563.0,151.2L564.7,152.3L565.7,152.4L565.8,154.1L567.8,154.5L569.7,154.5L570.9,154.9L570.0,157.0L569.0,157.2L568.4,158.6L569.5,159.9L569.9,158.3L571.5,162.3ZM569.5,147.9L570.4,148.7L570.2,150.2L568.5,150.3L566.8,150.1L565.5,150.5L563.6,149.6L564.9,147.2L566.0,146.5L567.5,147.1L568.6,147.2L569.5,147.9ZM562.1,147.6L562.0,148.7L562.2,150.3L562.0,151.3L560.3,151.3L557.8,150.7L556.2,150.5L555.0,149.2L552.2,148.9L549.5,147.5L547.5,146.2L545.5,145.3L546.3,142.9L547.6,141.8L548.5,141.2L550.1,142.0L552.2,143.6L553.4,144.0L554.1,145.2L555.7,145.7L557.4,146.8L559.7,147.4L562.1,147.6ZM540.9,128.4L538.9,130.6L536.6,130.9L533.4,130.3L532.4,131.4L533.2,133.6L533.9,135.3L535.5,136.5L533.8,138.0L533.8,139.8L531.8,142.3L530.5,144.9L528.3,147.5L525.9,147.3L523.7,149.9L525.0,151.1L525.2,153.0L526.4,154.3L526.8,156.4L522.3,156.4L520.9,158.1L519.4,157.5L518.8,155.7L517.2,153.8L513.4,154.2L510.0,154.3L507.1,154.6L507.9,151.7L510.9,150.4L510.7,149.3L509.7,148.8L509.6,146.6L507.7,145.5L506.8,144.0L505.8,142.7L509.3,144.0L511.3,143.6L512.6,143.9L514.4,143.6L517.1,142.5L517.2,140.4L518.3,139.0L519.9,139.0L521.7,137.9L522.5,138.2L523.3,137.5L523.1,136.0L524.0,134.4L525.3,133.8L524.5,132.2L526.5,132.2L527.1,131.3L527.0,130.4L528.0,129.3L527.8,128.0L527.3,127.0L528.5,125.9L530.7,125.4L533.1,125.1L534.1,124.6L535.3,124.3L536.9,125.5L537.5,127.4L540.9,128.4ZM517.5,123.7L518.6,123.8L520.2,124.3L522.3,123.8L523.0,124.3L523.7,123.1L524.9,123.2L525.4,121.8L526.3,120.9L527.5,121.5L527.2,122.3L527.7,124.5L528.5,125.3L529.2,124.8L530.1,124.5L531.4,123.4L532.8,123.6L535.0,123.6L535.3,124.3L534.1,124.6L533.1,125.1L530.7,125.4L528.5,125.9L527.3,127.0L527.8,128.0L528.0,129.3L527.0,130.4L527.1,131.3L526.5,132.2L524.5,132.2L525.3,133.8L524.0,134.4L523.1,136.0L523.3,137.5L522.5,138.2L521.7,137.9L520.1,138.3L518.3,139.0L517.2,140.4L517.1,142.5L514.4,143.6L513.0,143.4L511.3,143.6L509.3,144.0L505.8,142.7L507.7,140.4L507.5,138.8L505.9,138.4L505.8,136.8L505.1,134.8L506.0,133.4L505.1,133.0L505.7,131.2L506.5,128.1L508.6,129.0L510.2,128.7L510.6,127.5L512.2,127.2L513.4,126.4L513.8,124.4L515.5,123.9L515.9,123.0L516.8,123.7L517.5,123.7ZM520.2,124.3L521.3,121.7L520.9,119.9L519.4,119.3L519.9,118.2L521.6,118.3L522.6,116.9L523.3,115.3L526.0,114.7L525.6,115.9L526.8,116.5L526.0,117.3L523.8,116.9L523.6,118.3L525.8,118.1L528.4,118.9L532.3,118.5L532.8,120.9L533.5,120.6L534.7,121.2L534.6,122.2L535.0,123.6L532.8,123.6L531.4,123.4L530.1,124.5L529.2,124.8L528.5,125.3L527.7,124.5L527.9,122.4L527.5,121.5L526.3,120.9L525.4,121.8L525.2,122.8L523.7,123.1L523.0,124.3L522.3,123.8L520.8,124.6ZM526.7,111.4L527.1,110.3L528.5,110.0L531.9,110.8L532.2,109.3L533.4,108.8L536.3,109.9L537.1,109.6L540.5,109.7L543.6,109.9L544.6,110.8L545.9,111.2L542.3,113.1L541.6,114.1L538.9,114.4L538.2,116.0L536.0,115.7L534.5,116.2L532.6,117.4L532.3,118.5L528.4,118.9L525.8,118.1L523.6,118.3L523.8,116.9L526.0,117.3L526.8,116.5L528.3,116.7L531.0,114.9L528.5,113.6L527.1,114.2L525.5,113.3L527.3,111.7ZM488.5,112.6L489.4,111.8L491.8,111.3L493.2,112.0L494.6,113.9L495.7,113.8L498.0,113.8L497.7,112.5L499.4,111.7L501.2,110.2L503.9,111.5L504.2,113.5L505.0,114.0L507.2,113.9L508.9,117.0L511.3,118.7L512.6,119.9L514.8,121.1L517.5,122.2L517.5,123.7L516.8,123.7L515.9,123.0L515.5,123.9L513.8,124.4L513.4,126.4L512.2,127.2L510.6,127.5L510.2,128.7L508.6,129.0L506.5,128.1L506.3,125.9L504.8,125.8L502.4,123.6L500.8,123.3L498.5,122.1L497.0,121.8L496.1,122.3L494.7,122.2L493.3,123.7L491.4,124.2L491.1,122.4L491.4,119.8L489.7,118.9L490.3,117.2L488.9,117.0L489.4,114.9L491.3,115.5L493.1,114.7L491.6,113.2L491.0,111.8L489.4,112.4L489.1,114.3L488.5,112.6ZM480.4,142.4L479.2,141.1L479.2,139.8L478.9,138.0L477.8,136.0L475.3,134.7L473.9,132.3L474.3,130.3L475.4,129.4L475.2,128.0L473.9,127.2L472.5,124.2L471.4,122.2L471.8,121.4L471.2,118.6L472.6,117.8L472.9,118.8L473.9,119.9L475.4,120.3L476.1,120.2L478.5,118.4L479.3,118.2L479.9,118.9L479.2,120.1L480.5,121.5L481.7,123.2L483.6,123.7L485.1,125.0L488.0,125.4L491.2,124.7L493.3,123.7L494.7,122.2L496.1,122.3L497.0,121.8L498.5,122.1L500.8,123.3L502.4,123.6L504.8,125.8L506.3,125.9L506.5,128.1L505.7,131.2L505.1,133.0L506.0,133.4L505.1,134.8L505.8,136.8L505.9,138.4L507.5,138.8L507.7,140.4L505.8,142.7L506.8,144.0L507.7,145.5L509.6,146.6L509.7,148.8L510.7,149.3L510.9,150.4L507.9,151.7L507.1,154.6L503.2,153.9L500.9,153.3L498.6,153.0L497.7,149.9L496.8,149.4L495.2,149.9L493.1,151.1L490.6,150.3L488.5,148.3L486.5,147.6L485.1,145.2L483.6,141.9L482.5,142.3L481.1,141.5L480.4,142.4ZM453.8,135.4L454.0,134.0L454.5,132.6L455.7,131.7L455.3,130.7L454.4,130.6L454.2,128.7L454.7,127.6L455.8,126.5L455.9,125.1L456.6,125.6L458.9,124.9L460.0,125.4L461.7,125.4L464.1,124.4L465.2,124.5L467.5,124.1L466.5,125.6L465.3,126.3L465.5,128.1L464.7,131.1L460.2,133.8L456.1,136.4L453.8,135.4ZM476.1,120.2L475.4,120.3L474.5,118.8L473.6,118.4L472.6,117.8L471.8,117.1L470.2,116.5L470.4,115.3L470.1,114.4L472.9,114.0L474.2,115.1L474.8,116.6L474.3,117.4L475.1,118.0L476.1,118.5L476.1,120.2ZM402.8,69.7L403.7,68.3L405.4,66.5L406.1,63.6L404.8,62.3L404.7,59.0L406.0,56.6L408.0,56.6L408.8,55.7L408.0,54.8L411.2,51.3L413.3,48.5L414.7,46.7L416.6,46.7L417.2,45.3L421.1,45.7L421.4,44.0L422.7,43.9L425.4,45.2L428.6,46.9L428.7,50.7L429.4,51.7L425.8,52.4L423.8,54.2L424.2,55.7L420.9,57.8L416.9,59.9L415.4,63.5L416.9,65.2L418.8,66.6L416.9,69.5L414.8,70.0L414.0,74.3L412.8,76.6L410.3,76.4L409.1,78.4L406.8,78.5L406.1,76.1L404.4,73.3L402.8,69.7ZM438.2,76.5L440.4,77.1L441.8,77.4L443.8,78.0L444.0,79.2L443.6,79.9L444.9,81.5L445.7,82.0L447.0,82.9L446.8,84.1L445.1,84.0L445.2,85.1L445.7,86.7L443.9,86.8L443.1,88.7L442.3,88.4L440.5,88.5L439.1,88.4L438.4,88.0L436.7,88.0L434.4,87.4L432.3,87.2L430.7,87.2L429.6,87.9L428.6,88.0L428.6,86.9L427.9,85.7L429.2,85.2L429.2,84.2L428.6,83.2L428.5,82.1L430.5,82.2L432.8,81.2L433.3,79.8L434.9,79.0L434.8,77.9L436.0,77.4L438.2,76.5ZM445.7,86.7L446.5,86.8L447.6,86.3L449.8,86.1L451.1,87.5L450.7,88.8L452.4,88.9L453.1,90.0L455.7,91.4L457.3,91.0L458.6,92.2L459.8,92.2L462.8,93.0L462.8,93.7L462.0,95.0L462.5,96.4L462.1,97.3L460.1,97.4L459.1,98.1L459.0,99.3L457.3,99.5L456.0,100.3L454.0,100.4L452.3,101.3L452.4,102.7L451.1,102.0L449.6,101.5L448.8,101.8L445.6,101.2L445.5,100.3L443.5,100.6L442.8,101.9L441.2,103.8L440.2,103.4L439.3,103.8L438.3,103.3L439.2,102.2L439.8,101.4L440.1,100.7L441.5,101.1L441.8,100.3L440.8,98.6L440.0,98.2L440.2,97.4L439.3,96.7L438.4,96.6L436.9,95.8L435.5,96.1L434.1,96.4L432.1,97.3L431.4,97.7L430.4,97.0L429.1,97.0L427.8,96.8L426.9,97.3L426.8,96.6L425.6,95.9L426.1,94.9L427.1,94.4L426.5,93.3L428.4,91.2L429.4,90.9L429.7,90.2L428.6,88.0L429.6,87.9L430.7,87.2L432.3,87.2L434.4,87.4L436.7,88.0L438.4,88.0L439.1,88.4L439.9,87.9L442.3,88.4L443.1,88.7L443.3,87.4L445.7,86.7ZM428.5,82.1L428.6,83.2L429.2,84.2L429.2,85.2L427.9,85.7L428.6,86.9L428.6,88.0L429.7,90.2L429.4,90.9L428.4,91.2L426.5,93.3L427.1,94.4L424.7,93.3L423.2,93.7L422.2,93.4L421.0,93.9L419.9,93.0L419.1,93.4L418.0,92.0L416.5,91.8L416.3,91.1L414.9,90.8L413.4,90.9L413.6,90.2L412.0,90.0L411.0,89.2L410.2,87.6L410.4,86.7L409.8,85.4L409.1,84.5L409.7,83.8L409.2,82.5L410.6,81.8L413.8,80.6L416.4,79.8L418.5,80.2L420.6,80.8L423.2,81.1L427.0,81.1L428.0,81.4ZM415.1,96.7L414.9,97.7L413.8,97.7L413.5,99.9L411.3,100.4L410.2,100.9L408.5,100.7L405.6,100.1L405.1,99.2L403.1,99.7L401.6,99.8L400.5,99.7L399.6,99.3L399.9,98.6L401.5,98.8L401.8,98.1L403.6,98.2L405.1,97.7L406.1,97.8L406.9,97.9L406.6,96.3L407.4,96.0L408.1,94.8L409.6,95.6L410.8,94.6L413.1,95.2L414.1,95.0L415.1,95.5L415.1,96.7ZM425.6,95.9L426.8,96.6L426.9,97.3L425.7,97.8L424.7,99.5L423.4,101.2L421.8,101.7L420.5,101.6L418.9,102.3L418.1,102.6L416.4,102.1L414.9,101.1L413.8,99.9L414.2,98.3L415.1,96.7L416.1,97.3L416.9,97.6L418.6,97.3L419.6,96.7L420.6,96.3L421.8,96.2L423.0,95.4L425.2,96.2ZM435.0,96.4L436.9,95.8L438.4,96.6L439.3,96.7L440.2,97.4L440.0,98.2L440.8,98.6L441.1,99.7L441.7,100.7L440.3,101.1L439.2,102.2L438.9,103.0L438.0,102.2L438.2,101.1L438.1,100.0L436.9,98.5L436.3,97.4L435.6,96.7ZM438.3,103.3L439.3,103.8L440.2,103.4L441.2,103.8L441.2,104.5L440.2,105.0L439.0,107.8L437.8,107.5L436.3,106.6L433.9,107.2L432.8,107.8L429.8,107.7L428.2,107.3L427.4,107.5L426.8,106.5L426.9,105.6L425.8,105.9L424.6,105.1L424.4,104.1L423.1,103.5L422.9,102.7L421.8,101.7L423.4,101.2L424.7,99.5L425.7,97.8L426.9,97.3L427.8,96.8L429.1,97.0L430.4,97.0L431.4,97.7L432.1,97.3L433.6,97.0L435.0,96.4L436.3,97.4L436.9,98.5L438.1,100.0L438.2,101.1L438.0,102.2L438.3,103.3ZM434.8,77.9L434.9,79.0L433.3,79.8L432.8,81.2L430.5,82.2L428.5,82.1L427.0,81.1L427.0,79.8L426.1,79.4L424.0,78.9L423.5,76.8L425.9,76.0L429.3,76.2L431.4,75.9L432.8,76.6L434.8,77.9ZM436.4,73.2L437.4,73.8L437.6,75.0L438.2,76.5L436.0,77.4L434.8,77.9L432.8,76.6L431.7,76.5L429.3,76.2L425.9,76.0L423.5,76.8L423.6,74.9L424.6,73.3L426.5,72.5L428.2,74.4L429.9,74.3L430.2,72.4L432.0,71.9L432.9,72.2L434.7,73.2L436.4,73.2ZM437.8,68.1L436.7,70.0L437.3,72.4L436.4,73.2L434.7,73.2L432.9,72.2L432.0,71.9L430.2,72.4L430.5,70.9L429.7,71.2L428.4,70.3L428.2,68.9L430.8,68.2L433.5,67.8L435.7,68.2L437.8,68.1ZM409.2,82.5L409.7,83.8L409.1,84.5L409.8,85.4L410.4,86.7L410.2,87.6L411.0,89.2L410.1,89.5L409.0,89.6L407.6,90.1L406.8,90.8L405.3,91.3L405.7,92.1L405.9,93.1L406.9,93.7L408.1,94.8L407.4,96.0L406.6,96.3L406.9,97.9L406.1,97.8L405.1,97.7L403.6,98.2L401.8,98.1L401.5,98.8L400.4,98.1L397.6,97.4L395.4,98.0L395.7,96.2L396.7,94.4L393.8,94.0L392.8,93.3L392.9,92.2L392.7,89.9L392.4,87.3L393.6,87.3L394.1,86.4L394.7,84.1L394.3,83.2L396.4,82.5L398.2,81.9L397.7,80.9L397.6,79.5L399.2,79.8L400.5,79.4L400.5,80.4L402.6,81.0L402.6,81.9L404.7,81.4L405.9,80.7L408.2,81.7L409.2,82.5ZM426.8,106.5L427.4,107.5L428.2,107.3L429.8,107.7L432.8,107.8L433.9,107.2L436.3,106.6L437.8,107.5L439.0,107.8L437.9,108.8L437.2,110.6L437.9,112.1L436.1,111.7L434.0,112.5L434.0,113.8L432.1,114.0L430.6,113.1L429.0,113.8L427.4,113.8L427.3,112.1L426.3,111.3L426.4,110.6L426.7,109.8L427.5,109.0L426.5,108.0L426.3,107.0ZM434.3,128.9L434.1,129.7L431.1,129.9L428.6,129.0L429.0,127.9L430.1,128.8L431.7,128.6L433.3,128.8L434.3,128.9ZM427.4,113.8L429.0,113.8L430.6,113.1L432.1,114.0L434.0,113.8L434.0,112.5L435.0,113.2L434.3,114.8L432.6,115.0L431.5,114.7L429.0,115.4L430.4,116.8L429.4,117.2L428.2,117.2L427.2,115.9L427.2,118.0L428.3,119.2L427.5,119.7L428.6,120.9L429.7,121.6L429.7,123.0L427.8,122.3L428.4,123.6L427.1,123.9L427.9,126.1L426.5,126.1L424.8,125.0L424.0,123.0L423.6,121.4L422.8,120.2L421.8,118.8L421.6,118.1L422.6,116.8L422.7,116.0L423.4,115.0L424.8,114.8L425.6,114.2L426.7,114.3ZM472.5,124.2L471.5,124.7L470.8,124.0L468.4,123.7L467.5,124.1L465.2,124.5L464.1,124.4L461.7,125.4L460.0,125.4L458.9,124.9L456.6,125.6L455.9,125.1L455.8,126.5L454.7,127.6L454.0,126.5L454.7,125.5L453.5,125.8L451.7,125.2L450.3,126.6L447.2,126.9L445.5,125.6L443.3,125.5L442.8,126.5L441.4,126.8L439.4,125.5L437.1,125.5L435.9,123.0L434.4,121.6L435.4,119.7L434.1,118.5L436.4,116.1L439.6,116.0L440.4,114.0L444.4,114.4L446.9,112.8L449.3,112.0L452.7,112.0L456.3,113.8L459.3,114.7L461.7,114.3L463.4,114.6L465.9,113.3L468.1,113.1L470.1,114.4L470.4,115.3L470.2,116.5L471.8,117.1L472.6,117.8L471.2,118.6L471.8,121.4L471.4,122.2L472.5,124.2ZM434.0,112.5L436.1,111.7L437.9,112.1L438.1,113.0L439.9,113.8L439.5,114.5L437.1,114.6L436.2,115.4L434.5,116.7L433.8,115.6L434.3,114.8L435.0,113.2L434.0,112.5ZM423.4,115.0L423.4,115.7L422.6,116.8L421.6,118.1L421.3,117.3L420.1,116.5L419.9,115.3L420.1,113.6L420.4,112.8L419.9,111.6L420.8,110.4L421.9,111.3L422.6,112.4L422.3,113.3L422.6,114.4L423.4,115.0ZM414.2,100.8L416.4,102.1L418.1,102.6L418.9,102.3L419.4,103.2L420.1,103.9L419.3,104.9L418.3,104.3L416.9,104.4L415.1,104.0L414.2,104.0L413.0,104.0L412.5,105.0L413.6,106.2L414.0,107.0L415.0,107.9L416.5,109.5L418.4,110.5L416.2,110.0L415.0,109.0L413.1,108.3L411.4,106.4L410.8,105.2L410.8,104.3L409.5,104.0L408.8,105.0L408.2,104.2L408.3,103.3L409.8,103.4L410.9,103.4L411.7,103.4L411.7,102.7L412.6,101.4L414.2,100.8ZM399.8,98.2L399.6,99.3L400.5,99.7L401.6,99.8L401.4,100.8L400.5,101.2L399.0,100.9L398.5,101.9L397.5,102.0L396.0,102.5L395.0,102.6L394.1,102.1L393.4,100.9L392.4,101.3L392.5,100.2L394.0,98.8L394.9,98.4L397.2,98.0L399.8,98.2ZM392.5,91.7L392.8,93.3L391.7,93.2L392.0,91.7ZM392.7,89.9L392.5,91.7L391.7,93.2L389.9,92.0L388.9,92.2L387.4,91.0L386.5,90.0L385.5,90.0L385.2,89.1L386.8,88.6L388.4,88.8L390.3,88.3L391.6,89.4L392.7,89.9ZM394.3,83.2L394.7,84.1L394.1,86.4L393.6,87.3L392.4,87.3L392.7,89.9L391.6,89.4L390.3,88.3L388.4,88.8L386.8,88.6L387.9,87.9L389.7,84.2L392.6,83.1L394.3,83.2ZM361.3,112.4L362.1,111.7L362.9,111.4L363.4,112.6L364.7,112.6L366.2,112.4L366.8,113.6L365.8,114.3L365.8,116.3L365.4,117.8L364.5,118.0L365.3,119.6L364.8,121.2L365.5,122.0L364.4,123.6L364.6,124.4L363.8,125.1L362.7,124.7L361.6,125.0L361.9,123.0L361.7,121.5L360.8,121.2L360.3,120.3L360.5,118.6L361.3,117.7L361.4,116.7L361.9,115.2L361.8,114.1L361.4,113.2L361.3,112.4ZM364.6,124.4L364.4,123.6L365.2,122.6L364.8,121.2L365.3,119.6L364.5,118.0L365.4,117.8L365.5,116.6L365.8,114.3L366.8,113.6L366.2,112.4L365.0,112.3L363.4,112.6L362.9,111.4L362.1,111.7L361.3,112.4L361.4,110.6L360.6,109.5L363.5,107.7L366.0,108.1L368.8,108.1L371.0,108.6L372.7,108.4L376.1,108.5L376.9,109.5L380.7,110.6L383.8,111.2L386.2,110.9L386.3,112.4L384.3,114.0L381.7,114.6L381.5,115.4L380.2,116.8L379.4,118.8L380.2,120.3L379.0,121.4L378.6,123.0L377.0,123.5L375.6,125.5L372.9,125.5L371.0,125.5L369.7,126.4L368.9,127.3L367.9,127.1L367.1,126.2L366.5,124.8L364.6,124.4ZM367.2,82.2L367.5,84.0L366.0,86.3L362.3,87.8L359.4,87.4L361.1,84.8L360.0,82.2L362.8,80.2L364.3,79.1L364.8,80.4L364.3,81.8L365.6,81.7L367.2,82.2ZM722.6,270.7L724.3,272.2L725.4,273.4L724.6,274.0L723.5,273.3L722.0,272.2L720.6,270.9L719.3,269.1L719.0,268.2L719.9,268.3L721.0,269.1L721.9,270.0L722.6,270.7ZM715.0,244.0L715.6,244.9L714.2,244.9L713.4,243.3L714.6,243.9ZM714.1,241.8L712.3,240.1L711.9,238.6L712.6,238.6L713.3,240.6L714.1,241.8ZM712.4,242.5L711.6,242.6L710.4,242.3L710.1,240.9L711.4,241.3L712.1,241.8ZM709.9,237.9L710.5,239.2L708.9,238.1L707.7,237.2L707.0,236.3L708.2,236.7L709.9,237.9ZM704.8,235.3L705.6,236.2L704.3,235.7L703.4,234.7L704.8,235.3ZM745.6,318.4L744.8,319.8L743.8,321.5L742.2,322.5L740.9,321.5L742.1,319.4L741.5,318.0L739.2,317.0L739.3,316.1L740.8,315.2L741.1,313.3L741.0,311.7L740.2,310.0L739.3,308.5L737.6,306.3L736.8,304.5L737.6,304.3L738.7,305.7L740.3,306.4L740.9,308.6L742.4,311.2L742.4,309.5L743.3,310.2L743.6,312.1L745.3,312.9L746.7,313.1L747.9,312.2L748.9,312.5L748.4,314.7L747.8,316.2L746.2,316.1L745.7,316.9L745.9,318.0ZM730.6,327.2L732.4,325.9L733.7,324.6L734.6,322.7L735.4,322.1L735.7,320.7L737.1,319.5L737.6,320.6L738.0,321.6L739.5,320.6L740.1,321.6L740.1,322.7L739.3,323.9L738.0,325.7L736.9,326.7L737.7,327.9L736.1,328.0L734.3,328.9L733.8,330.6L732.6,333.1L731.0,334.2L730.0,335.0L728.1,334.9L726.7,334.1L724.5,333.9L724.1,333.0L725.2,331.1L727.8,328.6L729.2,328.2L730.6,327.2ZM685.2,320.3L686.5,320.5L686.6,323.4L685.9,324.3L685.7,326.3L685.0,325.6L683.5,327.4L681.8,327.2L680.6,325.0L680.3,323.4L679.1,321.2L679.1,320.0L680.5,320.2L682.5,321.1L683.6,320.8L685.2,320.3ZM640.7,298.7L638.5,300.0L636.7,300.6L636.3,301.9L635.6,302.9L633.8,303.0L632.5,303.2L630.7,302.7L629.2,303.0L627.8,303.1L626.6,304.5L624.9,305.1L623.9,305.8L622.4,305.7L621.0,305.7L618.8,304.1L617.7,303.7L617.8,302.2L618.8,301.9L619.1,300.4L619.3,298.7L619.1,297.2L618.0,294.6L617.7,293.2L617.8,291.8L616.9,290.1L616.9,289.4L616.0,288.4L615.7,286.4L614.5,284.4L614.2,283.4L615.1,284.4L614.4,282.1L615.5,282.8L616.1,283.8L616.0,282.5L615.0,280.5L614.8,279.7L614.6,277.5L615.3,275.7L615.1,274.2L615.9,272.4L616.1,274.3L616.9,272.6L618.6,271.7L619.6,270.7L621.2,269.7L622.1,269.5L624.3,268.9L625.6,268.6L626.5,267.9L627.6,267.9L629.8,267.2L630.9,266.1L631.4,264.7L632.6,263.4L632.7,262.4L632.8,261.1L634.2,258.9L635.1,261.1L636.0,260.6L635.2,259.4L635.9,258.2L636.8,258.7L637.1,256.8L638.2,255.6L638.7,254.6L639.7,254.2L640.7,253.8L640.7,253.1L641.6,252.8L642.6,252.4L644.1,253.6L645.3,255.1L646.6,255.1L647.9,255.3L647.4,253.9L648.4,251.9L649.4,251.3L649.0,250.6L649.9,249.2L651.2,248.3L652.3,248.6L654.0,248.1L654.0,246.9L652.4,246.0L653.5,245.7L654.9,246.3L656.0,247.3L657.7,248.0L659.6,248.5L660.8,247.8L661.6,248.0L663.0,248.7L662.5,250.1L661.7,251.1L661.0,251.2L661.2,252.2L660.6,253.4L659.9,254.7L660.0,255.4L661.7,256.8L663.3,257.6L664.3,258.5L665.8,259.9L667.5,260.6L667.8,261.4L669.8,262.2L671.1,261.4L671.6,260.0L672.0,258.9L672.2,257.5L672.9,255.5L672.6,254.3L672.7,253.6L672.5,252.1L672.7,250.2L672.8,248.9L673.3,247.5L673.7,246.2L674.5,244.5L675.1,245.7L675.3,247.3L675.9,248.7L676.6,250.0L676.8,251.4L676.7,252.3L677.4,254.3L678.8,253.3L679.5,254.4L680.4,255.4L680.2,256.5L680.7,258.6L681.0,259.9L682.1,262.3L681.9,263.6L682.5,265.4L684.8,266.7L686.2,267.9L687.6,269.0L688.5,271.1L689.3,273.9L690.2,273.3L691.0,274.4L691.9,276.7L693.3,278.2L694.3,279.2L695.9,281.2L696.5,283.2L696.5,284.7L696.4,286.2L697.4,288.4L697.3,290.6L696.9,291.8L696.3,294.0L696.4,295.4L696.0,297.2L695.1,299.5L693.5,300.8L692.8,302.7L692.1,304.0L691.5,306.1L690.7,307.4L690.2,309.3L689.9,311.0L690.0,311.8L688.8,312.7L686.5,312.7L684.6,313.8L683.6,314.8L682.4,315.8L680.7,314.7L679.4,314.3L679.7,313.0L678.6,313.4L676.8,315.3L675.0,314.6L673.8,314.2L672.7,314.0L670.7,313.3L669.3,311.7L668.9,309.8L668.5,308.5L667.4,307.5L665.4,307.2L666.1,306.0L665.6,304.1L664.6,305.9L662.8,306.3L663.9,304.9L664.2,303.5L665.0,302.3L664.8,300.4L663.1,302.5L661.8,303.4L661.0,305.4L659.4,304.4L659.5,303.0L658.2,301.2L657.1,300.3L654.8,298.2L653.4,298.1L651.4,296.9L647.7,297.1L645.0,298.0L642.7,298.9L640.7,298.7ZM549.0,198.8L548.7,201.4L547.9,202.1L546.1,202.7L545.1,200.7L544.7,197.1L545.6,193.0L547.1,194.4L548.0,196.2L549.0,198.8ZM606.2,171.9L604.6,171.2L604.5,169.0L605.5,167.9L607.8,167.1L609.0,167.2L609.4,168.2L608.5,169.3L608.0,170.7L606.2,171.9ZM545.9,111.2L545.7,109.8L547.1,109.1L545.3,104.7L549.4,103.7L550.4,103.2L551.9,98.7L556.0,99.5L557.2,98.4L557.3,95.9L559.0,95.6L560.5,93.9L561.4,93.7L561.9,95.5L563.6,96.8L566.6,97.8L568.0,99.8L567.2,102.7L568.0,103.8L570.4,104.3L573.2,104.6L575.7,106.2L577.0,106.5L577.9,108.8L579.1,110.3L581.4,110.2L585.7,110.8L588.4,110.4L590.5,110.8L593.5,112.3L596.0,112.3L596.9,113.1L599.3,111.7L602.7,110.9L605.8,110.8L608.2,109.9L609.7,108.6L611.1,107.7L610.8,106.9L610.1,105.9L611.2,104.3L612.4,104.5L614.5,105.0L616.6,103.7L619.7,102.7L621.2,101.1L622.7,100.3L625.7,100.0L627.3,100.3L627.5,99.4L625.7,97.6L624.0,96.8L622.4,97.8L620.4,97.4L619.2,97.7L618.7,96.7L620.1,94.1L621.1,92.3L623.6,93.2L626.5,91.6L626.5,90.5L628.4,87.8L629.5,87.0L629.5,85.6L628.4,85.0L630.1,83.8L632.6,83.3L635.4,83.3L638.5,84.0L640.3,84.9L641.6,87.5L642.3,88.6L643.1,90.1L643.8,92.6L647.4,93.4L649.9,95.2L650.7,97.5L653.9,97.5L655.6,96.5L659.1,95.8L658.0,98.1L657.2,99.0L656.5,101.7L655.1,104.2L652.6,103.7L650.8,104.6L651.3,106.8L651.0,109.7L650.0,109.8L650.0,111.1L648.7,109.6L647.8,111.0L644.6,112.1L645.0,113.4L643.2,113.3L642.2,112.5L640.8,114.3L638.5,115.7L636.8,117.3L633.9,118.0L632.4,119.2L630.2,119.9L631.3,118.7L630.8,117.7L632.5,116.1L631.4,114.7L629.6,115.6L627.3,117.4L626.0,119.0L624.0,119.1L622.9,120.3L624.0,122.0L625.7,122.4L625.7,123.5L627.4,124.3L629.7,122.5L631.5,123.4L632.9,123.5L633.2,124.8L630.3,125.5L629.3,126.9L627.3,128.2L626.2,129.9L628.5,131.3L629.3,133.8L630.5,136.1L631.9,138.0L631.9,139.9L630.6,140.6L631.1,141.9L632.3,142.7L632.0,144.7L631.5,146.7L630.3,146.9L628.8,149.7L627.1,153.0L625.2,156.0L622.4,158.3L619.5,160.4L617.2,160.7L615.9,161.8L615.2,161.0L614.0,162.2L611.1,163.5L609.0,163.9L608.3,166.5L607.1,166.7L606.6,164.9L607.1,163.9L604.3,163.1L603.3,163.5L601.2,162.8L600.2,161.8L600.6,160.4L598.7,159.9L597.7,159.0L595.9,160.3L593.9,160.6L592.3,160.6L591.2,161.2L590.1,161.6L590.4,164.4L589.3,164.4L589.0,162.7L587.5,163.5L586.6,163.0L585.1,162.1L585.7,160.0L584.4,159.5L583.9,157.2L581.7,157.6L582.0,154.6L583.9,152.5L584.0,150.4L583.9,148.5L583.0,147.9L582.4,146.4L581.1,146.6L578.9,146.3L579.6,145.2L578.6,143.6L577.2,144.7L575.4,144.1L573.1,145.7L571.2,147.5L569.5,147.9L568.6,147.2L567.5,147.1L566.0,146.5L564.9,147.2L563.6,149.0L563.4,147.1L562.1,147.6L559.7,147.4L557.4,146.8L555.7,145.7L554.1,145.2L553.4,144.0L552.2,143.6L550.1,142.0L548.5,141.2L547.6,141.8L544.8,140.0L542.7,138.4L542.1,135.7L543.6,136.0L543.7,134.7L542.9,133.4L543.1,131.4L540.9,128.4L537.5,127.4L536.9,125.5L535.3,124.3L535.0,123.6L534.6,122.2L534.7,121.2L533.5,120.6L532.8,120.9L532.3,118.5L532.6,117.4L534.5,116.2L536.0,115.7L538.2,116.0L538.9,114.4L541.6,114.1L542.3,113.1L545.6,111.8ZM631.7,156.4L630.4,160.4L629.5,162.4L628.5,160.3L628.2,158.5L629.4,156.0L631.1,154.1L632.0,154.8L631.7,156.4ZM401.6,99.8L402.8,100.1L405.1,99.2L405.6,100.1L408.5,100.7L408.3,102.0L408.8,103.1L407.2,102.7L405.5,103.6L405.6,104.8L405.3,105.5L406.0,106.8L408.0,108.1L409.0,110.2L411.3,112.2L412.9,112.2L412.8,113.2L414.7,114.2L416.2,114.9L418.0,116.2L417.8,117.6L416.7,116.4L414.9,116.0L414.0,117.6L415.5,118.6L415.2,119.9L414.4,120.0L413.3,122.2L412.4,122.4L412.4,121.6L412.8,120.3L412.5,118.3L411.9,117.0L411.0,116.7L410.4,115.6L409.1,115.1L408.2,114.1L406.6,114.0L405.0,112.8L403.1,111.2L401.7,109.7L401.1,107.3L400.1,107.0L398.4,106.1L397.4,106.5L396.2,107.6L395.4,107.8L395.6,106.7L394.5,106.4L393.9,104.5L394.7,103.7L394.1,102.8L394.1,102.1L395.0,102.6L396.0,102.5L397.2,101.6L398.5,101.9L399.0,100.9L400.5,101.2L401.4,100.8L401.6,99.8ZM410.5,121.8L412.1,121.6L411.3,123.5L411.6,124.3L411.2,125.6L409.6,124.7L408.6,124.4L405.7,123.1L406.0,121.8L408.4,122.1L410.5,121.8ZM398.0,114.9L399.0,114.1L400.3,115.9L400.0,119.2L399.0,119.0L398.2,119.9L397.4,119.2L397.3,116.2L396.9,114.7L398.0,114.9ZM400.5,79.4L399.2,79.8L397.6,79.5L396.8,78.1L396.7,75.5L397.7,74.1L399.5,73.9L400.2,73.2L401.9,72.5L401.8,73.8L401.2,74.6L401.4,75.4L402.6,75.7L402.0,76.7L399.9,78.2L400.5,79.4ZM405.6,76.6L406.2,77.9L405.0,79.9L402.8,78.5L402.5,77.4L405.6,76.6ZM367.2,82.2L365.6,81.7L364.3,81.8L364.8,80.4L364.3,79.1L366.1,79.0L368.3,80.5L367.2,82.2ZM373.6,83.4L373.9,82.0L372.5,80.4L370.0,79.9L369.5,79.2L370.2,78.1L368.5,78.6L368.3,76.2L367.3,74.9L368.0,72.3L369.6,70.3L371.3,70.5L373.8,70.3L371.6,73.0L373.7,72.6L375.9,72.6L375.4,74.7L373.6,77.0L375.7,77.1L377.7,80.3L379.1,80.7L380.4,83.6L381.0,84.6L383.5,85.1L383.2,86.7L382.2,87.4L383.0,88.7L381.1,90.0L378.4,90.0L374.9,90.7L373.9,90.2L372.5,91.4L370.6,91.1L369.2,92.1L368.1,91.6L371.1,88.9L372.9,88.4L369.7,88.0L369.1,87.0L371.3,86.2L370.1,84.8L370.5,83.2L373.6,83.4ZM350.0,50.6L349.5,52.2L351.9,53.9L349.2,55.9L343.2,57.6L341.4,58.0L338.7,57.7L333.0,56.9L335.0,55.8L330.5,54.5L334.2,54.0L334.1,53.3L329.7,52.7L331.1,51.1L334.3,50.7L337.5,52.4L340.6,51.0L343.2,51.8L346.6,50.4L350.0,50.6ZM475.9,112.4L477.9,114.0L478.8,114.2L480.4,112.6L481.5,113.9L482.5,115.7L483.5,115.8L484.1,116.5L482.4,116.7L482.1,118.6L481.7,119.5L481.0,121.3L479.2,120.1L479.9,118.9L479.3,118.2L478.5,118.4L476.1,120.2L476.1,118.5L475.1,118.0L474.3,117.4L474.8,116.6L473.7,115.7L473.4,114.6L473.5,113.6L475.0,114.3L476.1,114.4L475.4,112.8ZM475.4,120.3L473.9,119.9L472.9,118.8L472.6,117.8L473.6,118.4L474.5,118.4L475.4,120.3ZM462.6,108.5L464.6,108.6L467.6,109.0L470.4,110.2L472.0,110.3L474.0,110.8L474.6,111.9L475.9,112.4L476.4,114.1L475.0,114.3L473.5,113.6L470.1,114.4L468.1,113.1L465.9,113.3L466.2,112.2L465.7,110.5L464.5,109.5L463.3,109.2L462.6,108.5ZM629.7,185.7L628.7,183.8L630.4,183.9L631.2,184.8L630.6,187.0L629.7,185.7ZM633.3,192.6L634.1,190.3L635.2,190.2L634.9,191.9L636.4,189.4L636.2,191.8L635.5,192.7L634.8,194.3L632.9,193.3L633.3,192.6ZM641.2,196.5L641.4,198.2L641.5,199.6L640.8,201.9L640.0,199.3L639.1,200.6L639.7,202.5L639.2,203.7L636.7,202.2L636.1,200.4L636.8,199.2L635.5,198.0L634.8,199.0L633.8,198.9L632.3,200.3L632.0,199.6L632.8,197.5L634.1,196.8L635.2,195.8L635.9,197.0L637.5,196.3L637.8,195.2L639.3,195.1L639.2,193.1L640.9,194.3L641.0,195.6L641.2,196.5ZM624.9,194.3L622.2,196.6L623.2,194.9L624.7,193.3L625.9,191.6L627.0,189.1L627.4,191.2L626.0,192.5L624.9,194.3ZM632.8,171.9L632.5,172.9L633.2,174.7L632.7,176.8L631.4,177.6L631.1,179.7L631.6,181.7L632.7,181.9L633.6,181.6L636.2,183.0L636.0,184.4L636.4,186.2L634.8,184.9L634.1,183.6L633.5,184.5L632.2,183.0L630.3,183.4L629.3,182.8L629.4,181.8L629.4,180.6L629.2,181.5L628.1,180.0L627.8,179.0L627.8,176.5L628.6,177.4L628.8,173.4L629.5,171.2L630.7,171.2L632.0,171.9L632.6,171.2L632.8,171.9ZM632.2,189.0L631.9,187.8L633.1,188.6L634.4,188.6L634.4,189.6L633.4,190.7L632.1,191.4L632.1,190.3L632.2,189.0ZM639.4,187.1L640.0,189.9L638.4,189.2L638.4,190.1L638.9,191.6L637.9,192.2L637.8,190.4L636.9,188.8L638.1,189.0L638.1,188.0L636.8,186.1L638.8,186.2L639.4,187.1ZM586.8,201.4L588.9,202.1L589.1,203.4L590.4,203.1L591.1,202.0L592.8,203.8L593.7,205.5L593.8,207.2L593.6,208.3L593.8,209.2L593.9,210.7L594.6,211.4L595.4,213.6L595.4,214.4L593.9,214.6L592.0,212.7L589.5,210.7L589.3,209.5L588.1,207.8L587.8,205.7L587.1,204.3L587.3,202.5L586.8,201.4ZM623.6,207.3L621.8,206.9L619.5,206.9L618.7,209.7L617.9,210.6L616.9,214.1L615.2,214.6L613.2,213.9L612.3,214.1L611.0,215.4L609.7,215.2L608.4,215.7L607.0,214.3L606.6,212.6L608.2,213.5L609.7,213.0L610.2,210.9L611.0,210.4L613.5,209.9L615.0,207.9L616.0,206.3L617.0,207.6L617.4,206.8L618.4,206.8L618.5,205.2L618.6,204.0L620.2,202.2L621.2,200.3L622.1,200.3L623.1,201.5L623.2,202.6L624.6,203.3L626.3,204.1L626.2,205.1L624.8,205.2L625.1,206.4L623.6,207.3ZM618.6,204.0L618.5,205.2L618.4,206.8L617.4,206.8L617.0,207.6L616.0,206.3L616.8,205.4L618.6,204.0ZM408.5,100.7L410.2,100.9L411.3,100.4L413.1,100.3L414.2,100.8L412.6,101.4L412.4,102.4L411.7,103.4L410.9,103.4L409.8,103.4L408.3,103.3L408.3,102.0L408.5,100.7ZM439.1,44.0L438.8,45.8L441.9,47.5L440.0,49.4L442.4,52.2L441.1,54.4L442.9,56.3L442.1,57.9L445.1,59.6L444.4,60.9L442.4,62.4L438.0,65.6L434.3,65.8L430.6,66.7L427.3,67.2L426.1,65.8L424.1,65.0L424.5,62.5L423.5,60.3L424.5,58.8L426.4,57.2L431.1,54.5L432.5,54.0L432.3,52.9L429.4,51.7L428.7,50.7L428.6,46.9L425.4,45.2L422.7,43.9L423.9,43.3L426.2,44.6L428.9,44.5L431.1,45.1L433.1,44.0L434.1,42.1L437.3,41.3L440.0,42.3L439.1,44.0ZM426.6,94.3L425.6,95.9L423.0,95.4L421.8,96.2L420.9,96.5L419.6,96.7L418.8,96.8L416.9,97.6L416.1,97.3L415.1,96.7L414.9,95.8L415.3,94.9L416.3,95.0L417.4,94.4L418.0,93.7L419.0,93.2L419.9,93.0L421.0,93.9L422.2,93.4L423.2,93.7L424.7,93.3L426.6,94.3ZM411.0,89.2L412.0,90.0L413.6,90.2L413.4,90.9L414.6,91.4L416.3,91.1L416.5,91.8L418.0,92.0L419.0,93.2L418.0,93.7L417.4,94.4L416.3,95.0L415.3,94.9L414.1,95.0L413.1,95.2L411.5,94.4L409.6,95.6L408.1,94.8L406.9,93.7L405.9,93.1L405.7,92.1L405.3,91.3L406.8,90.8L407.6,90.1L409.0,89.6L410.1,89.5L411.0,89.2ZM455.3,181.4L455.1,180.4L456.0,176.7L456.2,175.1L456.8,174.3L458.3,173.9L459.4,172.4L460.6,175.3L461.2,177.7L462.3,178.9L465.1,181.3L466.2,182.7L467.4,184.1L468.0,185.0L469.0,185.8L467.5,186.2L466.8,185.3L466.0,183.9L465.1,183.1L464.5,182.2L462.7,181.2L461.3,181.2L459.6,181.2L458.3,180.1L457.7,182.0L455.3,181.4ZM673.2,119.2L671.3,121.7L671.3,124.3L670.6,126.3L670.9,127.6L669.9,129.3L667.2,130.5L663.6,130.7L660.6,133.5L659.3,132.6L659.2,130.7L655.6,131.3L653.1,132.4L650.7,132.5L652.8,134.3L651.4,138.6L650.1,139.7L649.1,138.7L649.6,136.4L648.3,135.7L647.4,134.0L649.4,133.2L650.5,131.6L652.6,130.3L654.1,128.6L658.2,127.8L660.4,128.4L662.6,123.9L663.9,125.1L667.0,122.6L668.2,121.6L669.4,118.5L669.1,115.7L670.0,114.1L672.2,113.6L673.3,117.1L673.2,119.2ZM678.9,107.2L680.3,106.1L680.8,108.9L677.7,109.6L675.9,112.1L672.7,110.4L671.5,113.1L669.2,113.2L669.0,110.7L670.0,108.7L672.2,108.6L672.8,105.1L673.4,103.2L675.8,105.8L677.4,106.6L678.9,107.2ZM653.6,133.5L654.7,132.0L655.9,132.3L656.7,131.3L658.3,131.8L658.5,132.7L657.4,134.2L656.5,133.4L655.4,134.0L654.9,135.5L653.6,134.7L653.6,133.5ZM259.8,268.4L260.4,269.8L260.3,273.2L262.4,273.7L263.3,273.2L264.7,273.9L265.1,274.6L265.3,277.0L265.5,277.9L266.3,278.0L267.8,278.1L267.8,279.5L267.5,281.0L267.1,282.4L266.8,284.6L264.9,286.5L263.3,287.0L260.9,286.6L258.9,285.9L260.9,282.1L260.6,281.0L258.5,280.0L255.9,278.1L254.3,277.7L250.4,273.6L251.3,270.6L251.3,269.3L252.3,267.0L255.9,266.3L257.8,266.4L259.8,267.6L259.8,268.4ZM487.5,169.9L489.1,174.1L489.8,175.8L488.3,176.5L487.9,177.6L487.8,178.5L485.8,179.5L482.5,180.7L480.6,182.5L479.7,182.6L477.9,183.5L476.5,184.0L474.8,184.1L473.8,184.9L473.0,185.8L472.0,185.7L469.9,185.9L469.3,184.4L469.4,183.1L469.0,182.3L468.6,180.5L468.0,179.4L468.3,178.2L468.4,176.6L469.3,175.8L469.1,174.7L469.7,173.5L470.5,174.1L473.5,173.9L475.8,174.4L476.6,174.2L477.1,175.1L478.1,174.6L479.6,172.0L481.5,170.9L487.5,169.9ZM452.2,143.9L454.5,144.3L455.4,143.5L455.9,142.6L457.5,142.2L457.8,141.4L456.5,138.5L460.6,137.2L463.5,137.5L466.6,139.3L472.4,144.3L476.2,144.5L478.1,144.8L478.6,146.0L480.1,145.9L480.9,148.1L481.9,148.6L482.2,149.5L483.7,150.6L483.8,151.6L483.6,152.5L483.8,153.3L484.7,154.8L485.6,155.9L486.6,156.7L487.5,159.9L493.7,161.1L495.0,162.4L493.7,167.4L487.5,169.9L481.5,170.9L479.6,172.0L478.1,174.6L477.1,175.1L476.6,174.2L475.8,174.4L473.8,174.1L471.1,173.9L469.7,173.5L469.1,174.7L469.3,175.8L468.4,176.6L468.1,175.5L467.4,173.7L466.3,172.8L465.2,170.7L464.6,168.7L463.2,167.0L462.3,166.5L460.9,164.2L460.6,162.4L460.7,160.9L459.6,158.1L458.6,157.1L457.5,156.6L456.8,155.2L456.3,153.3L454.9,150.9L453.7,148.9L452.6,147.1L451.6,147.1L451.9,145.8L452.0,144.9L452.2,143.9ZM447.6,129.3L449.6,128.7L451.5,128.0L450.1,129.1L449.3,129.6L448.0,129.5ZM447.6,129.3L448.6,129.2L449.6,129.6L448.2,130.8L447.1,130.4L446.7,129.4L447.6,129.3ZM375.5,129.3L376.3,130.9L376.4,132.4L377.1,135.1L377.3,136.6L374.6,137.0L373.7,137.9L372.5,138.1L372.4,140.0L370.0,141.0L369.2,142.3L367.5,142.9L365.4,143.3L362.1,145.2L362.1,148.1L361.8,149.5L360.5,149.6L358.9,150.1L356.5,150.1L355.8,152.1L354.2,155.4L351.3,158.1L350.6,161.6L349.8,162.7L349.5,163.6L344.9,163.8L344.9,162.7L345.7,162.0L346.4,160.7L346.3,159.8L347.0,158.0L348.1,156.4L349.4,154.6L349.4,153.2L350.2,151.7L351.5,150.8L352.8,148.2L353.9,147.2L355.8,146.9L357.5,145.2L358.5,144.5L360.2,142.4L359.7,139.3L360.5,137.1L360.8,135.8L362.1,134.1L364.2,133.0L365.7,131.9L367.1,129.3L367.7,127.8L369.3,127.8L370.5,128.9L372.5,128.7L374.6,129.2L375.5,129.3ZM456.2,162.4L448.0,162.4L440.0,162.4L431.7,162.4L431.7,153.1L431.7,144.2L431.1,142.1L431.6,140.6L431.3,139.5L432.0,138.3L434.8,138.3L436.7,138.9L438.8,139.7L439.8,140.1L441.3,139.3L442.2,138.6L444.0,138.3L445.5,138.7L446.0,139.9L446.5,139.1L448.2,139.7L449.8,139.8L450.8,139.2L452.0,142.9L451.6,144.5L451.1,146.4L450.6,147.7L449.4,147.4L448.5,146.2L447.0,142.6L447.6,145.5L448.9,148.0L450.5,152.0L451.2,153.3L451.9,154.7L453.8,157.5L453.4,159.6L455.8,161.9ZM431.7,162.4L431.7,167.4L429.3,167.4L429.3,168.5L421.0,163.6L412.8,158.8L410.7,160.2L409.2,161.1L408.1,159.8L404.8,158.7L403.9,157.1L402.3,155.9L401.3,156.4L400.6,155.0L400.5,153.9L399.3,152.1L400.1,151.0L399.9,149.4L400.2,148.1L400.0,146.9L400.4,144.9L400.3,143.7L399.6,141.5L400.6,140.9L400.8,139.8L400.6,138.8L402.0,137.8L402.6,137.0L403.6,136.3L403.7,134.4L406.2,135.2L407.0,135.0L408.8,135.4L411.5,136.6L412.5,138.8L414.3,139.3L417.2,140.3L419.4,141.6L420.5,140.9L421.4,139.8L421.0,137.9L421.6,136.6L423.1,135.4L424.5,135.1L427.3,135.6L428.0,136.7L428.8,136.8L431.5,137.5L432.0,138.3L431.3,139.5L431.6,140.6L431.1,142.1L431.7,144.2L431.7,153.1L431.7,162.4ZM478.8,197.6L472.9,205.1L470.2,205.2L468.4,207.0L467.1,207.0L466.5,207.8L465.1,207.8L464.3,207.0L462.4,208.0L461.8,209.1L460.4,208.9L459.4,208.7L456.2,206.5L454.7,206.5L454.0,205.7L454.0,204.3L452.9,203.8L451.7,201.1L450.8,200.5L450.4,199.5L449.4,198.3L448.1,198.1L448.8,196.7L449.9,196.6L450.2,195.8L450.2,193.6L450.8,191.0L451.8,190.3L452.0,189.2L452.9,187.3L454.1,186.1L455.0,183.6L455.3,181.4L457.7,182.0L458.3,180.1L459.6,181.2L460.8,180.6L462.7,181.2L464.5,182.2L465.1,183.1L466.0,183.9L466.8,185.3L467.5,186.2L466.8,187.3L466.1,188.4L466.3,189.9L467.4,189.9L468.4,190.2L468.0,191.1L468.7,192.5L469.5,193.7L470.3,194.6L477.0,197.6L478.8,197.6ZM467.5,186.2L468.4,186.4L469.5,186.5L469.5,187.6L468.3,188.2L469.2,188.9L468.4,190.2L467.4,189.9L466.3,189.9L466.3,189.1L466.8,187.3L467.5,186.2ZM481.2,189.0L481.1,190.1L481.1,192.6L481.1,193.9L480.2,195.5L478.8,197.6L477.0,197.6L470.3,194.6L469.5,193.7L468.7,192.5L468.0,191.1L468.4,190.2L469.2,188.9L470.2,190.4L471.2,191.4L472.2,191.4L474.2,190.8L476.4,190.5L478.2,189.7L479.2,189.5L480.0,189.1L481.2,189.0ZM450.1,220.1L445.9,220.3L443.6,220.2L442.9,220.5L441.6,221.3L441.1,219.2L441.6,218.2L441.7,216.2L442.2,215.0L443.0,213.7L443.8,213.0L444.4,212.1L443.6,211.8L443.7,208.9L444.6,208.2L445.9,208.7L447.6,208.2L449.0,208.2L450.3,207.0L451.3,208.7L451.5,210.0L452.4,212.9L451.7,214.7L450.6,216.4L450.0,217.4L450.1,220.1ZM442.9,220.5L443.7,222.0L443.6,223.4L441.9,223.6L441.2,225.0L440.0,224.8L440.2,223.5L440.5,221.8L441.1,221.1L442.9,220.5ZM418.4,110.5L416.5,109.5L415.7,108.4L414.0,107.0L413.6,106.2L412.5,105.0L413.0,104.0L414.2,104.0L415.1,104.0L416.9,104.4L418.3,104.3L419.3,104.9L419.5,106.0L420.5,107.0L420.2,108.1L419.3,108.5L418.4,110.5ZM426.3,111.3L427.3,112.1L427.4,113.8L425.6,114.2L424.8,114.8L423.4,115.0L422.6,114.4L422.3,113.3L422.6,112.4L424.1,111.6L425.3,111.3L426.3,111.3ZM418.9,102.3L420.5,101.6L421.8,101.7L422.9,102.7L423.1,103.5L424.4,104.1L424.6,105.1L425.8,105.9L426.9,105.6L426.8,106.5L426.5,108.0L427.5,109.0L426.7,109.8L426.4,110.6L426.3,111.3L425.3,111.3L424.5,111.3L425.0,110.4L424.0,109.8L423.0,108.9L422.4,109.9L421.2,109.3L420.3,108.7L420.5,107.0L419.5,106.0L420.0,104.9L420.1,103.9L419.4,103.2L418.9,102.3ZM421.5,110.6L419.9,111.6L420.0,112.4L419.0,111.4L418.1,110.9L418.7,109.1L419.7,108.3L420.6,109.0L422.0,109.8L421.5,110.6ZM422.6,112.4L422.4,111.5L421.5,110.6L422.4,109.9L422.6,109.0L423.7,109.4L424.7,110.4L424.5,111.3L422.9,112.0ZM252.5,190.6L253.7,190.3L254.1,192.3L252.3,192.5L252.6,191.6L252.5,190.6ZM443.7,208.9L441.9,207.2L441.4,206.1L440.3,206.6L439.3,206.5L437.8,206.6L436.6,204.5L436.2,203.7L434.7,202.7L434.2,201.2L433.3,200.1L431.9,198.8L431.9,198.0L430.8,197.0L429.4,196.0L430.7,195.3L431.2,193.0L431.8,191.9L433.3,191.5L434.7,193.7L436.0,193.5L437.5,193.5L439.9,194.1L441.0,193.1L441.2,192.3L442.0,191.8L443.7,193.3L444.8,193.0L445.8,191.2L447.0,189.8L446.8,188.3L446.3,187.6L447.5,187.5L448.6,187.1L448.4,188.9L448.6,190.7L449.7,191.7L449.9,192.6L449.9,193.8L450.2,195.8L449.9,196.6L448.8,196.7L448.1,198.1L449.4,198.3L450.4,199.5L450.8,200.5L451.7,201.1L452.9,203.8L451.5,205.5L450.3,207.0L449.0,208.2L447.6,208.2L445.9,208.7L444.6,208.2L443.7,208.9Z";
+  function proj(lon, lat) {
+    return [((lon + 180.0) / 360.0) * (760.0 - 16.0) + 8.0, ((83.0 - lat) / 140.0) * (370.0 - 18.0) + 9.0];
+  }
+
+  function renderWorldMap() {
+    const box = document.getElementById("worldMapBox");
+    const readout = document.getElementById("mapReadout");
+    const pills = document.getElementById("countryPills");
+    document.getElementById("mapMeta").textContent = `${DATA.countries.length} COUNTRIES & REGIONS · RADIATING FROM CUHK HONG KONG`;
+
+    let grat = "";
+    [-30, 0, 30, 60].forEach(lat => { const [, gy] = proj(0, lat); grat += `<line x1="12" y1="${gy.toFixed(1)}" x2="748" y2="${gy.toFixed(1)}" class="map-grat"/>`; });
+    [-120, -60, 0, 60, 120].forEach(lon => { const [gx] = proj(lon, 0); grat += `<line x1="${gx.toFixed(1)}" y1="10" x2="${gx.toFixed(1)}" y2="358" class="map-grat"/>`; });
+
+    const [hx, hy] = proj(114.2, 22.3);
+    let arcs = "", nodes = "";
+    DATA.countries.forEach(c => {
+      const coord = COUNTRY_COORDS[c.code];
+      if (!coord) return;
+      const [x, y] = proj(coord[0], coord[1]);
+      const isAct = activeCountry === c.code;
+      if (c.code !== "HK") {
+        const mx = (hx + x) * 0.5;
+        const dist = Math.hypot(x - hx, y - hy);
+        const my = Math.min(hy, y) - Math.min(78, dist * 0.22);
+        const d = `M ${hx.toFixed(1)} ${hy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+        const w = isAct ? 2.4 : Math.max(1.0, Math.min(2.2, 0.9 + c.count / 24));
+        arcs += `<path d="${d}" class="map-arc" style="stroke-width:${w};stroke:${isAct ? '#0a0a0a' : 'rgba(10,10,10,0.36)'}"/>`;
+        arcs += `<path d="${d}" class="map-arc-flow"/>`;
+      }
+      const r = c.code === "HK" ? 6.5 : Math.max(3.8, Math.min(7.5, 3.2 + Math.sqrt(c.count) * 0.72));
+      const lblOff = ({ CA: [8, -8], US: [-18, 9], CH: [-15, 11], DE: [9, 3], MY: [-18, -4], SG: [9, 9], GB: [-18, -3], PH: [9, 4], JP: [9, 4] })[c.code] || [9, 3.5];
+      nodes += `
+        <g class="map-node" data-code="${c.code}">
+          ${(c.code === "HK" || isAct) ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" class="map-ping"/>` : ''}
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c.code === 'HK' || isAct ? '#0a0a0a' : '#ffffff'}" stroke="#0a0a0a" stroke-width="1.8"/>
+          <text x="${(x + lblOff[0]).toFixed(1)}" y="${(y + lblOff[1]).toFixed(1)}" font-family="var(--mono)" font-size="9.5" font-weight="700" fill="#0a0a0a">${c.code}</text>
+        </g>`;
+    });
+
+    box.innerHTML = `<svg class="vis-svg" viewBox="0 0 760 370" role="img" aria-label="Natural Earth world map of global research collaborations"><g>${grat}</g><path d="${REAL_WORLD_LAND_D}" class="map-land"/><g>${arcs}</g><g>${nodes}</g></svg>`;
+
+    function focusCountry(code) {
+      activeCountry = code;
+      const c = DATA.countries.find(x => x.code === code);
+      if (c) readout.innerHTML = `<strong>${c.name}</strong> — <strong>${c.count}</strong> institutional affiliations · ${c.insts || "Active scholarly collaborations"}`;
+      pills.querySelectorAll(".c-pill").forEach(b => b.classList.toggle("act", b.dataset.code === code));
+    }
+    box.querySelectorAll(".map-node").forEach(n => {
+      n.addEventListener("mouseenter", () => focusCountry(n.dataset.code));
+      n.addEventListener("click", () => { focusCountry(n.dataset.code); renderWorldMap(); });
+    });
+    pills.innerHTML = DATA.countries.map(c =>
+      `<button class="c-pill ${activeCountry === c.code ? 'act' : ''}" type="button" data-code="${c.code}">${trCountry(c)}<span>${c.count}</span></button>`
+    ).join("");
+    pills.querySelectorAll(".c-pill").forEach(b => b.addEventListener("click", () => { focusCountry(b.dataset.code); renderWorldMap(); }));
+  }
+
+  // ============================================================================
+  // 3A. INTERACTIVE 3D ROTATABLE MULTI-EDGE CO-AUTHORSHIP NETWORK (DEFAULT)
+  // ============================================================================
+  const net3d = {
+    nodes: [], edges: [], byName: new Map(),
+    rotY: 0.35, rotX: 0.22, velY: 0, velX: 0, zoom: 1.0,
+    autoSpin: true, dragging: false, didDrag: false,
+    downX: 0, downY: 0, lastX: 0, lastY: 0,
+    hoverName: null, projected: [], raf: null, inited: false
+  };
+
+  function renderCoauthorPills(list) {
+    const pillsEl = document.getElementById("coauthorPills");
+    if (!pillsEl) return;
+    pillsEl.innerHTML = `<button class="c-pill ${!activeCoauthor ? 'act' : ''}" data-nm="__ALL__" type="button">All (${list.length})</button>` +
+      list.map(c => `<button class="c-pill ${activeCoauthor === c.name ? 'act' : ''}" data-nm="${c.name.replace(/"/g, '&quot;')}" type="button">${c.name}<span>${c.count}</span></button>`).join("");
+    pillsEl.querySelectorAll(".c-pill").forEach(b => {
+      b.addEventListener("click", () => {
+        const nm = b.dataset.nm;
+        const next = (nm === "__ALL__" || activeCoauthor === nm) ? null : nm;
+        selectCoauthorGlobal(next);
+      });
+    });
+  }
+
+  function updateCoauthorReadout(targetName) {
+    const readout = document.getElementById("netReadout");
+    const list = DATA.coauthors.filter(c => netFilter === "all" ? true : c.count >= 3).slice(0, 16);
+    if (!targetName || targetName === "Wilkinson Daniel Wong Gonzales") {
+      const coEdgeCount = net3d.edges.filter(e => e.isCo).length;
+      readout.innerHTML = `<strong>Wilkinson Daniel Wong Gonzales</strong> — ${DATA.worksCount} works · ${list.length} mapped co-authors · ${coEdgeCount} inter-collaborator ties · Drag to rotate 3D`;
+      return;
+    }
+    const sel = net3d.byName.get(targetName);
+    if (!sel) return;
+    const sharedList = [];
+    net3d.edges.forEach(ed => {
+      if (ed.isCo && (ed.a.name === sel.name || ed.b.name === sel.name)) {
+        const peer = ed.a.name === sel.name ? ed.b : ed.a;
+        sharedList.push(`${peer.name} (${ed.w})`);
+      }
+    });
+    const peerStr = sharedList.length
+      ? ` · Immediate co-authors: ${sharedList.slice(0, 6).join(", ")}${sharedList.length > 6 ? " +" + (sharedList.length - 6) + " more" : ""}`
+      : " · Direct collaboration with Prof. Gonzales";
+    readout.innerHTML = `<strong>${sel.name}</strong> (${sel.aff}) — <strong>${sel.count}</strong> joint works with WDWG${peerStr}`;
+  }
+
+  let apply2dSelFn = null;
+  function selectCoauthorGlobal(name) {
+    activeCoauthor = (name && name !== "Wilkinson Daniel Wong Gonzales") ? name : null;
+    updateCoauthorReadout(activeCoauthor);
+    const pillsEl = document.getElementById("coauthorPills");
+    if (pillsEl) pillsEl.querySelectorAll(".c-pill").forEach(b => b.classList.toggle("act", b.dataset.nm === (activeCoauthor || "__ALL__")));
+    if (netDim === "2d" && apply2dSelFn) apply2dSelFn(activeCoauthor);
+  }
+
+  function buildNet3dData() {
+    const list = DATA.coauthors.filter(c => netFilter === "all" ? true : c.count >= 3).slice(0, 16);
+    const nodes = [{
+      id: 0, name: "Wilkinson Daniel Wong Gonzales", short: "WDWG",
+      count: DATA.worksCount, aff: "CUHK · Center Hub",
+      x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, fixed: true, r: 22
+    }];
+    const byName = new Map();
+    byName.set(nodes[0].name, nodes[0]);
+
+    const N = list.length;
+    list.forEach((c, i) => {
+      const phi = Math.acos(1 - 2 * (i + 0.5) / Math.max(1, N));
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const rad = c.count >= 4 ? 0.68 : 0.96;
+      const nd = {
+        id: i + 1, name: c.name, short: c.name.split(" ").slice(-1)[0],
+        count: c.count, aff: c.aff || "Collaborator",
+        x: rad * Math.sin(phi) * Math.cos(theta),
+        y: rad * Math.cos(phi),
+        z: rad * Math.sin(phi) * Math.sin(theta),
+        vx: 0, vy: 0, vz: 0, fixed: false,
+        r: Math.max(7.5, Math.min(15.5, 5.8 + c.count * 0.90))
+      };
+      nodes.push(nd);
+      byName.set(c.name, nd);
+    });
+
+    const edges = [];
+    for (let i = 1; i < nodes.length; i++) {
+      edges.push({ a: nodes[0], b: nodes[i], w: nodes[i].count, isCo: false });
+    }
+    (DATA.coLinks || []).forEach(([n1, n2, w]) => {
+      const a = byName.get(n1), b = byName.get(n2);
+      if (a && b) edges.push({ a, b, w, isCo: true });
+    });
+
+    // 3D spring clustering so real research teams form cohesive 3D constellations!
+    for (let it = 0; it < 140; it++) {
+      for (let i = 1; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+          const d2 = dx*dx + dy*dy + dz*dz + 0.04;
+          const d = Math.sqrt(d2);
+          const rep = 0.015 / d2;
+          a.vx += (dx / d) * rep; a.vy += (dy / d) * rep; a.vz += (dz / d) * rep;
+          b.vx -= (dx / d) * rep; b.vy -= (dy / d) * rep; b.vz -= (dz / d) * rep;
+        }
+      }
+      edges.forEach(ed => {
+        if (!ed.isCo) return;
+        const dx = ed.b.x - ed.a.x, dy = ed.b.y - ed.a.y, dz = ed.b.z - ed.a.z;
+        const d = Math.sqrt(dx*dx + dy*dy + dz*dz) || 0.01;
+        const pull = (d - (ed.w >= 4 ? 0.42 : 0.56)) * 0.012;
+        ed.a.vx += (dx / d) * pull; ed.a.vy += (dy / d) * pull; ed.a.vz += (dz / d) * pull;
+        ed.b.vx -= (dx / d) * pull; ed.b.vy -= (dy / d) * pull; ed.b.vz -= (dz / d) * pull;
+      });
+      for (let i = 1; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.vx *= 0.80; n.vy *= 0.80; n.vz *= 0.80;
+        n.x += n.vx; n.y += n.vy; n.z += n.vz;
+        const len = Math.sqrt(n.x*n.x + n.y*n.y + n.z*n.z) || 1;
+        const targetR = n.count >= 4 ? 0.66 : 0.96;
+        const k = len + (targetR - len) * 0.24;
+        n.x = (n.x / len) * k; n.y = (n.y / len) * k; n.z = (n.z / len) * k;
+      }
+    }
+
+    net3d.nodes = nodes;
+    net3d.edges = edges;
+    net3d.byName = byName;
+    renderCoauthorPills(list);
+    updateCoauthorReadout(activeCoauthor);
+
+    const canvas = document.getElementById("net3dCanvas");
+    if (!net3d.inited) {
+      net3d.inited = true;
+      canvas.addEventListener("pointerdown", ev => {
+        net3d.dragging = true; net3d.didDrag = false;
+        net3d.downX = net3d.lastX = ev.clientX;
+        net3d.downY = net3d.lastY = ev.clientY;
+        net3d.velX = net3d.velY = 0;
+        try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
+      });
+      canvas.addEventListener("pointermove", ev => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+        if (net3d.dragging) {
+          const dx = ev.clientX - net3d.lastX, dy = ev.clientY - net3d.lastY;
+          if (Math.hypot(ev.clientX - net3d.downX, ev.clientY - net3d.downY) > 5) net3d.didDrag = true;
+          net3d.rotY += dx * 0.0075;
+          net3d.rotX = Math.max(-1.35, Math.min(1.35, net3d.rotX + dy * 0.0075));
+          net3d.velY = dx * 0.0032;
+          net3d.velX = dy * 0.0032;
+          net3d.lastX = ev.clientX; net3d.lastY = ev.clientY;
+        } else {
+          const hit = hitTestNet3d(mx, my);
+          net3d.hoverName = hit ? hit.node.name : null;
+          canvas.style.cursor = hit ? "pointer" : "grab";
+          if (!activeCoauthor && hit && hit.node.id !== 0) {
+            document.getElementById("netReadout").innerHTML = `<strong>${hit.node.name}</strong> (${hit.node.aff}) — <strong>${hit.node.count}</strong> joint works · Click bubble to highlight immediate network`;
+          }
+        }
+      });
+      canvas.addEventListener("pointerup", ev => {
+        const wasDrag = net3d.didDrag;
+        net3d.dragging = false;
+        if (!wasDrag) {
+          const rect = canvas.getBoundingClientRect();
+          const hit = hitTestNet3d(ev.clientX - rect.left, ev.clientY - rect.top);
+          if (!hit || hit.node.id === 0) selectCoauthorGlobal(null);
+          else selectCoauthorGlobal(activeCoauthor === hit.node.name ? null : hit.node.name);
+        }
+      });
+      canvas.addEventListener("pointerleave", () => { if (!net3d.dragging) net3d.hoverName = null; });
+      canvas.addEventListener("wheel", ev => {
+        ev.preventDefault();
+        net3d.zoom = Math.max(0.62, Math.min(1.85, net3d.zoom * (ev.deltaY < 0 ? 1.07 : 0.93)));
+      }, { passive: false });
+    }
+  }
+
+  function hitTestNet3d(mx, my) {
+    for (let i = net3d.projected.length - 1; i >= 0; i--) {
+      const p = net3d.projected[i];
+      if (Math.hypot(mx - p.sx, my - p.sy) <= p.sr + 8) return p;
+      if (p.bx1 !== undefined && mx >= p.bx1 && mx <= p.bx2 && my >= p.by1 && my <= p.by2) return p;
+    }
+    return null;
+  }
+
+  function drawNet3dFrame() {
+    const pane = document.getElementById("pane-network");
+    if (netDim !== "3d" || !pane.classList.contains("act")) { net3d.raf = null; return; }
+    const canvas = document.getElementById("net3dCanvas");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(300, canvas.clientWidth || 680);
+    const H = Math.max(300, canvas.clientHeight || 420);
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    if (!net3d.dragging) {
+      net3d.rotY += net3d.velY;
+      net3d.rotX = Math.max(-1.35, Math.min(1.35, net3d.rotX + net3d.velX));
+      net3d.velY *= 0.92; net3d.velX *= 0.92;
+      if (net3d.autoSpin && !net3d.hoverName && Math.abs(net3d.velY) < 0.001) {
+        net3d.rotY += 0.0026;
+      }
+    }
+
+    const cy = Math.cos(net3d.rotY), sy = Math.sin(net3d.rotY);
+    const cx = Math.cos(net3d.rotX), sx = Math.sin(net3d.rotX);
+    const radius = Math.min(W, H) * 0.31 * net3d.zoom;
+    const fov = 3.2;
+
+    const projMap = new Map();
+    const projList = net3d.nodes.map(n => {
+      const x1 = n.x * cy - n.z * sy;
+      const z1 = n.x * sy + n.z * cy;
+      const y2 = n.y * cx - z1 * sx;
+      const z2 = n.y * sx + z1 * cx;
+      const sc = fov / (fov - z2);
+      const px = W * 0.5 + x1 * radius * sc;
+      const py = H * 0.5 + y2 * radius * sc;
+      const depth = Math.max(0, Math.min(1, (z2 + 1.15) / 2.3));
+      const sr = n.r * (n.id === 0 ? 1.0 : (0.68 + 0.52 * depth)) * Math.min(1.15, Math.max(0.85, net3d.zoom));
+      const p = { node: n, sx: px, sy: py, z: z2, depth, sr };
+      projMap.set(n.id, p);
+      return p;
+    });
+    projList.sort((a, b) => a.z - b.z);
+    net3d.projected = projList;
+
+    // Immediate ego-network set for selected scholar
+    const focusName = activeCoauthor;
+    const neighbors = new Set();
+    if (focusName) {
+      neighbors.add("Wilkinson Daniel Wong Gonzales");
+      neighbors.add(focusName);
+      net3d.edges.forEach(ed => {
+        if (ed.isCo && (ed.a.name === focusName || ed.b.name === focusName)) {
+          neighbors.add(ed.a.name); neighbors.add(ed.b.name);
+        }
+      });
+    }
+
+    // Subtle 3D orbit ring
+    ctx.save();
+    ctx.beginPath();
+    for (let k = 0; k <= 64; k++) {
+      const a = (k / 64) * Math.PI * 2;
+      const rx = Math.cos(a) * 1.0, rz = Math.sin(a) * 1.0;
+      const x1 = rx * cy - rz * sy, z1 = rx * sy + rz * cy;
+      const y2 = -z1 * sx, z2 = z1 * cx;
+      const sc = fov / (fov - z2);
+      const gx = W * 0.5 + x1 * radius * sc, gy = H * 0.5 + y2 * radius * sc;
+      if (k === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+    }
+    ctx.strokeStyle = "rgba(10,10,10,0.06)";
+    ctx.lineWidth = 1; ctx.setLineDash([3, 5]); ctx.stroke();
+    ctx.restore();
+
+    // Draw weighted co-authorship edges (heavier line = more joint publications!)
+    net3d.edges.forEach(ed => {
+      const pa = projMap.get(ed.a.id), pb = projMap.get(ed.b.id);
+      if (!pa || !pb) return;
+      const avgD = (pa.depth + pb.depth) * 0.5;
+      const touchesSel = focusName && (ed.a.name === focusName || ed.b.name === focusName);
+      ctx.save();
+      if (focusName && !touchesSel) {
+        ctx.strokeStyle = "rgba(10,10,10,0.045)";
+        ctx.lineWidth = 0.7;
+      } else if (touchesSel) {
+        ctx.strokeStyle = "#0a0a0a";
+        ctx.lineWidth = Math.max(1.4, Math.min(4.2, 1.0 + ed.w * 0.34));
+      } else {
+        ctx.strokeStyle = ed.isCo
+          ? `rgba(10,10,10,${(0.12 + avgD * 0.24).toFixed(3)})`
+          : `rgba(10,10,10,${(0.16 + avgD * 0.30).toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.9, Math.min(3.6, 0.75 + ed.w * 0.28));
+        if (ed.isCo && ed.w <= 2) ctx.setLineDash([3, 3]);
+      }
+      ctx.beginPath();
+      ctx.moveTo(pa.sx, pa.sy);
+      ctx.lineTo(pb.sx, pb.sy);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Depth-sorted bubbles (back-to-front)
+    projList.forEach(p => {
+      const n = p.node;
+      const isMe = focusName && n.name === focusName;
+      const isHov = net3d.hoverName === n.name;
+      const isDim = Boolean(focusName && !neighbors.has(n.name));
+      const alpha = isDim ? 0.16 : (n.id === 0 ? 1.0 : (0.42 + p.depth * 0.58));
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      if (isMe || isHov) {
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.sr + 5.5, 0, Math.PI * 2);
+        ctx.strokeStyle = "#0a0a0a";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([3, 2]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, p.sr, 0, Math.PI * 2);
+      ctx.fillStyle = n.id === 0 ? "#0a0a0a" : (isMe ? "#0a0a0a" : (n.count >= 4 ? "#262626" : "#ffffff"));
+      ctx.fill();
+      ctx.strokeStyle = "#0a0a0a";
+      ctx.lineWidth = n.id === 0 || isMe ? 2.0 : 1.5;
+      ctx.stroke();
+
+      if (n.id === 0) {
+        ctx.font = `700 10px "SF Mono", Menlo, monospace`;
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("WDWG", p.sx, p.sy + 0.5);
+      } else {
+        const fSize = Math.round(10.5 + p.depth * 2.0);
+        ctx.font = `700 ${fSize}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
+        const tw = ctx.measureText(n.short).width;
+        const bw = tw + 10, bh = fSize + 5;
+        const bx = p.sx - bw / 2, by = p.sy - p.sr - bh - 4;
+        p.bx1 = bx; p.bx2 = bx + bw; p.by1 = by; p.by2 = by + bh;
+        ctx.fillStyle = isMe ? "#0a0a0a" : "rgba(255,255,255,0.88)";
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.fillStyle = isMe ? "#ffffff" : "#0a0a0a";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(n.short, p.sx, by + bh / 2 + 0.5);
+      }
+      ctx.restore();
+    });
+
+    net3d.raf = requestAnimationFrame(drawNet3dFrame);
+  }
+
+  window.toggleNetSpin = function() {
+    net3d.autoSpin = !net3d.autoSpin;
+    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+    const b = document.getElementById("netSpinBtn");
+    b.classList.toggle("act", net3d.autoSpin);
+    b.textContent = net3d.autoSpin ? t.spinOn : t.spinOff;
+  };
+  window.zoomNet3d = function(f) { net3d.zoom = Math.max(0.62, Math.min(1.85, net3d.zoom * f)); };
+  window.resetNet3d = function() {
+    net3d.rotY = 0.35; net3d.rotX = 0.22; net3d.velX = net3d.velY = 0; net3d.zoom = 1.0;
+    selectCoauthorGlobal(null);
+  };
+
+  // ============================================================================
+  // 3B. 2D FORCE CO-AUTHORSHIP NETWORK (OPTIONAL TOGGLE)
+  // ============================================================================
+  function renderForceNetwork2D() {
+    if (simRaf) cancelAnimationFrame(simRaf);
+    const svg = document.getElementById("netSvg");
+    const readout = document.getElementById("netReadout");
+    const wrap = document.getElementById("netCanvasWrap");
+    const W = Math.max(320, wrap.clientWidth || 680);
+    const H = Math.max(300, wrap.clientHeight || 420);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    const list = DATA.coauthors.filter(c => netFilter === "all" ? true : c.count >= 3).slice(0, 16);
+    const cx = W * 0.5, cy = H * 0.5;
+    const nodes = [{ id: 0, name: "Wilkinson Daniel Wong Gonzales", short: "WDWG", count: DATA.worksCount, aff: "CUHK · Center Hub", x: cx, y: cy, vx: 0, vy: 0, fixed: true, r: 24 }];
+    const byName = new Map();
+    byName.set(nodes[0].name, nodes[0]);
+
+    list.forEach((c, i) => {
+      const ang = -Math.PI * 0.65 + (i / list.length) * Math.PI * 2;
+      const dist = Math.min(W, H) * (c.count >= 4 ? 0.31 : 0.42);
+      const nd = {
+        id: i + 1, name: c.name, short: c.name.split(" ").slice(-1)[0],
+        count: c.count, aff: c.aff || "Collaborator",
+        x: cx + Math.cos(ang) * dist, y: cy + Math.sin(ang) * dist,
+        vx: 0, vy: 0, fixed: false, r: Math.max(7.5, Math.min(15.5, 5.8 + c.count * 0.88))
+      };
+      nodes.push(nd); byName.set(c.name, nd);
+    });
+
+    const edges = [];
+    for (let i = 1; i < nodes.length; i++) edges.push({ a: nodes[0], b: nodes[i], w: nodes[i].count, isCo: false });
+    (DATA.coLinks || []).forEach(([n1, n2, w]) => {
+      const a = byName.get(n1), b = byName.get(n2);
+      if (a && b) edges.push({ a, b, w, isCo: true });
+    });
+
+    svg.innerHTML = `<g id="nCoEdges"></g><g id="nHubEdges"></g><g id="nNodes"></g>`;
+    const coG = svg.querySelector("#nCoEdges"), hubG = svg.querySelector("#nHubEdges"), nG = svg.querySelector("#nNodes");
+    const edgeEls = [], nodeEls = [];
+
+    edges.forEach(ed => {
+      const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("class", ed.isCo ? "net-edge co" : "net-edge");
+      l.setAttribute("stroke-width", ed.isCo ? Math.max(1.0, Math.min(2.8, 0.7 + ed.w * 0.26)) : Math.max(1.1, Math.min(3.4, 0.85 + ed.w * 0.26)));
+      (ed.isCo ? coG : hubG).appendChild(l);
+      edgeEls.push({ el: l, edge: ed });
+    });
+
+    apply2dSelFn = function(targetName) {
+      if (!targetName || targetName === nodes[0].name) {
+        edgeEls.forEach(e => e.el.classList.remove("lit", "dim"));
+        nodeEls.forEach(item => { item.el.classList.remove("dim"); const r = item.el.querySelector(".focus-ring"); if (r) r.style.opacity = "0"; });
+      } else {
+        const sel = byName.get(targetName);
+        if (!sel) return;
+        const neigh = new Set([nodes[0].name, sel.name]);
+        edges.forEach(ed => {
+          if (ed.isCo && (ed.a.name === sel.name || ed.b.name === sel.name)) {
+            neigh.add(ed.a.name); neigh.add(ed.b.name);
+          }
+        });
+        edgeEls.forEach(({ el, edge }) => {
+          const hit = edge.a.name === sel.name || edge.b.name === sel.name;
+          el.classList.toggle("lit", hit); el.classList.toggle("dim", !hit);
+        });
+        nodeEls.forEach(item => {
+          item.el.classList.toggle("dim", !neigh.has(item.node.name));
+          const ring = item.el.querySelector(".focus-ring");
+          if (ring) ring.style.opacity = item.node.name === sel.name ? "1" : "0";
+        });
+      }
+    };
+
+    let dragNode = null, didDrag = false, downX = 0, downY = 0;
+    nodes.forEach(n => {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "net-node");
+      const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      ring.setAttribute("class", "focus-ring"); ring.setAttribute("r", n.r + 5.5);
+      ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "#0a0a0a");
+      ring.setAttribute("stroke-width", "1.4"); ring.setAttribute("stroke-dasharray", "3 2");
+      ring.style.opacity = "0";
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("r", n.r);
+      c.setAttribute("fill", n.id === 0 ? "#0a0a0a" : (n.count >= 4 ? "#262626" : "#ffffff"));
+      c.setAttribute("stroke", "#0a0a0a"); c.setAttribute("stroke-width", "1.8");
+      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t.setAttribute("text-anchor", "middle"); t.setAttribute("y", n.id === 0 ? 4 : -(n.r + 6));
+      t.setAttribute("font-family", n.id === 0 ? "var(--mono)" : "var(--sans)");
+      t.setAttribute("font-size", n.id === 0 ? "10" : "11.2"); t.setAttribute("font-weight", "700");
+      t.setAttribute("fill", n.id === 0 ? "#ffffff" : "#0a0a0a"); t.textContent = n.short;
+      g.appendChild(ring); g.appendChild(c); g.appendChild(t);
+
+      g.addEventListener("pointerdown", ev => {
+        ev.stopPropagation(); downX = ev.clientX; downY = ev.clientY; didDrag = false;
+        if (n.id !== 0) { dragNode = n; try { g.setPointerCapture(ev.pointerId); } catch (_) {} }
+      });
+      g.addEventListener("pointermove", ev => {
+        if (dragNode !== n) return;
+        if (Math.hypot(ev.clientX - downX, ev.clientY - downY) < 6) return;
+        didDrag = true;
+        const r = svg.getBoundingClientRect();
+        n.x = Math.max(28, Math.min(W - 28, ((ev.clientX - r.left) / r.width) * W));
+        n.y = Math.max(26, Math.min(H - 22, ((ev.clientY - r.top) / r.height) * H));
+      });
+      g.addEventListener("pointerup", ev => {
+        ev.stopPropagation(); const wasDrag = didDrag; dragNode = null;
+        if (!wasDrag) selectCoauthorGlobal(n.id === 0 || activeCoauthor === n.name ? null : n.name);
+      });
+      nG.appendChild(g); nodeEls.push({ el: g, node: n });
+    });
+
+    let ticks = 0;
+    function step() {
+      for (let i = 1; i < nodes.length; i++) {
+        const a = nodes[i]; if (a === dragNode) continue;
+        const ideal = Math.min(W, H) * (a.count >= 4 ? 0.30 : 0.42);
+        const dx = cx - a.x, dy = cy - a.y, d = Math.hypot(dx, dy) || 1;
+        a.vx += (dx / d) * (d - ideal) * 0.015; a.vy += (dy / d) * (d - ideal) * 0.015;
+        for (let j = 1; j < nodes.length; j++) {
+          if (i === j) continue; const b = nodes[j];
+          const rx = a.x - b.x, ry = a.y - b.y, rd = Math.hypot(rx, ry) || 1;
+          if (rd < 78) { a.vx += (rx / rd) * (78 - rd) * 0.032; a.vy += (ry / rd) * (78 - rd) * 0.032; }
+        }
+      }
+      edges.forEach(ed => {
+        if (!ed.isCo) return;
+        const dx = ed.b.x - ed.a.x, dy = ed.b.y - ed.a.y, d = Math.hypot(dx, dy) || 1;
+        const pull = (d - (ed.w >= 4 ? 64 : 84)) * 0.012;
+        if (ed.a !== dragNode) { ed.a.vx += (dx / d) * pull; ed.a.vy += (dy / d) * pull; }
+        if (ed.b !== dragNode) { ed.b.vx -= (dx / d) * pull; ed.b.vy -= (dy / d) * pull; }
+      });
+      for (let i = 1; i < nodes.length; i++) {
+        const a = nodes[i]; if (a === dragNode) continue;
+        a.vx *= 0.82; a.vy *= 0.82;
+        a.x = Math.max(40, Math.min(W - 40, a.x + a.vx));
+        a.y = Math.max(30, Math.min(H - 22, a.y + a.vy));
+      }
+      edgeEls.forEach(({ el, edge }) => {
+        el.setAttribute("x1", edge.a.x.toFixed(1)); el.setAttribute("y1", edge.a.y.toFixed(1));
+        el.setAttribute("x2", edge.b.x.toFixed(1)); el.setAttribute("y2", edge.b.y.toFixed(1));
+      });
+      nodeEls.forEach(item => item.el.setAttribute("transform", `translate(${item.node.x.toFixed(1)}, ${item.node.y.toFixed(1)})`));
+      if (++ticks < 240 || dragNode) simRaf = requestAnimationFrame(step);
+    }
+    apply2dSelFn(activeCoauthor);
+    simRaf = requestAnimationFrame(step);
+  }
+
+  function renderNetworkActive() {
+    const canvas = document.getElementById("net3dCanvas");
+    const svg = document.getElementById("netSvg");
+    const hud = document.getElementById("net3dHud");
+    const leg = document.getElementById("net3dLegend");
+    buildNet3dData();
+    if (netDim === "3d") {
+      canvas.style.display = "block"; svg.style.display = "none";
+      hud.style.display = "flex"; leg.style.display = "block";
+      if (simRaf) cancelAnimationFrame(simRaf);
+      if (!net3d.raf) net3d.raf = requestAnimationFrame(drawNet3dFrame);
+    } else {
+      canvas.style.display = "none"; svg.style.display = "block";
+      hud.style.display = "none"; leg.style.display = "none";
+      renderForceNetwork2D();
+    }
+  }
+
+  function renderLedgers() {
+    document.getElementById("topWorksBox").innerHTML = DATA.topWorks.slice(0, 8).map(w => `
+      <div class="work-row">
+        <span class="work-yr">${w.year}</span>
+        <a class="work-title" href="${w.doi || '#'}" target="_blank" rel="noopener">${w.title} ↗</a>
+        <span class="work-venue">${w.venue || ''}</span>
+        <span class="work-cites">${w.cites} cites</span>
+      </div>`).join("");
+
+    const maxI = Math.max(...DATA.institutions.map(x => x.count), 1);
+    document.getElementById("instBars").innerHTML = DATA.institutions.slice(0, 7).map(x => `
+      <div class="stat-row">
+        <div class="stat-top"><span class="stat-name">${trInst(x.name)}</span><span class="stat-val">${x.count}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${((x.count / maxI) * 100).toFixed(0)}%"></div></div>
+      </div>`).join("");
+
+    const VENUE_BADGES = {
+      "Asian Englishes": { q: "Q1", idx: ["ESCI", "WoS", "Scopus"] },
+      "Asia-Pacific Language Variation": { q: "Q2", idx: ["ESCI", "WoS", "Scopus"] },
+      "World Englishes": { q: "Q1", idx: ["SSCI", "WoS", "Scopus"] },
+      "Language in Society": { q: "Q1", idx: ["SSCI", "AHCI", "WoS"] },
+      "English Language and Linguistics": { q: "Q1", idx: ["SSCI", "AHCI", "WoS"] },
+      "English Language & Linguistics": { q: "Q1", idx: ["SSCI", "AHCI", "WoS"] },
+      "Language & Communication": { q: "Q1", idx: ["SSCI", "AHCI", "WoS"] },
+      "International Journal of Multilingualism": { q: "Q1", idx: ["SSCI", "WoS", "Scopus"] },
+      "International Journal of Bilingualism": { q: "Q1", idx: ["SSCI", "WoS", "Scopus"] },
+      "Applied Linguistics": { q: "Q1", idx: ["SSCI", "WoS", "Scopus"] },
+      "The Modern Language Journal": { q: "Q1", idx: ["SSCI", "WoS", "Scopus"] },
+      "Language Variation and Change": { q: "Q1", idx: ["SSCI", "AHCI", "WoS"] },
+      "Journal of English Linguistics": { q: "Q1", idx: ["SSCI", "AHCI", "WoS"] }
+    };
+    const maxV = Math.max(...DATA.venues.map(x => x.count), 1);
+    document.getElementById("venueBars").innerHTML = DATA.venues.slice(0, 7).map(x => {
+      const meta = x.q ? x : (VENUE_BADGES[x.name] || null);
+      const tags = meta ? `<span class="j-tags"><span class="j-tag ${meta.q === 'Q1' ? 'q1' : ''}">${meta.q}</span>${(meta.idx || []).map(t => `<span class="j-tag">${t}</span>`).join("")}</span>` : "";
+      return `<div class="stat-row">
+        <div class="stat-top"><span class="stat-name">${x.name}${tags}</span><span class="stat-val">${x.count} works</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${((x.count / maxV) * 100).toFixed(0)}%"></div></div>
+      </div>`;
+    }).join("");
+
+    const t = M_I18N_ALL[currentLang] || M_I18N_ALL.en;
+    const stats = [
+      [t.openSci[0], currentLang === "en" ? "34 articles" : "34 篇", 94],
+      [t.openSci[1], currentLang === "en" ? "28 articles" : "28 篇", 86],
+      [t.openSci[2], currentLang === "en" ? "44 works" : "44 篇", 92],
+      [t.openSci[3], `${DATA.oaShare}%`, DATA.oaShare],
+      [t.openSci[4], currentLang === "en" ? `${DATA.countries.length} regions` : `${DATA.countries.length} 個地區`, Math.min(100, DATA.countries.length * 8)]
+    ];
+    document.getElementById("impactStats").innerHTML = stats.map(([n, v, pct]) => `
+      <div class="stat-row">
+        <div class="stat-top"><span class="stat-name">${n}</span><span class="stat-val">${v}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(0)}%"></div></div>
+      </div>`).join("");
+  }
+
+  function renderAll() {
+    renderKPIs();
+    renderTrajectory();
+    renderLedgers();
+    renderWorldMap();
+    if (document.getElementById("pane-network").classList.contains("act")) renderNetworkActive();
+    applyMetricsI18n();
+  }
+
+  window.syncLiveOnline = async function(manual = false) {
+    const lbl = document.getElementById("liveLabel");
+    if (manual) lbl.textContent = "SYNCING LIVE...";
+    try {
+      const auRes = await fetch(OPENALEX_AUTHOR_URL);
+      if (!auRes.ok) throw new Error("OpenAlex unavailable");
+      const au = await auRes.json();
+      const aid = (au.id || "").split("/").pop();
+      const oaWorks = au.works_count || 73;
+      const oaCites = au.cited_by_count || 828;
+      // Strictly preserve verified Google Scholar VZFHIkAAAAAJ authority (869 cites, h-15, i10-32)
+      if (!hasScholarBridge) DATA.citedByCount = Math.max(DATA.scholarCitations || 869, oaCites);
+      const oaStatEl = document.getElementById("srcOaStat");
+      if (oaStatEl) oaStatEl.textContent = `${oaWorks} works · ${oaCites} cites`;
+      if (au.summary_stats && au.summary_stats["2yr_mean_citedness"]) {
+        DATA.twoYrCitedness = Number(au.summary_stats["2yr_mean_citedness"].toFixed(2));
+      }
+      if (Array.isArray(au.counts_by_year) && au.counts_by_year.length) {
+        const byY = new Map(DATA.yearly.map(r => [r.year, r]));
+        au.counts_by_year.forEach(y => {
+          const row = byY.get(y.year);
+          if (row && y.works_count) row.works = Math.max(row.works, y.works_count);
+        });
+      }
+      if (aid) {
+        const wRes = await fetch(`https://api.openalex.org/works?filter=author.id:${aid}&per-page=100&sort=cited_by_count:desc`);
+        if (wRes.ok) {
+          const wj = await wRes.json();
+          const list = wj.results || [];
+          let oaCount = 0;
+          const co = {}, coPairs = {}, cc = {}, insts = {}, ven = {};
+          list.forEach(w => {
+            if (w.open_access?.is_oa) oaCount++;
+            const srcName = w.primary_location?.source?.display_name || "";
+            if (srcName) ven[srcName] = (ven[srcName] || 0) + 1;
+            const paperCo = [];
+            (w.authorships || []).forEach(a => {
+              const nm = a.author?.display_name || "";
+              const aInst = a.institutions?.[0]?.display_name || "";
+              if (nm && !nm.includes("Gonzales")) {
+                if (!co[nm]) co[nm] = { name: nm, count: 0, aff: aInst };
+                co[nm].count++;
+                if (!co[nm].aff && aInst) co[nm].aff = aInst;
+                paperCo.push(nm);
+              }
+              (a.institutions || []).forEach(ins => {
+                if (ins.country_code) cc[ins.country_code] = (cc[ins.country_code] || 0) + 1;
+                if (ins.display_name) insts[ins.display_name] = (insts[ins.display_name] || 0) + 1;
+              });
+            });
+            const uniq = [...new Set(paperCo)].sort();
+            for (let i = 0; i < uniq.length; i++) {
+              for (let j = i + 1; j < uniq.length; j++) {
+                const k = uniq[i] + "|||" + uniq[j];
+                coPairs[k] = (coPairs[k] || 0) + 1;
+              }
+            }
+          });
+          if (list.length) DATA.oaShare = Math.round((oaCount / list.length) * 100);
+          const coArr = Object.values(co).sort((a, b) => b.count - a.count).slice(0, 16);
+          if (coArr.length) {
+            DATA.coauthors = coArr;
+            const keep = new Set(coArr.map(x => x.name));
+            DATA.coLinks = Object.entries(coPairs)
+              .map(([k, w]) => [...k.split("|||"), w])
+              .filter(([a, b]) => keep.has(a) && keep.has(b))
+              .sort((x, y) => y[2] - x[2]);
+          }
+          const ccArr = Object.entries(cc).sort((a, b) => b[1] - a[1]).map(([code, count]) => ({
+            code, name: (COUNTRY_COORDS[code] && COUNTRY_COORDS[code][2]) || code, count,
+            insts: (DATA.countries.find(x => x.code === code) || {}).insts || "Partner research institutions"
+          }));
+          if (ccArr.length) DATA.countries = ccArr;
+          const iArr = Object.entries(insts).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, count]) => ({ name, count }));
+          if (iArr.length) DATA.institutions = iArr;
+          const vArr = Object.entries(ven).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([name, count]) => ({ name, count }));
+          if (vArr.length) DATA.venues = vArr;
+        }
+      }
+      const nowStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      lbl.textContent = `SYNCED LIVE · ${nowStr.toUpperCase()}`;
+      renderAll();
+    } catch (_) {
+      lbl.textContent = "GOOGLE SCHOLAR + OPENALEX";
+    }
+  };
+
+  window.addEventListener("message", ev => {
+    const d = ev.data || {};
+    if (d.type === "setLang" && d.lang) {
+      currentLang = (d.lang === "zh-Hant" || d.lang === "zh-Hans" || d.lang === "lnu") ? d.lang : "en";
+      document.documentElement.lang = currentLang === "lnu" ? "nan-Latn" : currentLang;
+      renderAll();
+      reportMetricsHeight();
+    }
+    if (d.type === "researchMetrics:update" && d.payload) {
+      const p = d.payload.primary || {};
+      if (p.citations) { DATA.citedByCount = p.citations; hasScholarBridge = true; }
+      if (p.hIndex) DATA.hIndex = p.hIndex;
+      if (p.i10Index) DATA.i10Index = p.i10Index;
+      if (Array.isArray(p.citationSeries) && p.citationSeries.length) {
+        const byY = new Map(DATA.yearly.map(r => [r.year, r]));
+        p.citationSeries.forEach(pt => {
+          const row = byY.get(pt.year);
+          if (row) row.cites = pt.citations;
+          else DATA.yearly.push({ year: pt.year, works: 0, cites: pt.citations });
+        });
+        DATA.yearly.sort((a, b) => a.year - b.year);
+      }
+      const lbl = document.getElementById("liveLabel");
+      if (lbl && hasScholarBridge) lbl.textContent = "GOOGLE SCHOLAR + OPENALEX LIVE";
+      renderAll();
+    }
+  });
+
+  let lastMetH = 0;
+  function reportMetricsHeight() {
+    const wrap = document.querySelector(".m-app");
+    if (!wrap) return;
+    const h = Math.ceil(wrap.getBoundingClientRect().height) + 12;
+    if (Math.abs(h - lastMetH) < 4) return;
+    lastMetH = h;
+    try { window.parent.postMessage({ type: "embedHeight", id: "metrics", height: h }, "*"); } catch (_) {}
+  }
+  window.addEventListener("resize", () => { renderTrajectory(); reportMetricsHeight(); });
+  if (window.ResizeObserver) new ResizeObserver(reportMetricsHeight).observe(document.querySelector(".m-app"));
+  renderAll();
+  const initTab = new URLSearchParams(location.search).get("tab");
+  if (initTab && ["overview", "map", "network", "impact"].includes(initTab)) setTab(initTab);
+  reportMetricsHeight();
+  syncLiveOnline(false);
+})();
+</script>
+</body>
+</html>

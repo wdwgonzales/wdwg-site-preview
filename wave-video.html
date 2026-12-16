@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Wix Transparent Wave Video Preview</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f8f8f8; color: #0a0a0a; font-family: "Helvetica Neue", -apple-system, sans-serif; }
+  .wave-fixed {
+    position: fixed; top: 0; right: 0; width: min(72vw, 540px); height: 100vh;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .wave-fixed video {
+    width: 100%; height: 100%; object-fit: cover; object-position: right top; display: block;
+  }
+  main {
+    position: relative; z-index: 2; max-width: 680px;
+    padding: max(60px, calc(env(safe-area-inset-top) + 32px)) 24px 120px;
+  }
+  h1 { font-size: clamp(32px, 8vw, 56px); letter-spacing: -0.04em; line-height: 1; margin: 0 0 18px; }
+  p { font-size: 15px; line-height: 1.65; color: #222; background: rgba(248,248,248,0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 14px 16px; border-radius: 3px; }
+  a.btn { display: inline-block; margin-top: 10px; background: #0a0a0a; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 3px; font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="wave-fixed">
+    <video autoplay loop muted playsinline>
+      <source src="assets/wdwg_oseen_wave_transparent.mov" type='video/mp4; codecs="hvc1"' />
+      <source src="assets/wdwg_oseen_wave_bg_loop.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <main>
+    <h1>Transparent Wave<br />Video Preview_</h1>
+    <p><strong>Native iOS Safari HEVC Alpha (.mov):</strong> Scroll up and down on your iPhone or iPad. The seamless 12s Oseen fluid wave stays pinned in the background with an organic stippled fade — zero abrupt bottom edge even on long pages.</p>
+    <p>This exact <code>wdwg_oseen_wave_transparent.mov</code> asset uploads directly to Wix as a native Transparent Video object.</p>
+    <p style="margin-top:420px;">Keep scrolling — notice how the wave stays smooth and continuous behind long content with zero hard horizontal cutoff.</p>
+    <p style="margin-top:420px;">Bottom of test scroll area.</p>
+    <a class="btn" href="./">← Back to Full Interactive Site Preview</a>
+  </main>
+</body>
+</html>

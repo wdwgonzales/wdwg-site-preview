@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RP — Recommendation Portal</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; }
+  :root {
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+    --ink: #0a0a0a;
+    --ink-2: #2b2b2b;
+    --mid: #5a5a5a;
+    --muted: #7c7c7c;
+    --hair: rgba(10, 10, 10, 0.11);
+    --surface: rgba(255, 255, 255, 0.84);
+    --pill: rgba(10, 10, 10, 0.068);
+  }
+  html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="zh-Hant"] .step-h, html[lang="zh-Hans"] .step-h { line-height: 1.24 !important; letter-spacing: -0.01em !important; }
+  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2 { padding-left: 1.25em !important; margin-top: 2px; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; background: transparent; color: var(--ink);
+    font-family: var(--sans); font-size: 14.5px; line-height: 1.58;
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+
+  .rp { display: flex; flex-direction: column; gap: 20px; padding: 2px 0 14px; }
+
+  .spec-hero {
+    background: var(--surface); padding: 26px 28px 28px; position: relative; overflow: hidden;
+  }
+  .spec-hero::before {
+    content: ""; position: absolute; top: 0; right: 0; width: 190px; height: 100%;
+    background-image: radial-gradient(rgba(10,10,10,0.12) 1px, transparent 1px);
+    background-size: 7px 7px;
+    mask-image: linear-gradient(to left, rgba(0,0,0,0.85), transparent);
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.85), transparent);
+    pointer-events: none;
+  }
+  .spec-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
+    border-top: 1px solid rgba(10,10,10,0.12); border-bottom: 1px solid var(--hair);
+    padding: 8px 0; margin-bottom: 20px; position: relative; z-index: 2;
+  }
+  .mono { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+  .step-h {
+    position: relative; z-index: 2; margin: 0 0 14px;
+    font-size: clamp(26px, 3.8vw, 40px); font-weight: 700; letter-spacing: -0.042em; line-height: 0.98;
+  }
+  .step-h .s2 { display: block; padding-left: clamp(24px, 5vw, 56px); }
+  .lead { position: relative; z-index: 2; max-width: 660px; font-size: 14.8px; line-height: 1.62; color: var(--ink-2); margin: 0; }
+  .cta-row { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn-dark {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+    padding: 11px 22px; background: #0a0a0a; color: #fff; text-decoration: none;
+    font-size: 13.5px; font-weight: 600; transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .btn-dark:hover { background: #2c2c2c; transform: translateY(-1px); }
+  .btn-soft {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+    padding: 11px 20px; background: var(--pill); color: var(--ink); text-decoration: none;
+    font-size: 13.5px; font-weight: 600; transition: background 0.16s ease;
+  }
+  .btn-soft:hover { background: rgba(10,10,10,0.14); }
+
+  .panel { background: var(--surface); padding: 24px 26px 26px; }
+  .panel-hdr {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 8px 14px; margin-bottom: 14px;
+  }
+  .panel-title { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+
+  /* Interactive Annual Allowance Explorer — Moodboard GREYDIENT cards (ZERO bold bars!) */
+  .quota-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .q-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(242,242,242,0.72) 100%);
+    padding: 14px 15px; cursor: pointer;
+    border: 1px solid rgba(10,10,10,0.09); border-radius: 3px; text-align: left; font-family: var(--sans);
+    transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
+  }
+  .q-card:hover { background: #ffffff; border-color: rgba(10,10,10,0.22); transform: translateY(-2px); }
+  .q-card.act { background: #0a0a0a; color: #fff; border-color: #0a0a0a; }
+  .q-num { font-size: 32px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; margin-bottom: 6px; }
+  .q-unit { font-family: var(--mono); font-size: 10px; opacity: 0.68; margin-left: 3px; font-weight: 500; }
+  .q-lbl { font-size: 12.5px; line-height: 1.35; font-weight: 600; }
+  .q-detail {
+    background: linear-gradient(135deg, rgba(10,10,10,0.036) 0%, rgba(255,255,255,0.94) 100%);
+    border: 1px solid rgba(10,10,10,0.09); border-radius: 3px;
+    padding: 14px 17px; font-size: 13.6px; line-height: 1.56; color: var(--ink-2);
+  }
+
+  /* Interactive 5-Stage Lifecycle Stepper — Clean Hairline & Tonal Depth */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .stage-tabs { display: flex; flex-direction: column; gap: 7px; }
+  .st-btn {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; background: rgba(10,10,10,0.032); border: 1px solid rgba(10,10,10,0.08);
+    border-radius: 3px; text-align: left; font-family: var(--sans); cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .st-btn:hover { padding-left: 18px; background: rgba(255,255,255,0.96); border-color: rgba(10,10,10,0.18); }
+  .st-btn.act { background: #0a0a0a; color: #fff; border-color: #0a0a0a; padding-left: 18px; }
+  .st-name { font-size: 14px; font-weight: 700; }
+  .st-tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+  .st-detail {
+    margin-top: 12px; padding: 14px 16px;
+    background: linear-gradient(135deg, rgba(10,10,10,0.036) 0%, rgba(255,255,255,0.94) 100%);
+    border: 1px solid rgba(10,10,10,0.09); border-radius: 3px; font-size: 13.5px; line-height: 1.56; color: var(--ink-2);
+  }
+
+  /* Live Dossier Readiness Checklist + Progress Bar */
+  .prog-bar-wrap { margin-bottom: 14px; }
+  .prog-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--mid); margin-bottom: 6px; }
+  .prog-track { width: 100%; height: 5px; background: rgba(10,10,10,0.09); }
+  .prog-fill { height: 100%; width: 0%; background: #0a0a0a; transition: width 0.35s cubic-bezier(0.16,1,0.3,1); }
+  .chk-list { display: flex; flex-direction: column; gap: 8px; }
+  .chk-item {
+    display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px;
+    background: rgba(10,10,10,0.03); cursor: pointer; font-size: 13.6px; line-height: 1.52; color: var(--ink-2);
+    transition: background 0.16s ease, opacity 0.16s ease;
+  }
+  .chk-item:hover { background: rgba(10,10,10,0.065); }
+  .chk-item input { margin-top: 4px; width: 16px; height: 16px; accent-color: #0a0a0a; flex-shrink: 0; }
+  .chk-item.done { opacity: 0.56; text-decoration: line-through; }
+
+  .note-strip {
+    background: linear-gradient(135deg, rgba(10,10,10,0.035) 0%, rgba(255,255,255,0.92) 100%);
+    border: 1px solid rgba(10,10,10,0.09); border-radius: 3px;
+    padding: 16px 20px; font-size: 13.6px; line-height: 1.58; color: var(--ink-2);
+  }
+  .foot {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em; color: var(--mid);
+    border-top: 1px solid var(--hair); padding-top: 12px; line-height: 1.6;
+  }
+
+  @media (max-width: 760px) {
+    .quota-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .spec-hero, .panel { padding: 20px 18px 22px; }
+  }
+  @media (max-width: 480px) {
+    .cta-row { flex-direction: column; }
+    .btn-dark, .btn-soft { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="rp">
+  <section class="spec-hero">
+    <div class="spec-top">
+      <span class="mono" id="rpTopLeft" style="color:#0a0a0a;font-weight:700;">RP · 02 // RECOMMENDATION PORTAL</span>
+      <span class="mono" id="rpTopRight">ALLOW ≥ 7 WORKING DAYS FOR REVIEW</span>
+    </div>
+    <h1 class="step-h">Request, track<span class="s2">&amp; manage_</span></h1>
+    <p class="lead">One portal for further study, academic and non-academic employment, and award recommendations. Sign in with Google or an email verification code to save drafts, reuse prior materials, and track each destination through delivery.</p>
+    <div class="cta-row">
+      <a class="btn-dark" href="https://script.google.com/macros/s/AKfycbyRGlkhEjJSN-T8HleeiKHCLlRITmJxN9_1sVBgG5ixX7nX4dh_IjDc3POVKMMRig/exec" target="_blank" rel="noopener noreferrer">Open RP / Sign in ↗</a>
+      <a class="btn-soft" href="#allowance">Check Letter Allowance ↓</a>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ANNUAL ALLOWANCE EXPLORER -->
+  <section class="panel" id="allowance">
+    <div class="panel-hdr">
+      <h2 class="panel-title">Annual Letter Allowance</h2>
+      <span class="mono" id="rpMeta0">SELECT YOUR APPLICANT CATEGORY</span>
+    </div>
+    <div class="quota-grid">
+      <button class="q-card act" data-q="phd" onclick="setQuota('phd')">
+        <div class="q-num">10<span class="q-unit">/yr</span></div>
+        <div class="q-lbl">PhD or MPhil student under Prof. Gonzales</div>
+      </button>
+      <button class="q-card" data-q="ma" onclick="setQuota('ma')">
+        <div class="q-num">4<span class="q-unit">/yr</span></div>
+        <div class="q-lbl">MA student with research experience under him</div>
+      </button>
+      <button class="q-card" data-q="ug" onclick="setQuota('ug')">
+        <div class="q-num">3<span class="q-unit">/yr</span></div>
+        <div class="q-lbl">Undergraduate with research experience under him</div>
+      </button>
+      <button class="q-card" data-q="other" onclick="setQuota('other')">
+        <div class="q-num">1<span class="q-unit">/yr</span></div>
+        <div class="q-lbl">All other applicants</div>
+      </button>
+    </div>
+    <div class="q-detail" id="quotaDetail"></div>
+  </section>
+
+  <section class="grid-2">
+    <!-- INTERACTIVE 5-STAGE LIFECYCLE -->
+    <article class="panel" id="process">
+      <div class="panel-hdr">
+        <h2 class="panel-title">Request Lifecycle</h2>
+        <span class="mono" id="rpMeta1">5 TRANSPARENT STAGES</span>
+      </div>
+      <div class="stage-tabs">
+        <button class="st-btn act" data-s="0" onclick="setStage(0)"><span class="st-name">01 · Under review</span><span class="st-tag">In progress</span></button>
+        <button class="st-btn" data-s="1" onclick="setStage(1)"><span class="st-name">02 · Correction / amendment required</span><span class="st-tag">Your action</span></button>
+        <button class="st-btn" data-s="2" onclick="setStage(2)"><span class="st-name">03 · Declined</span><span class="st-tag">Closed</span></button>
+        <button class="st-btn" data-s="3" onclick="setStage(3)"><span class="st-name">04 · Successful, drafting letter</span><span class="st-tag">Accepted</span></button>
+        <button class="st-btn" data-s="4" onclick="setStage(4)"><span class="st-name">05 · Successful, letter sent</span><span class="st-tag">Delivered</span></button>
+      </div>
+      <div class="st-detail" id="stageDetail"></div>
+    </article>
+
+    <!-- LIVE DOSSIER READINESS CHECKLIST -->
+    <article class="panel">
+      <div class="panel-hdr">
+        <h2 class="panel-title">Dossier Readiness</h2>
+        <span class="mono" id="readyLabel">0 / 4 PREPARED</span>
+      </div>
+      <div class="prog-bar-wrap">
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+      <div class="chk-list">
+        <label class="chk-item"><input type="checkbox" onchange="updateReady()"/><span><strong>CV (Required)</strong> — plus your relationship with Prof. Gonzales, relevant coursework/research, and concrete examples of strengths.</span></label>
+        <label class="chk-item"><input type="checkbox" onchange="updateReady()"/><span><strong>Goals &amp; Program Fit</strong> — explain why you are applying and why each program, role, or award fits your trajectory.</span></label>
+        <label class="chk-item"><input type="checkbox" onchange="updateReady()"/><span><strong>Destinations &amp; Deadlines</strong> — exact institution, department, program/role, submission method, deadline, and timezone.</span></label>
+        <label class="chk-item"><input type="checkbox" onchange="updateReady()"/><span><strong>Research Proposal / Evidence</strong> — required proposal (or summary) for MPhil/PhD study; optional certificates or outputs beside claims.</span></label>
+      </div>
+    </article>
+  </section>
+
+  <div class="note-strip" id="rpPrivacyNote">
+    <strong>Record Verification &amp; Privacy:</strong> System-generated request PDFs include a unique QR code, record ID, revision ID, and fingerprint for authenticity checks without exposing private contacts, uploaded evidence, or confidential letters. Saved drafts can be resumed anytime and prior revisions are preserved.
+  </div>
+
+  <footer class="foot" id="rpFoot">RP · Recommendation Portal · Wilkinson Daniel Wong Gonzales · For course-use research ethics, visit <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.</footer>
+</main>
+
+<script>
+(() => {
+  const QUOTAS_I18N = {
+    en: {
+      phd: "<strong>Up to 10 destinations per annual window</strong> (resets on the anniversary of your first submission, e.g., Sep 2026 → Sep 2027). Saved drafts use zero quota; canceled requests restore quota; declined requests do not. Need more? Save your draft and submit <strong>Appeal and request more letters</strong>.",
+      ma: "<strong>Up to 4 destinations per annual window</strong> for MA students with documented research experience under Prof. Gonzales. Annual window resets on your first submission anniversary. Case-by-case appeals for additional destinations are supported directly inside RP.",
+      ug: "<strong>Up to 3 destinations per annual window</strong> for undergraduate students with documented research experience under Prof. Gonzales. Allow at least seven working days for review plus time for any requested revisions.",
+      other: "<strong>Up to 1 destination per annual window</strong> for all other applicants. All requests remain subject to acceptance and the strength of supporting materials provided."
+    },
+    "zh-Hant": {
+      phd: "<strong>每個年度週期最多可申請 10 個目標機構</strong>（自首次提交日起計滿一年重置，例如 2026 年 9 月 → 2027 年 9 月）。草稿不佔用配額；已取消申請將退回配額；未獲接納之申請則不退回。如需額外配額，請先儲存草稿並提交<strong>「申請增加推薦信配額」</strong>。",
+      ma: "<strong>每個年度週期最多可申請 4 個目標機構</strong>，適用於曾於 Gonzales 教授指導下具備研究經驗之 MA 學生。年度週期於首次提交週年日重置，並支援於系統內按個別情況申請追加配額。",
+      ug: "<strong>每個年度週期最多可申請 3 個目標機構</strong>，適用於曾於 Gonzales 教授指導下參與研究之本科生。請至少預留七個工作天審核及可能之補充修改時間。",
+      other: "<strong>每個年度週期最多可申請 1 個目標機構</strong>，適用於所有其他申請人。所有申請均須經審核決定是否接納，並視乎所提交支持材料之充實程度而定。"
+    },
+    "zh-Hans": {
+      phd: "<strong>每个年度周期最多可申请 10 个目标机构</strong>（自首次提交日起满一年重置，例如 2026 年 9 月 → 2027 年 9 月）。草稿不占用配额；已取消申请将退回配额；未获接纳的申请则不退回。如需额外配额，请先保存草稿并提交<strong>“申请增加推荐信配额”</strong>。",
+      ma: "<strong>每个年度周期最多可申请 4 个目标机构</strong>，适用于曾在 Gonzales 教授指导下具备研究经验的 MA 学生。年度周期于首次提交周年日重置，并支持在系统内按个别情况申请追加配额。",
+      ug: "<strong>每个年度周期最多可申请 3 个目标机构</strong>，适用于曾在 Gonzales 教授指导下参与研究的本科生。请至少预留七个工作日审核及可能的补充修改时间。",
+      other: "<strong>每个年度周期最多可申请 1 个目标机构</strong>，适用于所有其他申请人。所有申请均须经审核决定是否接纳，并视所提交支持材料的充实程度而定。"
+    },
+    lnu: {
+      phd: "<strong>Muí ní té tsuè 10 destinatiôns</strong> (uî thau-tsit-paí submît khí tsit-ní resêt). Drâfts bo count; withdrawn e credît bâck; declinêd be credît bâck.",
+      ma: "<strong>Muí ní té tsuè 4 destinatiôns</strong>, ho' bat kap Prof. Gonzales tsô gién-kiù e MA hak-seūng.",
+      ug: "<strong>Muí ní té tsuè 3 destinatiôns</strong>, ho' bat kap Prof. Gonzales tsô gién-kiù e undergraduatê hak-seūng.",
+      other: "<strong>Muí ní té tsuè 1 destinatiòn</strong>, ho' ló'ng-tsò'ng othèr applicânts."
+    }
+  };
+  const STAGES_I18N = {
+    en: [
+      "<strong>Under review:</strong> Your submitted dossier is being assessed. Please allow at least seven working days. Submission does not guarantee acceptance.",
+      "<strong>Correction / amendment required:</strong> Check dashboard feedback, refine your answers or uploads, and submit a clean revision (all earlier versions remain preserved).",
+      "<strong>Declined:</strong> The request will not proceed; an accompanying reason is provided. Declined destinations count toward your annual allowance.",
+      "<strong>Successful, drafting letter:</strong> Your request is accepted and Prof. Gonzales is preparing the confidential recommendation letter (not yet delivered).",
+      "<strong>Successful, letter sent:</strong> Prof. Gonzales has recorded delivery to the relevant institution, portal, or employer."
+    ],
+    "zh-Hant": [
+      "<strong>審核中：</strong>已收到您的申請材料並正在評估中，請至少預留七個工作天。提交申請並不保證必然獲接納。",
+      "<strong>需要補充或修改材料：</strong>請查閱系統內的審核意見，完善相關內容或附件後重新提交（所有過往版本均會完整保留）。",
+      "<strong>未獲接納：</strong>此項申請將不會繼續處理，並會附簡要說明。未獲接納之申請仍會計入年度配額。",
+      "<strong>已接納，正在撰寫推薦信：</strong>您的申請已獲批准，Gonzales 教授正撰寫保密推薦信（尚未寄出）。",
+      "<strong>已接納，推薦信已寄出：</strong>Gonzales 教授已完成並登記推薦信遞交至相關院校、網申系統或僱主。"
+    ],
+    "zh-Hans": [
+      "<strong>审核中：</strong>已收到您的申请材料并正在评估中，请至少预留七个工作日。提交申请并不保证必然获接纳。",
+      "<strong>需要补充或修改材料：</strong>请查阅系统内的审核意见，完善相关内容或附件后重新提交（所有过往版本均会完整保留）。",
+      "<strong>未获接纳：</strong>此项申请将不会继续处理，并会附简要说明。未获接纳的申请仍会计入年度配额。",
+      "<strong>已接纳，正在撰写推荐信：</strong>您的申请已获批准，Gonzales 教授正撰写保密推荐信（尚未寄出）。",
+      "<strong>已接纳，推荐信已寄出：</strong>Gonzales 教授已完成并登记推荐信递交至相关院校、网申系统或雇主。"
+    ],
+    lnu: [
+      "<strong>Undèr revièw:</strong> Í-kīng siū-tióh lí e dossièr. Tshiáⁿ tán at leâst tshít-ge working dâys.",
+      "<strong>Need correctiòn / amendmênt:</strong> Khuâⁿ dashboârd feedbâck, updâte lí e answèrs a-sī uploâds, tapôs submît cleàn revisiòn.",
+      "<strong>Declinêd:</strong> Tsî-ge requêst be proceêd, kap e count ti lí e annuàl allowancê.",
+      "<strong>Successfùl, draftìng lettèr:</strong> Approvêd! Prof. Gonzales tng-teh siá confidentiàl recommendatiòn phuē.",
+      "<strong>Successfùl, lettèr sênt:</strong> Prof. Gonzales í-kīng kià recommendatiòn phuē ho' lí e tua-óh, portàl a-sī employèr."
+    ]
+  };
+  let activeQ = "phd", activeS = 0, rpLang = "en";
+  window.setQuota = function(k) {
+    activeQ = k || activeQ;
+    document.querySelectorAll(".q-card").forEach(b => b.classList.toggle("act", b.dataset.q === activeQ));
+    document.getElementById("quotaDetail").innerHTML = (QUOTAS_I18N[rpLang] || QUOTAS_I18N.en)[activeQ];
+  };
+  window.setStage = function(idx) {
+    activeS = Number.isFinite(idx) ? idx : activeS;
+    document.querySelectorAll(".st-btn").forEach(b => b.classList.toggle("act", Number(b.dataset.s) === activeS));
+    document.getElementById("stageDetail").innerHTML = (STAGES_I18N[rpLang] || STAGES_I18N.en)[activeS];
+  };
+  window.updateReady = function() {
+    const boxes = Array.from(document.querySelectorAll(".chk-item input"));
+    let n = 0;
+    boxes.forEach(cb => {
+      cb.parentElement.classList.toggle("done", cb.checked);
+      if (cb.checked) n++;
+    });
+    document.getElementById("progFill").style.width = ((n / boxes.length) * 100) + "%";
+    const lbl = document.getElementById("readyLabel");
+    if (rpLang === "zh-Hant") lbl.textContent = n === boxes.length ? "已完成 4 / 4 · 可提交 ✓" : `已完成 ${n} / ${boxes.length} 項`;
+    else if (rpLang === "zh-Hans") lbl.textContent = n === boxes.length ? "已完成 4 / 4 · 可提交 ✓" : `已完成 ${n} / ${boxes.length} 项`;
+    else lbl.textContent = n === boxes.length ? "4 / 4 READY TO SUBMIT ✓" : `${n} / ${boxes.length} PREPARED`;
+  };
+  setQuota("phd");
+  setStage(0);
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if (d.type === 'setLang' && d.lang) {
+      rpLang = ["en", "zh-Hant", "zh-Hans", "lnu"].includes(d.lang) ? d.lang : "en";
+      document.documentElement.lang = rpLang;
+      const R = {
+        en: {
+          topL: "RP · 02 // RECOMMENDATION PORTAL", topR: "ALLOW ≥ 7 WORKING DAYS FOR REVIEW",
+          h1: ["Request, track", "& manage_"],
+          lead: "One portal for further study, academic and non-academic employment, and award recommendations. Sign in with Google or an email verification code to save drafts, reuse prior materials, and track each destination through delivery.",
+          btns: ["Open RP / Sign in ↗", "Check Letter Allowance ↓"],
+          pts: ["Annual Letter Allowance", "Request Lifecycle", "Dossier Readiness"],
+          metas: ["SELECT YOUR APPLICANT CATEGORY", "5 TRANSPARENT STAGES"],
+          unit: "/yr",
+          qLbls: ["PhD or MPhil student under Prof. Gonzales", "MA student with research experience under him", "Undergraduate with research experience under him", "All other applicants"],
+          stages: ["01 · Under review", "02 · Correction / amendment required", "03 · Declined", "04 · Successful, drafting letter", "05 · Successful, letter sent"],
+          stTags: ["In progress", "Your action", "Closed", "Accepted", "Delivered"],
+          checks: [
+            "<strong>CV (Required)</strong> — plus your relationship with Prof. Gonzales, relevant coursework/research, and concrete examples of strengths.",
+            "<strong>Goals &amp; Program Fit</strong> — explain why you are applying and why each program, role, or award fits your trajectory.",
+            "<strong>Destinations &amp; Deadlines</strong> — exact institution, department, program/role, submission method, deadline, and timezone.",
+            "<strong>Research Proposal / Evidence</strong> — required proposal (or summary) for MPhil/PhD study; optional certificates or outputs beside claims."
+          ],
+          priv: "<strong>Record Verification &amp; Privacy:</strong> System-generated request PDFs include a unique QR code, record ID, revision ID, and fingerprint for authenticity checks without exposing private contacts, uploaded evidence, or confidential letters. Saved drafts can be resumed anytime and prior revisions are preserved.",
+          foot: 'RP · Recommendation Portal · Wilkinson Daniel Wong Gonzales · For course-use research ethics, visit <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.'
+        },
+        "zh-Hant": {
+          topL: "RP · 02 // 推薦信申請系統", topR: "請預留至少 7 個工作天審核",
+          h1: ["申請與管理", "推薦信_"],
+          lead: "統一處理升學、學術與非學術職位及獎項推薦信申請。可使用 Google 或電郵驗證碼登入以儲存草稿、重用過往材料，並即時追蹤每一封推薦信之遞交進度。",
+          btns: ["開啟推薦信系統 ↗", "查閱年度配額 ↓"],
+          pts: ["年度推薦信配額", "申請處理進度", "申請材料自查清單"],
+          metas: ["選擇申請人身份類別", "五個透明審核階段"],
+          unit: "/年",
+          qLbls: ["Gonzales 教授指導之 PhD／MPhil 學生", "曾於其指導下參與研究之 MA 學生", "曾於其指導下參與研究之本科生", "其他申請人"],
+          stages: ["01 · 審核中", "02 · 需要補充或修改材料", "03 · 未獲接納", "04 · 已接納，正在撰寫推薦信", "05 · 已接納，推薦信已寄出"],
+          stTags: ["進行中", "待您操作", "已結束", "已接納", "已寄出"],
+          checks: [
+            "<strong>個人履歷（必填）</strong>—— 並說明與 Gonzales 教授之師生或研究關係、修讀課程／研究經歷，以及具體優勢實例。",
+            "<strong>申請目標與項目契合度</strong>—— 闡述申請動機，以及目標課程、職位或獎項如何配合您的學術與職涯規劃。",
+            "<strong>目標機構與截止日期</strong>—— 列明準確院校、學系、課程／職位名稱、提交方式、截止日期與所屬時區。",
+            "<strong>研究計劃書／佐證材料</strong>—— 申請 MPhil／PhD 必須提交研究計劃（或摘要）；可附證書或學術成果作為佐證。"
+          ],
+          priv: "<strong>紀錄驗證與私隱保護：</strong>系統自動生成之申請 PDF 附有專屬二維碼、紀錄編號、修訂編號及數碼指紋，可供真偽核驗，且絕不洩露個人聯絡資料、上載附件或保密推薦信內容。草稿可隨時續填，過往修訂版本亦會完整保存。",
+          foot: 'RP · 推薦信申請系統 · Wilkinson Daniel Wong Gonzales · 如需課程研究倫理審查，請前往 <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS 系統 ↗</a>。'
+        },
+        "zh-Hans": {
+          topL: "RP · 02 // 推荐信申请系统", topR: "请预留至少 7 个工作日审核",
+          h1: ["申请与管理", "推荐信_"],
+          lead: "统一处理升学、学术与非学术职位及奖项推荐信申请。可使用 Google 或邮箱验证码登录以保存草稿、复用过往材料，并实时追踪每一封推荐信的递交进度。",
+          btns: ["打开推荐信系统 ↗", "查阅年度配额 ↓"],
+          pts: ["年度推荐信配额", "申请处理进度", "申请材料自查清单"],
+          metas: ["选择申请人身份类别", "五个透明审核阶段"],
+          unit: "/年",
+          qLbls: ["Gonzales 教授指导的 PhD／MPhil 学生", "曾在其指导下参与研究的 MA 学生", "曾在其指导下参与研究的本科生", "其他申请人"],
+          stages: ["01 · 审核中", "02 · 需要补充或修改材料", "03 · 未获接纳", "04 · 已接纳，正在撰写推荐信", "05 · 已接纳，推荐信已寄出"],
+          stTags: ["进行中", "待您操作", "已结束", "已接纳", "已寄出"],
+          checks: [
+            "<strong>个人简历（必填）</strong>—— 并说明与 Gonzales 教授的师生或研究关系、修读课程／研究经历，以及具体优势实例。",
+            "<strong>申请目标与项目契合度</strong>—— 阐述申请动机，以及目标课程、职位或奖项如何契合您的学术与职业规划。",
+            "<strong>目标机构与截止日期</strong>—— 列明准确院校、院系、课程／职位名称、提交方式、截止日期与所属时区。",
+            "<strong>研究计划书／佐证材料</strong>—— 申请 MPhil／PhD 必须提交研究计划（或摘要）；可附证书或学术成果作为佐证。"
+          ],
+          priv: "<strong>记录验证与隐私保护：</strong>系统自动生成的申请 PDF 附有专属二维码、记录编号、修订编号及数字指纹，可供真伪核验，且绝不泄露个人联系信息、上传附件或保密推荐信内容。草稿可随时续填，过往修订版本亦会完整保存。",
+          foot: 'RP · 推荐信申请系统 · Wilkinson Daniel Wong Gonzales · 如需课程研究伦理审查，请前往 <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS 系统 ↗</a>。'
+        },
+        lnu: {
+          topL: "RP · 02 // RECOMMENDATION PHUĒ PORTÀL", topR: "TSHIÁⁿ TÁN ≥ 7 WORKING DÂYS",
+          h1: ["Requêst, trâck", "& managê_"],
+          lead: "Tsit-ge portàl parà furthèr studỳ, academîc / non-academîc jôbs kap awârd recommendatiòn phuē. Ing Googlè a-sī email codê sign ìn to e-saî sâve drâfts kap trâck deliverỳ.",
+          btns: ["Khuī RP / Sign ìn ↗", "Khuâⁿ Annual Allowancê ↓"],
+          pts: ["Annual Letter Allowancê", "Request Lifecyclè", "Dossier Readinêss"],
+          metas: ["SUÁN LÍ E CATEGORỲ", "GŌ'-GE TRANSPARENT STAGÊS"],
+          unit: "/ní",
+          qLbls: ["Prof. Gonzales e PhD a-sī MPhil hak-seūng", "Bat kap Prof. Gonzales tsô gién-kiù e MA hak-seūng", "Bat kap Prof. Gonzales tsô gién-kiù e undergraduatê", "Ló'ng-tsò'ng othèr applicânts"],
+          stages: ["01 · Undèr revièw", "02 · Need correctiòn / amendmênt", "03 · Declinêd", "04 · Successfùl, draftìng lettèr", "05 · Successfùl, lettèr sênt"],
+          stTags: ["In progrêss", "Lí e actiòn", "Clôsed", "Acceptêd", "Deliverêd"],
+          checks: [
+            "<strong>CV (Requirêd)</strong> — kap lí kap Prof. Gonzales e relationshîp, clâss / gién-kiù kap concrete examplês.",
+            "<strong>Goâls & Progràm Fît</strong> — explaìn ui-shammíh lí applỳ kap tsiûⁿ-wâ fit lí e trajectorỳ.",
+            "<strong>Destinatiôns & Deadlinês</strong> — exâct tua-óh, departmênt, progràm, submissiòn methôd, deadlîne kap timezonè.",
+            "<strong>Research Proposàl / Evidencê</strong> — MPhil/PhD aî u proposàl; optionàl certificatês a-sī outpûts."
+          ],
+          priv: "<strong>Recôrd Verificatiòn & Privacỳ:</strong> System-generatêd PDFs u QR codê, record ID kap fingerprînt parà authenticitỳ chêck — bo expôse privâte contâcts, uploâds a-sī confidentiàl lettèrs.",
+          foot: 'RP · Recommendation Phuē Portàl · Wilkinson Daniel Wong Gonzales · Parà course-use ethîcs, khî <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.'
+        }
+      }[rpLang];
+      if (R) {
+        document.getElementById("rpTopLeft").textContent = R.topL;
+        document.getElementById("rpTopRight").textContent = R.topR;
+        const h1 = document.querySelector(".step-h"); if (h1) h1.innerHTML = `${R.h1[0]}<span class="s2">${R.h1[1]}</span>`;
+        const ld = document.querySelector(".lead"); if (ld) ld.textContent = R.lead;
+        const b1 = document.querySelector(".btn-dark"), b2 = document.querySelector(".btn-soft");
+        if (b1) b1.textContent = R.btns[0]; if (b2) b2.textContent = R.btns[1];
+        document.querySelectorAll(".panel-title").forEach((el, i) => { if (R.pts[i]) el.textContent = R.pts[i]; });
+        R.metas.forEach((m, i) => { const el = document.getElementById("rpMeta" + i); if (el) el.textContent = m; });
+        document.querySelectorAll(".q-unit").forEach(el => { el.textContent = R.unit; });
+        document.querySelectorAll(".q-lbl").forEach((el, i) => { if (R.qLbls[i]) el.textContent = R.qLbls[i]; });
+        document.querySelectorAll(".st-name").forEach((el, i) => { if (R.stages[i]) el.textContent = R.stages[i]; });
+        document.querySelectorAll(".st-tag").forEach((el, i) => { if (R.stTags[i]) el.textContent = R.stTags[i]; });
+        document.querySelectorAll(".chk-item span").forEach((el, i) => { if (R.checks[i]) el.innerHTML = R.checks[i]; });
+        document.getElementById("rpPrivacyNote").innerHTML = R.priv;
+        document.getElementById("rpFoot").innerHTML = R.foot;
+        setQuota(activeQ);
+        setStage(activeS);
+        updateReady();
+      }
+      reportH();
+    }
+  });
+  let lastH = 0;
+  function reportH() {
+    const el = document.querySelector(".rp"); if (!el) return;
+    const h = Math.ceil(el.getBoundingClientRect().height) + 12;
+    if (Math.abs(h - lastH) < 4) return;
+    lastH = h;
+    try { window.parent.postMessage({ type: "embedHeight", id: "recs", height: h }, "*"); } catch (_) {}
+  }
+  if (window.ResizeObserver) new ResizeObserver(reportH).observe(document.querySelector(".rp"));
+  window.addEventListener("resize", reportH);
+  reportH();
+})();
+</script>
+</body>
+</html>

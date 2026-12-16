@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research Themes — Wilkinson Daniel Wong Gonzales</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; }
+  :root {
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+    --ink: #0a0a0a;
+    --ink-2: #2b2b2b;
+    --mid: #595959;
+    --muted: #7c7c7c;
+    --hair: rgba(10, 10, 10, 0.10);
+    --hair-strong: rgba(10, 10, 10, 0.22);
+    --surface: rgba(255, 255, 255, 0.84);
+    --pill: rgba(10, 10, 10, 0.065);
+  }
+  html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html, body {
+    margin: 0; padding: 0; width: 100%;
+    background: transparent; color: var(--ink);
+    font-family: var(--sans); font-size: 14.5px; line-height: 1.56;
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+
+  .wc-wrap { display: flex; flex-direction: column; gap: 12px; padding: 2px 0 6px; }
+  .wc-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px 14px; padding-bottom: 10px; border-bottom: 1px solid var(--hair);
+  }
+  .wc-lead {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--mid);
+  }
+  .wc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .wc-btn {
+    background: var(--pill); color: var(--ink-2); border: none; border-radius: 2px;
+    padding: 6px 11px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em;
+    text-transform: uppercase; cursor: pointer; transition: background 0.16s ease, color 0.16s ease;
+  }
+  .wc-btn:hover, .wc-btn.act { background: var(--ink); color: #fff; }
+
+  /* 1. Word Cloud Stage — Clean, Generously Spaced, Zero-Overlap Click Targets */
+  .cloud-stage {
+    position: relative; width: 100%; height: 296px; overflow: hidden;
+    user-select: none; -webkit-user-select: none;
+  }
+  svg#cloudSvg { width: 100%; height: 100%; display: block; }
+
+  @keyframes threadDraw { from { stroke-dashoffset: 360; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+  .co-thread {
+    fill: none; stroke: rgba(10, 10, 10, 0.34);
+    stroke-dasharray: 360; pointer-events: none;
+    animation: threadDraw 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .wc-node {
+    cursor: pointer;
+    transition: opacity 0.24s ease;
+  }
+  .wc-node .wc-bg {
+    fill: rgba(10, 10, 10, 0);
+    transition: fill 0.18s ease, stroke 0.18s ease;
+    stroke: transparent; stroke-width: 1;
+  }
+  .wc-node:hover .wc-bg,
+  .wc-node.hot .wc-bg {
+    fill: rgba(10, 10, 10, 0.075);
+    stroke: rgba(10, 10, 10, 0.18);
+  }
+  .wc-node.peer .wc-bg {
+    fill: rgba(10, 10, 10, 0.04);
+  }
+  .wc-node.sel .wc-bg {
+    fill: #0a0a0a !important;
+    stroke: #0a0a0a !important;
+  }
+  .wc-node text {
+    font-family: var(--sans); letter-spacing: -0.03em;
+    pointer-events: none; transition: fill 0.18s ease;
+  }
+  .wc-node.hot text { fill: #000000 !important; }
+  .wc-node.sel text { fill: #ffffff !important; }
+  .wc-node.dim { opacity: 0.22; }
+
+  /* 2. Interactive 3D Rotatable Abstract Keyword Network Stage */
+  .net3d-stage {
+    display: none; position: relative; width: 100%; height: 392px;
+    background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0.92) 0%, rgba(242,242,242,0.72) 100%);
+    border: 1px solid rgba(10,10,10,0.085); border-radius: 3px; overflow: hidden;
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .net3d-stage.open { display: block; }
+  canvas#kwNet3d { width: 100%; height: 100%; display: block; cursor: grab; }
+  canvas#kwNet3d:active { cursor: grabbing; }
+  .net3d-hud {
+    position: absolute; top: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 5px; z-index: 4;
+  }
+  .hud-btn {
+    background: rgba(255,255,255,0.88); color: var(--ink); border: 1px solid rgba(10,10,10,0.14);
+    border-radius: 2px; padding: 4px 8px; font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .hud-btn:hover, .hud-btn.act { background: #0a0a0a; color: #fff; border-color: #0a0a0a; }
+  .net3d-legend {
+    position: absolute; left: 12px; bottom: 10px; pointer-events: none;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--mid); background: rgba(255,255,255,0.78); padding: 4px 8px; border-radius: 2px;
+  }
+
+  /* 3. Informative Visitor Theme Dossier Strip — Moodboard GREYDIENT tonal panel (ZERO bold bars!) */
+  .dossier {
+    background: linear-gradient(135deg, rgba(10,10,10,0.032) 0%, rgba(255,255,255,0.92) 100%);
+    padding: 13px 16px; border: 1px solid rgba(10, 10, 10, 0.085); border-radius: 3px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px;
+    min-height: 66px;
+  }
+  .dos-main { flex: 1; min-width: 220px; }
+  .dos-kicker {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--mid); margin-bottom: 3px;
+  }
+  .dos-text { font-size: 13.5px; color: var(--ink-2); line-height: 1.48; }
+  .dos-text strong { color: var(--ink); font-weight: 700; }
+  .dos-peers { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .peer-chip {
+    background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 1px solid rgba(10,10,10,0.12);
+    border-radius: 2px; padding: 5px 10px; font-family: var(--mono); font-size: 10.5px; cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .peer-chip:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* 4. Compact Theme Index Mode */
+  #themeList { display: none; flex-wrap: wrap; gap: 7px 9px; padding: 10px 2px; }
+  #themeList.open { display: flex; }
+  .list-pill {
+    background: var(--pill); border: none; border-radius: 2px; padding: 7px 12px; cursor: pointer;
+    font-family: var(--sans); font-size: 13.5px; font-weight: 600; color: var(--ink);
+    display: inline-flex; align-items: baseline; gap: 6px; transition: all 0.16s ease;
+  }
+  .list-pill span { font-family: var(--mono); font-size: 10px; color: var(--mid); }
+  .list-pill:hover, .list-pill.sel { background: var(--ink); color: #fff; }
+  .list-pill:hover span, .list-pill.sel span { color: rgba(255,255,255,0.72); }
+
+  @media (max-width: 560px) {
+    .cloud-stage { height: 274px; }
+    .net3d-stage { height: 330px; }
+    .dossier { padding: 11px 13px; }
+    .dos-text { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="wc-wrap">
+  <div class="wc-bar">
+    <span class="wc-lead" id="wcStatus">CLICK ANY TOPIC TO FILTER · SWITCH TO 3D NETWORK TO EXPLORE ABSTRACT COLLOCATIONS</span>
+    <div class="wc-tools">
+      <button class="wc-btn act" id="modeCloud" type="button" onclick="setMode('cloud')">Word Cloud</button>
+      <button class="wc-btn" id="modeNet" type="button" onclick="setMode('network')">3D Network</button>
+      <button class="wc-btn" id="modeList" type="button" onclick="setMode('list')">Index</button>
+      <button class="wc-btn" id="btnReset" type="button" onclick="selectTopic(null)" style="display:none;">Clear Filter ×</button>
+    </div>
+  </div>
+
+  <div class="cloud-stage" id="cloudStage">
+    <svg id="cloudSvg" role="img" aria-label="Interactive research topics word cloud">
+      <g id="threadLayer"></g>
+      <g id="wordLayer"></g>
+    </svg>
+  </div>
+
+  <div class="net3d-stage" id="net3dStage">
+    <canvas id="kwNet3d" aria-label="Interactive 3D rotatable research keyword co-occurrence network"></canvas>
+    <div class="net3d-hud">
+      <button class="hud-btn act" id="kwSpinBtn" type="button" onclick="toggleKwSpin()">Auto-Spin</button>
+      <button class="hud-btn" type="button" onclick="zoomKw3d(1.18)" title="Zoom in">+</button>
+      <button class="hud-btn" type="button" onclick="zoomKw3d(0.84)" title="Zoom out">−</button>
+      <button class="hud-btn" id="kwResetBtn" type="button" onclick="resetKw3d()">Reset 3D</button>
+    </div>
+    <div class="net3d-legend" id="kwLegend">DRAG TO ROTATE 3D · HEAVIER LINES = STRONGER ABSTRACT CO-OCCURRENCE · CLICK NODE TO FILTER</div>
+  </div>
+
+  <div id="themeList"></div>
+
+  <div class="dossier" id="dossierBox">
+    <div class="dos-main">
+      <div class="dos-kicker" id="dosKicker">ABSTRACT CO-OCCURRENCE MAP // 79 WORKS &amp; ABSTRACTS</div>
+      <div class="dos-text" id="dosText">Hover over any research theme to trace collocated keywords from Dr. Gonzales's abstracts, or click any word to filter publications below.</div>
+    </div>
+    <div class="dos-peers" id="dosPeers"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const GLOSS = {
+    "World Englishes": "Postcolonial and emergent Asian varieties of English across Hong Kong, the Philippines, and Singapore.",
+    "Sociolinguistics": "How age, gender, ethnicity, mobility, and social meaning shape everyday language variation and change.",
+    "Hong Kong English": "Phonetic, syntactic, and discourse innovations in contemporary Hong Kong multilingual spaces.",
+    "Language contact": "Structural convergence, hybridity, and grammaticalization when diverse speech communities interact.",
+    "Lánnang-uè": "A unique contact variety spoken by the Chinese Filipino (Lannang) community blending Hokkien, Tagalog, English, and Spanish.",
+    "Variation": "Quantitative variationist analysis of phonological, morphosyntactic, and pragmatic features.",
+    "Philippine languages": "Typological diversity, contact ecologies, and language change across the Philippines.",
+    "Multilingualism": "Lived multilingual repertoires across urban Asia, higher education, and digital communication.",
+    "Corpus": "Large-scale spoken, written, and web-derived corpora (including CoSEM & TCOPE) powering empirical linguistic discovery.",
+    "Identity": "Indexicality, belonging, and social positioning enacted through everyday linguistic choices.",
+    "Philippine English": "Structural nativization, acceptability, and regional variation in Philippine Englishes.",
+    "Translanguaging": "Fluid movement across named languages in classrooms, malls, and online communities.",
+    "Applied linguistics": "Bridging sociolinguistic theory with language education, equity, and real-world communication.",
+    "Singapore English": "Ethnic and gender patterns in Colloquial Singapore English discourse particles and syntax.",
+    "Sociophonetics": "Acoustic and perceptual patterns such as English (r) and uptalk across urban communities.",
+    "Code-switching": "Trilingual and bilingual switching practices including Hokaglish in Chinese Filipino discourse.",
+    "Linguistic landscape": "Public signage, visual multilingualism, and spatial semiotics in Hong Kong and Southeast Asia.",
+    "Discourse particles": "Pragmatic particles indexing stance, solidarity, and social identity in Asian Englishes.",
+    "Gender": "Language, gender, and sexuality in variationist and discourse-analytic perspectives.",
+    "Hokaglish": "Trilingual Hokkien–Tagalog–English code-switching practices in Manila and diaspora communities.",
+    "Cantonese": "Cantonese–English contact dynamics and phonological/pragmatic transfer in Hong Kong.",
+    "Hokkien": "Southern Min heritage varieties and their contact evolution across Southeast Asia.",
+    "Digital discourse": "Multimodal and online communication practices across social media, messaging corpora, and GenAI literacy.",
+    "Language change": "Apparent-time and real-time trajectories of grammaticalization and phonetic shift."
+  };
+
+  const KW_ZH = {
+    "World Englishes": ["世界英語", "世界英语", "涵蓋香港、菲律賓與新加坡等亞洲及後殖民英語變體研究。", "涵盖香港、菲律宾与新加坡等亚洲及后殖民英语变体研究。"],
+    "Sociolinguistics": ["社會語言學", "社会语言学", "探討年齡、性別、族裔、流動性與社會意義如何塑造日常語言變異與演變。", "探讨年龄、性别、族裔、流动性与社会意义如何塑造日常语言变异与演变。"],
+    "Hong Kong English": ["香港英語", "香港英语", "分析當代香港多語空間中的語音、句法及話語創新現象。", "分析当代香港多语空间中的语音、句法及话语创新现象。"],
+    "Language contact": ["語言接觸", "语言接触", "研究多元言語社群互動下的結構趨同、混合語生成與語法化歷程。", "研究多元言语社群互动下的结构趋同、混合语生成与语法化历程。"],
+    "Lánnang-uè": ["咱人話 (Lánnang-uè)", "咱人话 (Lánnang-uè)", "菲律賓華人（咱人）社群獨特之接觸語言，融合閩南語、他加祿語、英語與西班牙語。", "菲律宾华人（咱人）社群独特的接触语言，融合闽南语、他加禄语、英语与西班牙语。"],
+    "Variation": ["語言變異", "语言变异", "以量化變異語言學方法剖析音系、形態句法與語用特徵。", "以量化变异语言学方法剖析音系、形态句法与语用特征。"],
+    "Philippine languages": ["菲律賓語言", "菲律宾语言", "探討菲律賓群島之語言類型多樣性、接觸生態與歷時演變。", "探讨菲律宾群岛的语言类型多样性、接触生态与历时演变。"],
+    "Multilingualism": ["多語現象", "多语现象", "關注亞洲都會、高等教育與數碼交流中的真實多語實踐。", "关注亚洲都会、高等教育与数码交流中的真实多语实践。"],
+    "Corpus": ["語料庫語言學", "语料库语言学", "建構並分析大型口語、書面及社交媒體語料庫（如 CoSEM 與 TCOPE）。", "建构并分析大型口语、书面及社交媒体语料库（如 CoSEM 与 TCOPE）。"],
+    "Identity": ["身份認同", "身份认同", "剖析日常語言選擇所建構之索引意義、歸屬感與社會定位。", "剖析日常语言选择所建构的索引意义、归属感与社会定位。"],
+    "Philippine English": ["菲律賓英語", "菲律宾英语", "研究菲律賓英語之本土化結構、可接受度與區域變異。", "研究菲律宾英语的本土化结构、可接受度与区域变异。"],
+    "Translanguaging": ["超語實踐", "超语实践", "考察課堂、商場及網絡社群中跨越命名語言邊界的流動交際。", "考察课堂、商场及网络社群中跨越命名语言边界的流动交际。"],
+    "Applied linguistics": ["應用語言學", "应用语言学", "連結社會語言學理論與語言教育、公平性及真實世界溝通。", "连接社会语言学理论与语言教育、公平性及真实世界沟通。"],
+    "Singapore English": ["新加坡英語", "新加坡英语", "探討新加坡口語英語話語小品詞與句法的族裔及性別分佈。", "探讨新加坡口语英语话语小品词与句法的族裔及性别分布。"],
+    "Sociophonetics": ["社會語音學", "社会语音学", "結合聲學與感知實驗分析英語捲舌音 (r) 與升調（uptalk）等音變。", "结合声学与感知实验分析英语卷舌音 (r) 与升调（uptalk）等音变。"],
+    "Code-switching": ["語碼轉換", "语码转换", "分析菲律賓華人社群中三語及雙語語碼轉換（包括 Hokaglish）。", "分析菲律宾华人社群中三语及双语语码转换（包括 Hokaglish）。"],
+    "Linguistic landscape": ["語言景觀", "语言景观", "考察香港及東南亞公共空間標牌、視覺多語與空間符號學。", "考察香港及东南亚公共空间标牌、视觉多语与空间符号学。"],
+    "Discourse particles": ["話語小品詞", "话语小品词", "分析亞洲英語中標示立場、親密感與社群身份的語用小品詞。", "分析亚洲英语中标示立场、亲密感与社群身份的语用小品词。"],
+    "Gender": ["性別與語言", "性别与语言", "從變異語言學與話語分析視角審視語言、性別與性向建構。", "从变异语言学与话语分析视角审视语言、性别与性向建构。"],
+    "Hokaglish": ["福英菲混合語 (Hokaglish)", "福英菲混合语 (Hokaglish)", "馬尼拉及海外華人社群之閩南語—他加祿語—英語三語混碼實踐。", "马尼拉及海外华人社群的闽南语—他加禄语—英语三语混码实践。"],
+    "Cantonese": ["粵語", "粤语", "研究香港粵英接觸動力及其在語音與語用層面的互動遷移。", "研究香港粤英接触动力及其在语音与语用层面的互动迁移。"],
+    "Hokkien": ["閩南語", "闽南语", "探討東南亞傳承閩南語變體的語言接觸與演變軌跡。", "探讨东南亚传承闽南语变体的语言接触与演变轨迹。"],
+    "Digital discourse": ["數碼話語", "数码话语", "研究社交媒體、通訊語料庫及生成式 AI 語境下的多模態溝通。", "研究社交媒体、通讯语料库及生成式 AI 语境下的多模态沟通。"],
+    "Language change": ["語言演變", "语言演变", "以顯時與實時視角追蹤語法化與音變的長期軌跡。", "以显时与实时视角追踪语法化与音变的长期轨迹。"]
+  };
+
+  const KW_LNU = {
+    "World Englishes": ["World Englishês", "Gién-kiû Hiō'ng-kâng, Huī-li-pīn kap Sīng-kā-phō e Īng-bun-uè varietỳ."],
+    "Sociolinguistics": ["Sociolinguistîcs", "Gién-kiû age, gendèr, ethnicitỳ kap sia-huè tsiûⁿ-wâ íng-hiông uè e piên-huà."],
+    "Hong Kong English": ["Hiō'ng-káng Englîsh", "Hiō'ng-káng to-gí sia-huè lai-tê e Īng-bun-uè gí-īm, syntâx kap discoursê innovatiòn."],
+    "Language contact": ["Language Contâct", "Gién-kiû bo-káng speech communitỳ ho'-sio'ng tsiáp-tshiô'k e sí-tsūn e piên-huà."],
+    "Lánnang-uè": ["Lánnang-uè", "Lán Huī-li-pīn Lánnáng communitỳ e contact languagê — halô Hó'k-kiên-uè, Tagalôg, Englîsh kap Spanîsh."],
+    "Variation": ["Variatiòn", "Ing quantitatîve variationîst methôds hun-sîk gí-īm, morphosyntâx kap pragmatîcs."],
+    "Philippine languages": ["Huī-li-pīn e Uè", "Huī-li-pīn bo-káng uè e diversitỳ, language contâct kap liak-sî piên-huà."],
+    "Multilingualism": ["To-gí Sia-huè", "Ā-tsiū tua-siáⁿ, tua-óh kap digitàl spacês lai-tê e to-gí sí-iò'ng."],
+    "Corpus": ["Corpûs", "Tuà e spokèn, writtèn kap web corpòra (pau-kuát CoSEM kap TCOPE) parà empirical linguistîcs."],
+    "Identity": ["Sīn-hun Identitỳ", "Láng tsiûⁿ-wâ thau-kuê kó'ng-uè piáu-tat belongìng kap sia-huè sīn-hùn."],
+    "Philippine English": ["Huī-li-pīn Englîsh", "Huī-li-pīn Īng-bun-uè e nativizatiòn, acceptabilitỳ kap te-khū variatiòn."],
+    "Translanguaging": ["Translanguagìng", "Ti classroòm, mâll kap onlinè communitỳ lai-tê tsū-iú tshām-io'ng bo-káng uè."],
+    "Applied linguistics": ["Applied Linguistîcs", "Ing sociolinguistîc theorỳ ti language educatiòn, equitỳ kap real-world communicatiòn."],
+    "Singapore English": ["Sīng-kā-phō Englîsh", "Singlîsh discoursê particlês kap syntâx ti bo-káng ethnîc kap gendèr groûps e sí-iò'ng."],
+    "Sociophonetics": ["Sociophonetîcs", "Acoustîc kap perceptuàl gién-kiù — khâ-láng English (r) kap uptâlk ti urban communitỳ."],
+    "Code-switching": ["Code-switchìng", "Lánnáng communitỳ kó'ng-uè sí tshām sāⁿ-tsióng uè (pau-kuát Hokaglish)."],
+    "Linguistic landscape": ["Linguistic Landscapê", "Hiō'ng-kâng kap Southeast Asià publîc signâge kap visuàl multilingualîsm."],
+    "Discourse particles": ["Discourse Particlês", "Ā-tsiū Īng-bun-uè lai-tê piáu-tat stânce, solidarîtỳ kap sīn-hùn e particlês."],
+    "Gender": ["Gendèr", "Uî variationîst kap discoursê kak-tò' khuâⁿ uè, gendèr kap sexualitỳ."],
+    "Hokaglish": ["Hokaglish", "Manilà Lánnáng tshām Hó'k-kiên-uè, Tagalôg kap Englîsh e trilinguàl code-switchìng."],
+    "Cantonese": ["Keúng-tāng-uè", "Hiō'ng-káng Keúng-tāng-uè kap Englîsh e contact dynamîcs kap transfèr."],
+    "Hokkien": ["Hó'k-kiên-uè", "Southeast Asià heritâge Hó'k-kiên-uè varietỳ e contact evolutiòn."],
+    "Digital discourse": ["Digital Discoursê", "Sociàl medià, messagìng corpòra kap GenAI si-taì e onlinè communicatiòn."],
+    "Language change": ["Language Changê", "Apparênt-time kap real-tîme e grammaticalizatiòn kap phonetîc piên-huà."]
+  };
+
+  function kwLabel(enName) {
+    if (currentLang === "en") return enName;
+    if (currentLang === "lnu") {
+      const lhit = KW_LNU[enName] || KW_LNU[Object.keys(KW_LNU).find(k => k.toLowerCase() === (enName || "").toLowerCase())];
+      return lhit ? lhit[0] : enName;
+    }
+    const hit = KW_ZH[enName] || KW_ZH[Object.keys(KW_ZH).find(k => k.toLowerCase() === (enName || "").toLowerCase())];
+    if (!hit) return enName;
+    return currentLang === "zh-Hant" ? hit[0] : hit[1];
+  }
+
+  // Real keyword frequencies & pairwise abstract co-occurrence weights from 79 works & reconstructed OpenAlex abstracts
+  const DEFAULT_WORDS = [{"text": "World Englishes", "value": 12}, {"text": "Sociolinguistics", "value": 25}, {"text": "Hong Kong English", "value": 16}, {"text": "Language contact", "value": 20}, {"text": "Lánnang-uè", "value": 15}, {"text": "Variation", "value": 31}, {"text": "Philippine languages", "value": 34}, {"text": "Multilingualism", "value": 21}, {"text": "Corpus", "value": 23}, {"text": "Identity", "value": 20}, {"text": "Philippine English", "value": 10}, {"text": "Applied linguistics", "value": 15}, {"text": "Translanguaging", "value": 2}, {"text": "Singapore English", "value": 10}, {"text": "Sociophonetics", "value": 7}, {"text": "Code-switching", "value": 7}, {"text": "Linguistic landscape", "value": 5}, {"text": "Discourse particles", "value": 4}, {"text": "Language change", "value": 8}, {"text": "Gender", "value": 6}, {"text": "Hokaglish", "value": 3}, {"text": "Cantonese", "value": 6}, {"text": "Hokkien", "value": 10}, {"text": "Digital discourse", "value": 21}];
+  const ABSTRACT_EDGES = [{"a": "Philippine languages", "b": "Variation", "w": 18}, {"a": "Sociolinguistics", "b": "Variation", "w": 16}, {"a": "Corpus", "b": "Variation", "w": 16}, {"a": "Language contact", "b": "Philippine languages", "w": 13}, {"a": "Multilingualism", "b": "Sociolinguistics", "w": 13}, {"a": "Lánnang-uè", "b": "Philippine languages", "w": 13}, {"a": "Philippine languages", "b": "Sociolinguistics", "w": 13}, {"a": "Corpus", "b": "Digital discourse", "w": 13}, {"a": "Identity", "b": "Sociolinguistics", "w": 12}, {"a": "Identity", "b": "Variation", "w": 12}, {"a": "Corpus", "b": "Philippine languages", "w": 12}, {"a": "Multilingualism", "b": "Variation", "w": 11}, {"a": "Hong Kong English", "b": "Sociolinguistics", "w": 10}, {"a": "Philippine English", "b": "Philippine languages", "w": 10}, {"a": "Corpus", "b": "Sociolinguistics", "w": 10}, {"a": "Digital discourse", "b": "Variation", "w": 10}, {"a": "Language contact", "b": "Variation", "w": 9}, {"a": "Digital discourse", "b": "Hong Kong English", "w": 9}, {"a": "Multilingualism", "b": "Philippine languages", "w": 9}, {"a": "Hong Kong English", "b": "Variation", "w": 8}, {"a": "Identity", "b": "Multilingualism", "w": 8}, {"a": "Digital discourse", "b": "Sociolinguistics", "w": 8}, {"a": "Digital discourse", "b": "Philippine languages", "w": 8}, {"a": "Corpus", "b": "Multilingualism", "w": 8}, {"a": "Hokkien", "b": "Language contact", "w": 7}, {"a": "Identity", "b": "Lánnang-uè", "w": 7}, {"a": "Hokkien", "b": "Lánnang-uè", "w": 7}, {"a": "Identity", "b": "Philippine languages", "w": 7}, {"a": "Hokkien", "b": "Philippine languages", "w": 7}, {"a": "Corpus", "b": "Singapore English", "w": 7}, {"a": "Lánnang-uè", "b": "Sociolinguistics", "w": 7}, {"a": "Lánnang-uè", "b": "Variation", "w": 7}, {"a": "Hokkien", "b": "Variation", "w": 7}, {"a": "Language contact", "b": "Multilingualism", "w": 7}, {"a": "Corpus", "b": "Philippine English", "w": 7}, {"a": "Hong Kong English", "b": "Identity", "w": 6}, {"a": "Sociophonetics", "b": "Variation", "w": 6}, {"a": "Gender", "b": "Variation", "w": 6}, {"a": "Philippine English", "b": "Variation", "w": 6}, {"a": "Hong Kong English", "b": "Multilingualism", "w": 6}, {"a": "Language contact", "b": "Lánnang-uè", "w": 6}, {"a": "Hokkien", "b": "Identity", "w": 6}, {"a": "Singapore English", "b": "Variation", "w": 6}, {"a": "Language change", "b": "Variation", "w": 6}, {"a": "Digital discourse", "b": "Multilingualism", "w": 6}, {"a": "Language contact", "b": "Sociolinguistics", "w": 6}, {"a": "Variation", "b": "World Englishes", "w": 6}, {"a": "Language contact", "b": "Philippine English", "w": 5}, {"a": "Hong Kong English", "b": "World Englishes", "w": 5}, {"a": "Identity", "b": "World Englishes", "w": 5}, {"a": "Applied linguistics", "b": "World Englishes", "w": 5}, {"a": "Applied linguistics", "b": "Hong Kong English", "w": 5}, {"a": "Identity", "b": "Language contact", "w": 5}, {"a": "Language change", "b": "Philippine languages", "w": 5}, {"a": "Corpus", "b": "Identity", "w": 5}, {"a": "Digital discourse", "b": "Language change", "w": 5}, {"a": "Code-switching", "b": "Multilingualism", "w": 5}, {"a": "Cantonese", "b": "Sociolinguistics", "w": 5}, {"a": "Corpus", "b": "Hong Kong English", "w": 5}, {"a": "Corpus", "b": "Language contact", "w": 5}, {"a": "Corpus", "b": "Lánnang-uè", "w": 5}, {"a": "Lánnang-uè", "b": "Multilingualism", "w": 5}, {"a": "Language contact", "b": "World Englishes", "w": 5}, {"a": "Philippine languages", "b": "World Englishes", "w": 5}, {"a": "Gender", "b": "Sociolinguistics", "w": 4}, {"a": "Identity", "b": "Sociophonetics", "w": 4}, {"a": "Identity", "b": "Singapore English", "w": 4}, {"a": "Linguistic landscape", "b": "Sociolinguistics", "w": 4}, {"a": "Hong Kong English", "b": "Philippine languages", "w": 4}, {"a": "Digital discourse", "b": "Singapore English", "w": 4}, {"a": "Code-switching", "b": "Sociolinguistics", "w": 4}, {"a": "Cantonese", "b": "Hong Kong English", "w": 4}, {"a": "Hokkien", "b": "Sociolinguistics", "w": 4}, {"a": "Code-switching", "b": "Language contact", "w": 4}, {"a": "Corpus", "b": "Hokkien", "w": 4}, {"a": "Applied linguistics", "b": "Philippine languages", "w": 4}, {"a": "Corpus", "b": "Language change", "w": 4}, {"a": "Digital discourse", "b": "Philippine English", "w": 4}, {"a": "Corpus", "b": "World Englishes", "w": 4}, {"a": "Cantonese", "b": "Identity", "w": 4}, {"a": "Digital discourse", "b": "Language contact", "w": 4}, {"a": "Applied linguistics", "b": "Digital discourse", "w": 4}, {"a": "Sociolinguistics", "b": "Sociophonetics", "w": 3}, {"a": "Hong Kong English", "b": "Sociophonetics", "w": 3}, {"a": "Gender", "b": "Hong Kong English", "w": 3}, {"a": "Gender", "b": "Identity", "w": 3}, {"a": "Applied linguistics", "b": "Sociolinguistics", "w": 3}, {"a": "Applied linguistics", "b": "Identity", "w": 3}, {"a": "Corpus", "b": "Gender", "w": 3}, {"a": "Discourse particles", "b": "Singapore English", "w": 3}, {"a": "Gender", "b": "Singapore English", "w": 3}, {"a": "Language change", "b": "Sociolinguistics", "w": 3}, {"a": "Hong Kong English", "b": "Linguistic landscape", "w": 3}, {"a": "Linguistic landscape", "b": "Variation", "w": 3}, {"a": "Linguistic landscape", "b": "Philippine languages", "w": 3}, {"a": "Cantonese", "b": "Multilingualism", "w": 3}];
+  const MAX_EDGE_W = Math.max(...ABSTRACT_EDGES.map(e => e.w), 1);
+
+  const I18N = {
+    en: {
+      leadCloud: "CLICK ANY TOPIC TO FILTER · SWITCH TO 3D NETWORK TO EXPLORE ABSTRACT COLLOCATIONS",
+      leadNet: "DRAG TO ROTATE IN 3D · CLICK ANY KEYWORD TO HIGHLIGHT COLLOCATIONS & FILTER",
+      cloud: "Word Cloud", net: "3D Network", idx: "Index", clear: "Clear Filter ×",
+      spinOn: "Auto-Spin", spinOff: "Paused", reset3d: "Reset 3D",
+      legend: "DRAG TO ROTATE 3D · HEAVIER LINES = STRONGER ABSTRACT CO-OCCURRENCE · CLICK NODE TO FILTER",
+      kickerDefault: "ABSTRACT CO-OCCURRENCE MAP // 79 WORKS & ABSTRACTS",
+      textDefault: "Hover over any research theme to trace collocated keywords from Dr. Gonzales's abstracts, or click any word to filter publications below.",
+      filtering: t => `FILTERING PUBLICATIONS BY “${t.toUpperCase()}”`
+    },
+    "zh-Hant": {
+      leadCloud: "點擊任一主題篩選著作 · 切換至「3D 網絡」探索摘要共現關聯",
+      leadNet: "拖曳旋轉 3D 網絡 · 點擊任一關鍵詞高亮共現詞彙並篩選著作",
+      cloud: "文字雲", net: "3D 網絡", idx: "索引", clear: "清除篩選 ×",
+      spinOn: "自動旋轉", spinOff: "已暫停", reset3d: "重設視角",
+      legend: "拖曳 3D 旋轉 · 線條越粗代表摘要共現越強 · 點擊節點篩選著作",
+      kickerDefault: "論文摘要關鍵詞共現網絡 // 79 篇著作與摘要",
+      textDefault: "懸停檢視摘要中的共現研究主題，點擊任一詞彙即可篩選下方學術著作。",
+      filtering: t => `已篩選主題：「${t}」`
+    },
+    "zh-Hans": {
+      leadCloud: "点击任一主题筛选著作 · 切换至「3D 网络」探索摘要共现关联",
+      leadNet: "拖拽旋转 3D 网络 · 点击任一关键词高亮共现词汇并筛选著作",
+      cloud: "词云", net: "3D 网络", idx: "索引", clear: "清除筛选 ×",
+      spinOn: "自动旋转", spinOff: "已暂停", reset3d: "重设视角",
+      legend: "拖拽 3D 旋转 · 线条越粗代表摘要共现越强 · 点击节点筛选著作",
+      kickerDefault: "论文摘要关键词共现网络 // 79 篇著作与摘要",
+      textDefault: "悬停查看摘要中的共现研究主题，点击任一词汇即可筛选下方学术著作。",
+      filtering: t => `已筛选主题：“${t}”`
+    },
+    lnu: {
+      leadCloud: "CLÎCK TSIT-GE TOPÎC PARÀ FILTÈR · UÂⁿ KHÎ 3D NETWÔRK KHUÂⁿ ABSTRACT COLLOCATIÒNS",
+      leadNet: "DRÂG PARÀ ROTÂTE 3D · CLÎCK JIM-HO KEYWÔRD PARÀ FILTÈR TÎ-TSÔ'K",
+      cloud: "Word Cloûd", net: "3D Netwôrk", idx: "Indêx", clear: "Cleàr ×",
+      spinOn: "Auto-Spìn", spinOff: "Paûsed", reset3d: "Resêt 3D",
+      legend: "DRÂG PARÀ ROTÂTE 3D · KHÂH TSHŌ E SUÀⁿ = KHÂH MALAKÂS E ABSTRACT CO-OCCURRÊNCE",
+      kickerDefault: "ABSTRACT CO-OCCURRÊNCE MÂP // 79 TÎ-TSÔ'K & ABSTRÂCTS",
+      textDefault: "Hovèr ti jim-ho topîc parà khuâⁿ collocatêd keywôrds uî Gonzales e abstrâcts, o clîck parà filtèr e-bìn e publicatiôns.",
+      filtering: t => `TNG-TEH FILTÈR TOPÎC: “${t}”`
+    }
+  };
+
+  let currentLang = "en";
+  let words = DEFAULT_WORDS.slice();
+  let placed = [];
+  let selectedText = null;
+  let hoveredText = null;
+  let mode = "cloud";
+
+  const svg = document.getElementById("cloudSvg");
+  const wordLayer = document.getElementById("wordLayer");
+  const threadLayer = document.getElementById("threadLayer");
+  const stage = document.getElementById("cloudStage");
+  const net3dStage = document.getElementById("net3dStage");
+  const kwCanvas = document.getElementById("kwNet3d");
+  const listEl = document.getElementById("themeList");
+  const btnReset = document.getElementById("btnReset");
+  const statusEl = document.getElementById("wcStatus");
+  const dosKicker = document.getElementById("dosKicker");
+  const dosText = document.getElementById("dosText");
+  const dosPeers = document.getElementById("dosPeers");
+
+  const measureCtx = document.createElement("canvas").getContext("2d");
+
+  function L() { return I18N[currentLang] || I18N.en; }
+
+  function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  }
+
+  // Build adjacency map from real abstract co-occurrence edges
+  const adjMap = new Map();
+  function buildAdjacency() {
+    adjMap.clear();
+    words.forEach(w => adjMap.set(w.text.toLowerCase(), []));
+    ABSTRACT_EDGES.forEach(e => {
+      const ka = e.a.toLowerCase(), kb = e.b.toLowerCase();
+      if (!adjMap.has(ka)) adjMap.set(ka, []);
+      if (!adjMap.has(kb)) adjMap.set(kb, []);
+      adjMap.get(ka).push({ peer: e.b, w: e.w });
+      adjMap.get(kb).push({ peer: e.a, w: e.w });
+    });
+    adjMap.forEach(arr => arr.sort((a, b) => b.w - a.w));
+  }
+  buildAdjacency();
+
+  function getNeighbors(name) {
+    return (adjMap.get((name || "").toLowerCase()) || []);
+  }
+
+  function getNote(name) {
+    if (currentLang === "lnu") {
+      const lhit = KW_LNU[name] || KW_LNU[Object.keys(KW_LNU).find(k => k.toLowerCase() === (name || "").toLowerCase())];
+      if (lhit) return lhit[1];
+    }
+    if (currentLang === "zh-Hant" || currentLang === "zh-Hans") {
+      const hit = KW_ZH[name] || KW_ZH[Object.keys(KW_ZH).find(k => k.toLowerCase() === (name || "").toLowerCase())];
+      if (hit) return currentLang === "zh-Hant" ? hit[2] : hit[3];
+    }
+    if (GLOSS[name]) return GLOSS[name];
+    const key = Object.keys(GLOSS).find(k => k.toLowerCase() === name.toLowerCase());
+    return key ? GLOSS[key] : `Empirical and theoretical studies investigating ${name.toLowerCase()} across multilingual communities.`;
+  }
+
+  // ============================================================================
+  // 1. ROCK-SOLID SPIRAL WORD CLOUD — ZERO OVERLAPPING HITBOXES, EFFORTLESS CLICK
+  // ============================================================================
+  function packCloud() {
+    const rect = stage.getBoundingClientRect();
+    const W = Math.max(320, Math.round(rect.width || 720));
+    const H = Math.max(250, Math.round(rect.height || 296));
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    const isNarrow = W < 500;
+    const sorted = words.slice().sort((a, b) => (b.value || 10) - (a.value || 10));
+    const vals = sorted.map(d => Number(d.value || d.size || 10));
+    const lo = Math.min(...vals, 1), hi = Math.max(...vals, lo + 1);
+    const minF = isNarrow ? 12.5 : 13.5;
+    const maxF = isNarrow ? 23 : 31;
+
+    const cx0 = W * 0.5, cy0 = H * 0.51;
+    const boxes = [];
+    placed = [];
+
+    sorted.forEach((item, idx) => {
+      const v = Number(item.value || item.size || 10);
+      const t = (Math.sqrt(v) - Math.sqrt(lo)) / Math.max(0.001, Math.sqrt(hi) - Math.sqrt(lo));
+      const fSize = minF + t * (maxF - minF);
+      const weight = t > 0.62 ? 800 : (t > 0.32 ? 700 : 600);
+
+      // Measure true horizontal width of active language label with conservative factor + crisp padding so boxes NEVER touch!
+      const disp = kwLabel(item.text);
+      measureCtx.font = `${weight} ${fSize}px "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      const rawW = measureCtx.measureText(disp).width * 1.05;
+      const padX = 11, padY = 6;
+      const bw = rawW + padX * 2;
+      const bh = fSize * 1.18 + padY * 2;
+
+      let px = cx0, py = cy0, ok = false;
+      const startAngle = (idx * 2.39996) % (Math.PI * 2);
+      for (let s = 0; s < 900; s++) {
+        const a = startAngle + s * 0.20;
+        const rad = s * 0.42;
+        const tx = cx0 + Math.cos(a) * rad * (W / H) * 0.90;
+        const ty = cy0 + Math.sin(a) * rad * 0.78;
+        const x1 = tx - bw / 2, x2 = tx + bw / 2, y1 = ty - bh / 2, y2 = ty + bh / 2;
+        if (x1 < 6 || x2 > W - 6 || y1 < 6 || y2 > H - 6) continue;
+        let hit = false;
+        for (let j = 0; j < boxes.length; j++) {
+          const b = boxes[j];
+          if (!(x2 + 2 < b.x1 || x1 - 2 > b.x2 || y2 + 2 < b.y1 || y1 - 2 > b.y2)) { hit = true; break; }
+        }
+        if (!hit) {
+          px = tx; py = ty; ok = true;
+          boxes.push({ x1, x2, y1, y2 });
+          break;
+        }
+      }
+      if (ok) {
+        const shade = Math.round(112 - t * 102); // #707070 -> #0a0a0a
+        placed.push({
+          text: item.text, disp, value: v, fSize, weight,
+          x: px, y: py, bw, bh, rawW,
+          color: `rgb(${shade},${shade},${shade})`
+        });
+      }
+    });
+
+    renderCloudDOM();
+    renderListDOM();
+  }
+
+  function renderCloudDOM() {
+    wordLayer.innerHTML = "";
+    placed.forEach((p, idx) => {
+      const g = svgEl("g", {
+        class: "wc-node",
+        "data-idx": idx,
+        transform: `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)})`
+      });
+      const pillW = p.rawW + 16;
+      const pillH = p.fSize * 1.18 + 6;
+      // Single clean pill rect serves as BOTH visual pill and exact non-overlapping click target!
+      const bg = svgEl("rect", {
+        class: "wc-bg",
+        x: (-pillW / 2).toFixed(1),
+        y: (-pillH / 2).toFixed(1),
+        width: pillW.toFixed(1),
+        height: pillH.toFixed(1),
+        rx: "3",
+        "pointer-events": "all"
+      });
+      const txt = svgEl("text", {
+        x: "0",
+        y: (p.fSize * 0.34).toFixed(1),
+        "text-anchor": "middle",
+        "font-size": p.fSize.toFixed(1),
+        "font-weight": p.weight,
+        fill: p.color
+      });
+      txt.textContent = p.disp || kwLabel(p.text);
+      g.appendChild(bg);
+      g.appendChild(txt);
+
+      g.addEventListener("pointerenter", () => {
+        if (hoveredText === p.text) return;
+        hoveredText = p.text;
+        updateVisualState(p.text);
+      });
+      g.addEventListener("pointerleave", () => {
+        if (hoveredText === p.text) {
+          hoveredText = null;
+          updateVisualState(null);
+        }
+      });
+      g.addEventListener("click", ev => {
+        ev.stopPropagation();
+        selectTopic(selectedText === p.text ? null : p.text);
+      });
+      p.el = g;
+      wordLayer.appendChild(g);
+    });
+    updateVisualState(hoveredText);
+  }
+
+  function updateDossier(focusName) {
+    if (!focusName) {
+      dosKicker.textContent = L().kickerDefault;
+      dosText.textContent = L().textDefault;
+      dosPeers.innerHTML = "";
+      return;
+    }
+    const nodeObj = words.find(w => w.text.toLowerCase() === focusName.toLowerCase());
+    const count = nodeObj ? nodeObj.value : 0;
+    const peers = getNeighbors(focusName).slice(0, 6);
+    const dispFocus = kwLabel(focusName);
+    const activeSuffix = selectedText === focusName ? (currentLang === "zh-Hant" ? " // 篩選中" : (currentLang === "zh-Hans" ? " // 筛选中" : (currentLang === "lnu" ? " // SAĪ-SUÁN--TIÓH" : " // FILTER ACTIVE"))) : "";
+    const worksLbl = currentLang === "zh-Hant" ? `${count} 篇相關著作與摘要` : (currentLang === "zh-Hans" ? `${count} 篇相关著作与摘要` : (currentLang === "lnu" ? `${count} PHIĒN TÎ-TSÔ'K` : `${count} WORKS & ABSTRACTS`));
+    dosKicker.textContent = `${dispFocus.toUpperCase()} // ${worksLbl}${activeSuffix}`;
+    dosText.innerHTML = `<strong>${dispFocus}:</strong> ${getNote(focusName)}`;
+    dosPeers.innerHTML = peers.map(pr =>
+      `<button class="peer-chip" type="button" onclick="selectTopic('${pr.peer.replace(/'/g, "\\'")}')">→ ${kwLabel(pr.peer)} (${pr.w})</button>`
+    ).join("");
+  }
+
+  function updateVisualState(hoverName) {
+    const focusName = hoverName || selectedText;
+    const focusNode = focusName ? placed.find(p => p.text.toLowerCase() === focusName.toLowerCase()) : null;
+    const neigh = focusName ? getNeighbors(focusName) : [];
+    const peerWeight = new Map(neigh.map(x => [x.peer.toLowerCase(), x.w]));
+
+    threadLayer.innerHTML = "";
+    if (focusNode) {
+      placed.forEach(other => {
+        const w = peerWeight.get(other.text.toLowerCase());
+        if (other !== focusNode && w) {
+          const mx = (focusNode.x + other.x) * 0.5;
+          const my = (focusNode.y + other.y) * 0.5 - 18;
+          const sw = (0.85 + (w / MAX_EDGE_W) * 2.8).toFixed(2);
+          const op = (0.24 + (w / MAX_EDGE_W) * 0.58).toFixed(2);
+          threadLayer.appendChild(svgEl("path", {
+            d: `M ${focusNode.x.toFixed(1)} ${focusNode.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${other.x.toFixed(1)} ${other.y.toFixed(1)}`,
+            class: "co-thread",
+            style: `stroke-width:${sw};stroke:rgba(10,10,10,${op});`
+          }));
+        }
+      });
+    }
+
+    placed.forEach(p => {
+      if (!p.el) return;
+      const isFocus = focusNode && p === focusNode;
+      const isSel = selectedText && p.text.toLowerCase() === selectedText.toLowerCase();
+      const isPeer = focusNode && peerWeight.has(p.text.toLowerCase());
+      p.el.classList.toggle("hot", Boolean(isFocus));
+      p.el.classList.toggle("sel", Boolean(isSel));
+      p.el.classList.toggle("peer", Boolean(isPeer));
+      p.el.classList.toggle("dim", Boolean(focusNode && !isFocus && !isPeer && !isSel));
+    });
+
+    updateDossier(focusName);
+  }
+
+  // ============================================================================
+  // 2. INTERACTIVE 3D ROTATABLE RESEARCH KEYWORD NETWORK (REAL ABSTRACT GRAPH)
+  // ============================================================================
+  const kw3d = {
+    nodes: [],
+    edges: [],
+    rotY: 0.42,
+    rotX: 0.24,
+    velY: 0,
+    velX: 0,
+    zoom: 1.0,
+    autoSpin: true,
+    dragging: false,
+    didDrag: false,
+    lastX: 0,
+    lastY: 0,
+    downX: 0,
+    downY: 0,
+    hoverId: -1,
+    projected: [],
+    raf: null,
+    inited: false
+  };
+
+  function initKw3dGraph() {
+    const N = words.length;
+    const byName = new Map();
+    const vals = words.map(w => w.value || 5);
+    const maxV = Math.max(...vals, 1);
+
+    // Golden-spiral 3D sphere seed
+    kw3d.nodes = words.map((w, i) => {
+      const phi = Math.acos(1 - 2 * (i + 0.5) / N);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const rad = 1.0;
+      const nd = {
+        id: i,
+        text: w.text,
+        value: w.value || 5,
+        r: 4.5 + Math.sqrt((w.value || 5) / maxV) * 6.5,
+        x: rad * Math.sin(phi) * Math.cos(theta),
+        y: rad * Math.cos(phi),
+        z: rad * Math.sin(phi) * Math.sin(theta),
+        vx: 0, vy: 0, vz: 0
+      };
+      byName.set(w.text.toLowerCase(), nd);
+      return nd;
+    });
+
+    kw3d.edges = [];
+    ABSTRACT_EDGES.forEach(e => {
+      const a = byName.get(e.a.toLowerCase());
+      const b = byName.get(e.b.toLowerCase());
+      if (a && b && a !== b) kw3d.edges.push({ a, b, w: e.w });
+    });
+
+    // Fast 3D spherical force-layout so collocated abstract clusters sit together naturally!
+    for (let it = 0; it < 130; it++) {
+      for (let i = 0; i < kw3d.nodes.length; i++) {
+        const a = kw3d.nodes[i];
+        for (let j = i + 1; j < kw3d.nodes.length; j++) {
+          const b = kw3d.nodes[j];
+          const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+          const d2 = dx*dx + dy*dy + dz*dz + 0.04;
+          const d = Math.sqrt(d2);
+          const rep = 0.016 / d2;
+          a.vx += (dx / d) * rep; a.vy += (dy / d) * rep; a.vz += (dz / d) * rep;
+          b.vx -= (dx / d) * rep; b.vy -= (dy / d) * rep; b.vz -= (dz / d) * rep;
+        }
+      }
+      kw3d.edges.forEach(ed => {
+        const dx = ed.b.x - ed.a.x, dy = ed.b.y - ed.a.y, dz = ed.b.z - ed.a.z;
+        const d = Math.sqrt(dx*dx + dy*dy + dz*dz) || 0.01;
+        const pull = (d - 0.52) * 0.0048 * (0.4 + ed.w / MAX_EDGE_W);
+        ed.a.vx += (dx / d) * pull; ed.a.vy += (dy / d) * pull; ed.a.vz += (dz / d) * pull;
+        ed.b.vx -= (dx / d) * pull; ed.b.vy -= (dy / d) * pull; ed.b.vz -= (dz / d) * pull;
+      });
+      kw3d.nodes.forEach(n => {
+        n.vx *= 0.78; n.vy *= 0.78; n.vz *= 0.78;
+        n.x += n.vx; n.y += n.vy; n.z += n.vz;
+        // Softly pull onto an organic 3D shell (radius 0.72..1.05 depending on centrality)
+        const len = Math.sqrt(n.x*n.x + n.y*n.y + n.z*n.z) || 1;
+        const targetR = 1.06 - (n.value / maxV) * 0.34;
+        const k = len + (targetR - len) * 0.25;
+        n.x = (n.x / len) * k; n.y = (n.y / len) * k; n.z = (n.z / len) * k;
+      });
+    }
+
+    if (!kw3d.inited) {
+      kw3d.inited = true;
+      kwCanvas.addEventListener("pointerdown", ev => {
+        kw3d.dragging = true;
+        kw3d.didDrag = false;
+        kw3d.downX = kw3d.lastX = ev.clientX;
+        kw3d.downY = kw3d.lastY = ev.clientY;
+        kw3d.velX = kw3d.velY = 0;
+        try { kwCanvas.setPointerCapture(ev.pointerId); } catch (_) {}
+      });
+      kwCanvas.addEventListener("pointermove", ev => {
+        const rect = kwCanvas.getBoundingClientRect();
+        const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+        if (kw3d.dragging) {
+          const dx = ev.clientX - kw3d.lastX, dy = ev.clientY - kw3d.lastY;
+          if (Math.hypot(ev.clientX - kw3d.downX, ev.clientY - kw3d.downY) > 5) kw3d.didDrag = true;
+          kw3d.rotY += dx * 0.0075;
+          kw3d.rotX = Math.max(-1.35, Math.min(1.35, kw3d.rotX + dy * 0.0075));
+          kw3d.velY = dx * 0.0032;
+          kw3d.velX = dy * 0.0032;
+          kw3d.lastX = ev.clientX;
+          kw3d.lastY = ev.clientY;
+        } else {
+          const hit = hitTestKw3d(mx, my);
+          const newId = hit ? hit.node.id : -1;
+          if (newId !== kw3d.hoverId) {
+            kw3d.hoverId = newId;
+            kwCanvas.style.cursor = hit ? "pointer" : "grab";
+            hoveredText = hit ? hit.node.text : null;
+            updateDossier(hoveredText || selectedText);
+          }
+        }
+      });
+      kwCanvas.addEventListener("pointerup", ev => {
+        const wasDrag = kw3d.didDrag;
+        kw3d.dragging = false;
+        if (!wasDrag) {
+          const rect = kwCanvas.getBoundingClientRect();
+          const hit = hitTestKw3d(ev.clientX - rect.left, ev.clientY - rect.top);
+          if (hit) selectTopic(selectedText === hit.node.text ? null : hit.node.text);
+          else if (selectedText) selectTopic(null);
+        }
+      });
+      kwCanvas.addEventListener("pointerleave", () => {
+        if (!kw3d.dragging) {
+          kw3d.hoverId = -1;
+          hoveredText = null;
+          updateDossier(selectedText);
+        }
+      });
+      kwCanvas.addEventListener("wheel", ev => {
+        ev.preventDefault();
+        kw3d.zoom = Math.max(0.62, Math.min(1.85, kw3d.zoom * (ev.deltaY < 0 ? 1.07 : 0.93)));
+      }, { passive: false });
+    }
+  }
+
+  function hitTestKw3d(mx, my) {
+    // Test front-to-back (highest depth z first!)
+    for (let i = kw3d.projected.length - 1; i >= 0; i--) {
+      const p = kw3d.projected[i];
+      if (mx >= p.bx1 && mx <= p.bx2 && my >= p.by1 && my <= p.by2) return p;
+      if (Math.hypot(mx - p.sx, my - p.sy) <= p.sr + 8) return p;
+    }
+    return null;
+  }
+
+  function drawKw3dFrame() {
+    if (mode !== "network") { kw3d.raf = null; return; }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(300, kwCanvas.clientWidth || 680);
+    const H = Math.max(280, kwCanvas.clientHeight || 392);
+    if (kwCanvas.width !== Math.round(W * dpr) || kwCanvas.height !== Math.round(H * dpr)) {
+      kwCanvas.width = Math.round(W * dpr);
+      kwCanvas.height = Math.round(H * dpr);
+    }
+    const ctx = kwCanvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // Smooth inertia + gentle auto-orbit (pauses while dragging or hovering!)
+    if (!kw3d.dragging) {
+      kw3d.rotY += kw3d.velY;
+      kw3d.rotX = Math.max(-1.35, Math.min(1.35, kw3d.rotX + kw3d.velX));
+      kw3d.velY *= 0.92;
+      kw3d.velX *= 0.92;
+      if (kw3d.autoSpin && kw3d.hoverId === -1 && Math.abs(kw3d.velY) < 0.001) {
+        kw3d.rotY += 0.0024;
+      }
+    }
+
+    const cy = Math.cos(kw3d.rotY), sy = Math.sin(kw3d.rotY);
+    const cx = Math.cos(kw3d.rotX), sx = Math.sin(kw3d.rotX);
+    const radius = Math.min(W, H) * 0.26 * kw3d.zoom;
+    const fov = 3.2;
+
+    const projMap = new Map();
+    const projList = kw3d.nodes.map(n => {
+      // Rotate Y then X
+      const x1 = n.x * cy - n.z * sy;
+      const z1 = n.x * sy + n.z * cy;
+      const y2 = n.y * cx - z1 * sx;
+      const z2 = n.y * sx + z1 * cx;
+      const scale = fov / (fov - z2);
+      const px = W * 0.5 + x1 * radius * scale;
+      const py = H * 0.5 + y2 * radius * scale;
+      const depth = Math.max(0, Math.min(1, (z2 + 1.2) / 2.4)); // 0=back, 1=front
+      const sr = n.r * (0.65 + 0.55 * depth) * Math.min(1.15, Math.max(0.85, kw3d.zoom));
+      const p = { node: n, sx: px, sy: py, z: z2, depth, sr, scale };
+      projMap.set(n.id, p);
+      return p;
+    });
+    projList.sort((a, b) => a.z - b.z);
+    kw3d.projected = projList;
+
+    const focusName = hoveredText || selectedText;
+    const focusLower = focusName ? focusName.toLowerCase() : null;
+    const neighMap = new Map((focusName ? getNeighbors(focusName) : []).map(x => [x.peer.toLowerCase(), x.w]));
+
+    // Subtle 3D equatorial reference ring (editorial cartographic sphere cue!)
+    ctx.save();
+    ctx.beginPath();
+    for (let k = 0; k <= 64; k++) {
+      const a = (k / 64) * Math.PI * 2;
+      const rx = Math.cos(a) * 1.08, rz = Math.sin(a) * 1.08;
+      const x1 = rx * cy - rz * sy, z1 = rx * sy + rz * cy;
+      const y2 = -z1 * sx, z2 = z1 * cx;
+      const sc = fov / (fov - z2);
+      const gx = W * 0.5 + x1 * radius * sc, gy = H * 0.5 + y2 * radius * sc;
+      if (k === 0) ctx.moveTo(gx, gy); else ctx.lineTo(gx, gy);
+    }
+    ctx.strokeStyle = "rgba(10,10,10,0.06)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 5]);
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw real abstract co-occurrence edges (heavier & darker = stronger abstract co-occurrence!)
+    kw3d.edges.forEach(ed => {
+      const pa = projMap.get(ed.a.id), pb = projMap.get(ed.b.id);
+      if (!pa || !pb) return;
+      const avgDepth = (pa.depth + pb.depth) * 0.5;
+      const normW = ed.w / MAX_EDGE_W;
+      const touchesFocus = focusLower && (ed.a.text.toLowerCase() === focusLower || ed.b.text.toLowerCase() === focusLower);
+
+      if (focusLower && !touchesFocus) {
+        ctx.strokeStyle = `rgba(10,10,10,${(0.03 + avgDepth * 0.04).toFixed(3)})`;
+        ctx.lineWidth = 0.6;
+      } else if (touchesFocus) {
+        ctx.strokeStyle = `rgba(10,10,10,${(0.38 + normW * 0.60).toFixed(3)})`;
+        ctx.lineWidth = 1.2 + normW * 3.8;
+      } else {
+        // Default full graph: show stronger edges prominently, subtle hairlines for lighter pairs
+        if (ed.w < 4) {
+          ctx.strokeStyle = `rgba(10,10,10,${(0.045 + avgDepth * 0.06).toFixed(3)})`;
+          ctx.lineWidth = 0.55;
+        } else {
+          ctx.strokeStyle = `rgba(10,10,10,${((0.08 + normW * 0.42) * (0.45 + 0.55 * avgDepth)).toFixed(3)})`;
+          ctx.lineWidth = 0.75 + normW * 3.1;
+        }
+      }
+      ctx.beginPath();
+      ctx.moveTo(pa.sx, pa.sy);
+      ctx.lineTo(pb.sx, pb.sy);
+      ctx.stroke();
+    });
+
+    // Draw depth-sorted nodes & legible crisp badges (back-to-front)
+    projList.forEach(p => {
+      const nl = p.node.text.toLowerCase();
+      const isFocus = focusLower && nl === focusLower;
+      const isSel = selectedText && nl === selectedText.toLowerCase();
+      const isPeer = focusLower && neighMap.has(nl);
+      const isDim = Boolean(focusLower && !isFocus && !isPeer && !isSel);
+
+      const alpha = isDim ? (0.14 + p.depth * 0.14) : (0.34 + p.depth * 0.66);
+      const dispLbl = kwLabel(p.node.text);
+      const fSize = Math.round((isFocus || isSel ? 13 : 10.5) + p.depth * 2.5);
+      ctx.font = `${(isFocus || isSel || p.depth > 0.65) ? 700 : 600} ${fSize}px "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif`;
+      const tw = ctx.measureText(dispLbl).width;
+      const padX = 6, boxH = fSize + 7, boxW = tw + padX * 2;
+      const bx = p.sx - boxW / 2;
+      const by = p.sy - p.sr - boxH - 4;
+      p.bx1 = bx; p.bx2 = bx + boxW; p.by1 = by; p.by2 = by + boxH;
+
+      // Node sphere/disc (clean monochrome editorial depth)
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      if (isFocus || isSel) {
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.sr + 5, 0, Math.PI * 2);
+        ctx.strokeStyle = "#0a0a0a";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([3, 2]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, p.sr, 0, Math.PI * 2);
+      ctx.fillStyle = (isFocus || isSel) ? "#0a0a0a" : (isPeer ? "#2c2c2c" : (p.depth > 0.55 ? "#1b1b1b" : "#ffffff"));
+      ctx.fill();
+      ctx.strokeStyle = "#0a0a0a";
+      ctx.lineWidth = isFocus || isSel ? 2.0 : 1.3;
+      ctx.stroke();
+
+      // Label pill for front nodes, hovered/selected, or collocated peers
+      if (!isDim || p.depth > 0.5) {
+        ctx.fillStyle = (isFocus || isSel) ? "#0a0a0a" : "rgba(255,255,255,0.88)";
+        ctx.fillRect(bx, by, boxW, boxH);
+        if (isFocus || isSel || isPeer) {
+          ctx.strokeStyle = (isFocus || isSel) ? "#0a0a0a" : "rgba(10,10,10,0.28)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(bx, by, boxW, boxH);
+        }
+        ctx.fillStyle = (isFocus || isSel) ? "#ffffff" : "#0a0a0a";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(dispLbl, p.sx, by + boxH / 2 + 0.5);
+
+        // Show exact abstract co-occurrence strength badge next to collocated peers!
+        if (isPeer && focusLower) {
+          const w = neighMap.get(nl);
+          const badge = `${w}`;
+          ctx.font = `700 9px "SF Mono", Menlo, monospace`;
+          const bw = ctx.measureText(badge).width + 7;
+          ctx.fillStyle = "#0a0a0a";
+          ctx.fillRect(bx + boxW + 2, by + 2, bw, boxH - 4);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(badge, bx + boxW + 2 + bw / 2, by + boxH / 2 + 0.5);
+        }
+      }
+      ctx.restore();
+    });
+
+    kw3d.raf = requestAnimationFrame(drawKw3dFrame);
+  }
+
+  window.toggleKwSpin = function() {
+    kw3d.autoSpin = !kw3d.autoSpin;
+    const b = document.getElementById("kwSpinBtn");
+    b.classList.toggle("act", kw3d.autoSpin);
+    b.textContent = kw3d.autoSpin ? L().spinOn : L().spinOff;
+  };
+  window.zoomKw3d = function(f) {
+    kw3d.zoom = Math.max(0.62, Math.min(1.85, kw3d.zoom * f));
+  };
+  window.resetKw3d = function() {
+    kw3d.rotY = 0.42; kw3d.rotX = 0.24; kw3d.velX = kw3d.velY = 0; kw3d.zoom = 1.0;
+    selectTopic(null);
+  };
+
+  function renderListDOM() {
+    const sorted = words.slice().sort((a, b) => (b.value || 10) - (a.value || 10));
+    listEl.innerHTML = sorted.map(w => {
+      const isSel = selectedText && selectedText.toLowerCase() === w.text.toLowerCase();
+      return `<button class="list-pill ${isSel ? 'sel' : ''}" type="button" onclick="selectTopic('${w.text.replace(/'/g, "\\'")}')">${kwLabel(w.text)}<span>${w.value || ''}</span></button>`;
+    }).join("");
+  }
+
+  function refreshChromeText() {
+    const l = L();
+    statusEl.textContent = selectedText ? l.filtering(kwLabel(selectedText)) : (mode === "network" ? l.leadNet : l.leadCloud);
+    document.getElementById("modeCloud").textContent = l.cloud;
+    document.getElementById("modeNet").textContent = l.net;
+    document.getElementById("modeList").textContent = l.idx;
+    btnReset.textContent = l.clear;
+    document.getElementById("kwSpinBtn").textContent = kw3d.autoSpin ? l.spinOn : l.spinOff;
+    document.getElementById("kwResetBtn").textContent = l.reset3d;
+    document.getElementById("kwLegend").textContent = l.legend;
+    updateDossier(hoveredText || selectedText);
+  }
+
+  window.selectTopic = function(text) {
+    selectedText = text;
+    btnReset.style.display = text ? "inline-block" : "none";
+    refreshChromeText();
+    try {
+      if (text) {
+        window.parent.postMessage({ type: "wordClick", text }, "*");
+        window.parent.postMessage({ type: "wordSelected", word: text }, "*");
+      } else {
+        window.parent.postMessage({ type: "clearFilter" }, "*");
+        window.parent.postMessage({ type: "wordSelected", word: "" }, "*");
+      }
+    } catch (_) {}
+    updateVisualState(hoveredText);
+    renderListDOM();
+  };
+
+  window.setMode = function(m) {
+    mode = m;
+    document.getElementById("modeCloud").classList.toggle("act", m === "cloud");
+    document.getElementById("modeNet").classList.toggle("act", m === "network");
+    document.getElementById("modeList").classList.toggle("act", m === "list");
+    stage.style.display = m === "cloud" ? "block" : "none";
+    net3dStage.classList.toggle("open", m === "network");
+    listEl.classList.toggle("open", m === "list");
+    refreshChromeText();
+    if (m === "cloud") packCloud();
+    if (m === "network") {
+      if (!kw3d.nodes.length) initKw3dGraph();
+      if (!kw3d.raf) kw3d.raf = requestAnimationFrame(drawKw3dFrame);
+    }
+    requestAnimationFrame(reportHeight);
+  };
+
+  svg.addEventListener("click", () => { if (selectedText) selectTopic(null); });
+
+  window.addEventListener("message", ev => {
+    const d = ev.data || {};
+    if (d.type === "setLang" && d.lang) {
+      currentLang = (d.lang === "zh-Hant" || d.lang === "zh-Hans" || d.lang === "lnu") ? d.lang : "en";
+      document.documentElement.lang = currentLang === "lnu" ? "nan-Latn" : currentLang;
+      refreshChromeText();
+      packCloud();
+      renderListDOM();
+      reportHeight();
+    }
+    if (d.type === "wordCloudData" && Array.isArray(d.words) && d.words.length) {
+      const seen = new Set(d.words.map(w => (w.text || "").toLowerCase()));
+      const merged = d.words.slice();
+      DEFAULT_WORDS.forEach(dw => {
+        if (!seen.has(dw.text.toLowerCase()) && merged.length < 24) merged.push(dw);
+      });
+      words = merged;
+      buildAdjacency();
+      packCloud();
+      if (mode === "network") initKw3dGraph();
+    }
+  });
+
+  let rTimer = null, lastSentH = 0;
+  function reportHeight() {
+    const wrap = document.querySelector(".wc-wrap");
+    if (!wrap) return;
+    const h = Math.ceil(wrap.getBoundingClientRect().height) + 8;
+    if (Math.abs(h - lastSentH) < 4) return;
+    lastSentH = h;
+    try { window.parent.postMessage({ type: "embedHeight", id: "wc", height: h }, "*"); } catch (_) {}
+  }
+  window.addEventListener("resize", () => { clearTimeout(rTimer); rTimer = setTimeout(() => { if (mode === "cloud") packCloud(); reportHeight(); }, 120); });
+  if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.querySelector(".wc-wrap"));
+  packCloud();
+  const initMode = new URLSearchParams(location.search).get("mode");
+  if (initMode === "network" || initMode === "list") setMode(initMode);
+  reportHeight();
+  try { window.parent.postMessage({ type: "wordCloudReady" }, "*"); } catch (_) {}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EAS — Course-Use Ethics Approval System</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; }
+  :root {
+    --sans: "Helvetica Neue", "SF Pro Display", "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Monaco, Consolas, "Courier New", monospace;
+    --ink: #0a0a0a;
+    --ink-2: #2b2b2b;
+    --mid: #5a5a5a;
+    --muted: #7c7c7c;
+    --hair: rgba(10, 10, 10, 0.11);
+    --surface: rgba(255, 255, 255, 0.84);
+    --pill: rgba(10, 10, 10, 0.068);
+  }
+  html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
+  html[lang="zh-Hant"] .step-h, html[lang="zh-Hans"] .step-h { line-height: 1.24 !important; letter-spacing: -0.01em !important; }
+  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2 { padding-left: 1.25em !important; margin-top: 2px; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; background: transparent; color: var(--ink);
+    font-family: var(--sans); font-size: 14.5px; line-height: 1.58;
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+
+  .eas { display: flex; flex-direction: column; gap: 20px; padding: 2px 0 14px; }
+
+  /* Moodboard Spec Masthead (POLYMER / 04-92 / Avenia inspired!) */
+  .spec-hero {
+    background: var(--surface); padding: 26px 28px 28px; position: relative; overflow: hidden;
+  }
+  .spec-hero::before {
+    content: ""; position: absolute; top: 0; right: 0; width: 190px; height: 100%;
+    background-image: radial-gradient(rgba(10,10,10,0.12) 1px, transparent 1px);
+    background-size: 7px 7px;
+    mask-image: linear-gradient(to left, rgba(0,0,0,0.85), transparent);
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.85), transparent);
+    pointer-events: none;
+  }
+  .spec-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
+    border-top: 1px solid rgba(10,10,10,0.12); border-bottom: 1px solid var(--hair);
+    padding: 8px 0; margin-bottom: 20px; position: relative; z-index: 2;
+  }
+  .mono { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); }
+  .step-h {
+    position: relative; z-index: 2; margin: 0 0 14px;
+    font-size: clamp(26px, 3.8vw, 40px); font-weight: 700; letter-spacing: -0.042em; line-height: 0.98;
+  }
+  .step-h .s2 { display: block; padding-left: clamp(24px, 5vw, 56px); }
+  .lead { position: relative; z-index: 2; max-width: 640px; font-size: 14.8px; line-height: 1.62; color: var(--ink-2); margin: 0; }
+  .cta-row { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn-dark {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+    padding: 11px 22px; background: #0a0a0a; color: #fff; text-decoration: none;
+    font-size: 13.5px; font-weight: 600; border: none; cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .btn-dark:hover { background: #2c2c2c; transform: translateY(-1px); }
+  .btn-soft {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+    padding: 11px 20px; background: var(--pill); color: var(--ink); text-decoration: none;
+    font-size: 13.5px; font-weight: 600; border: none; cursor: pointer; transition: background 0.16s ease;
+  }
+  .btn-soft:hover { background: rgba(10,10,10,0.14); }
+
+  /* Interactive Pathway Selector ("Which pathway applies to my project?") */
+  .panel { background: var(--surface); padding: 24px 26px 26px; }
+  .panel-hdr {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 8px 14px; margin-bottom: 14px;
+  }
+  .panel-title { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+
+  .path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .path-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(242,242,242,0.72) 100%);
+    padding: 15px 16px; cursor: pointer;
+    border: 1px solid rgba(10,10,10,0.09); border-radius: 3px; text-align: left;
+    font-family: var(--sans); transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
+  }
+  .path-card:hover { background: #ffffff; border-color: rgba(10,10,10,0.22); transform: translateY(-2px); }
+  .path-card.act { background: #0a0a0a; color: #fff; border-color: #0a0a0a; }
+  .path-num { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; opacity: 0.65; margin-bottom: 5px; }
+  .path-name { font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+  .path-answer {
+    background: linear-gradient(135deg, rgba(10,10,10,0.036) 0%, rgba(255,255,255,0.94) 100%);
+    border: 1px solid rgba(10,10,10,0.09); border-radius: 3px;
+    padding: 15px 18px; font-size: 14px; line-height: 1.58; color: var(--ink-2);
+  }
+
+  /* Split: Live 12-Char Certificate Specimen Verifier + 3-Step Process Rail */
+  .grid-2 { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 18px; }
+
+  /* Segmented 12-Char Code Preview + Live Input */
+  .code-slots {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin: 14px 0 12px;
+  }
+  .cslot {
+    height: 36px; display: flex; align-items: center; justify-content: center;
+    background: rgba(10,10,10,0.045); border: 1px solid rgba(10,10,10,0.10); border-radius: 2px;
+    font-family: var(--mono); font-size: 13.5px; font-weight: 700; color: var(--ink);
+    transition: all 0.14s ease;
+  }
+  .cslot.filled { background: #0a0a0a; color: #fff; border-color: #0a0a0a; }
+
+  .verify-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .verify-row input {
+    flex: 1; min-width: 180px; min-height: 44px; border: 1px solid rgba(10,10,10,0.18);
+    border-radius: 2px; background: #f8f8f8;
+    padding: 10px 12px; font-family: var(--mono); font-size: 14px;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); outline: none;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .verify-row input:focus { border-color: #0a0a0a; background: #ffffff; }
+  .verify-row button {
+    min-height: 44px; padding: 10px 18px; background: #0a0a0a; color: #fff;
+    border: none; border-radius: 2px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.07em;
+    text-transform: uppercase; font-weight: 700; cursor: pointer;
+  }
+
+  .result {
+    margin-top: 16px; padding: 16px 18px;
+    background: linear-gradient(135deg, #f4f4f4 0%, #ffffff 100%);
+    border: 1px solid rgba(10,10,10,0.12); border-radius: 3px;
+  }
+  .result[hidden] { display: none; }
+  .result.bad { border: 1px dashed rgba(10,10,10,0.28); }
+  .result h3 { margin: 0 0 8px; font-size: 16px; }
+  .res-grid { display: grid; grid-template-columns: 132px 1fr; gap: 1px; margin-top: 10px; font-size: 13px; }
+  .res-grid b { padding: 7px 9px; background: rgba(10,10,10,0.05); font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; }
+  .res-grid span { padding: 7px 9px; background: #fff; overflow-wrap: anywhere; }
+
+  .rail-steps { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+  .r-step {
+    display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start;
+    padding: 12px 10px; border-bottom: 1px solid var(--hair);
+    transition: padding-left 0.18s ease, background 0.18s ease;
+  }
+  .r-step:hover { padding-left: 16px; background: rgba(255,255,255,0.9); }
+  .r-num { font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); line-height: 1.1; }
+  .r-title { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+  .r-desc { font-size: 13.2px; color: var(--mid); line-height: 1.5; }
+
+  .foot {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.05em; color: var(--mid);
+    border-top: 1px solid var(--hair); padding-top: 12px;
+  }
+
+  @media (max-width: 740px) {
+    .grid-2, .path-grid { grid-template-columns: 1fr; }
+    .spec-hero, .panel { padding: 20px 18px 22px; }
+  }
+  @media (max-width: 480px) {
+    .cta-row, .verify-row { flex-direction: column; }
+    .btn-dark, .btn-soft, .verify-row button, .verify-row input { width: 100%; min-width: 0; }
+    .code-slots { gap: 2px; }
+    .cslot { height: 28px; font-size: 11px; }
+    .res-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="eas">
+  <section class="spec-hero">
+    <div class="spec-top">
+      <span class="mono" id="easTopLeft" style="color:#0a0a0a;font-weight:700;">EAS · 01 // COURSE-USE ETHICS REVIEW</span>
+      <span class="mono" id="easTopRight">DEPARTMENT OF ENGLISH · CUHK</span>
+    </div>
+    <h1 class="step-h">Submit, track<span class="s2">&amp; verify_</span></h1>
+    <p class="lead">Course-use ethics approval for students in Prof. Gonzales’ classes, courses, and capstone supervision. Sign in with Google or receive a six-digit email verification code to manage applications and amendments.</p>
+    <div class="cta-row">
+      <a class="btn-dark" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbzVzXDA0MGQ90plL9FrNENgIJqEayeAUS-3XRo45lc8TEINDE7_JICMUJx5st5WUV_keg/exec">Open EAS Portal ↗</a>
+      <a class="btn-soft" href="#verify">Verify a Certificate ↓</a>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PATHWAY DECIDER -->
+  <section class="panel">
+    <div class="panel-hdr">
+      <h2 class="panel-title">Which review pathway applies to your project?</h2>
+      <span class="mono" id="easMeta0">SELECT YOUR SCENARIO</span>
+    </div>
+    <div class="path-grid">
+      <button class="path-card act" data-p="course" onclick="setPath('course')">
+        <div class="path-num">01 · COURSE / CAPSTONE</div>
+        <div class="path-name">Class project or capstone under Prof. Gonzales</div>
+      </button>
+      <button class="path-card" data-p="pub" onclick="setPath('pub')">
+        <div class="path-num">02 · PUBLICATION / THESIS</div>
+        <div class="path-name">Journal paper, conference talk, or MPhil/PhD thesis</div>
+      </button>
+      <button class="path-card" data-p="amend" onclick="setPath('amend')">
+        <div class="path-num">03 · POST-APPROVAL</div>
+        <div class="path-name">Changing methods or instruments after approval</div>
+      </button>
+    </div>
+    <div class="path-answer" id="pathAnswer"></div>
+  </section>
+
+  <section class="grid-2">
+    <article class="panel" id="verify">
+      <div class="panel-hdr">
+        <h2 class="panel-title">Certificate Verification</h2>
+        <span class="mono" id="easMeta1">NO SIGN-IN REQUIRED</span>
+      </div>
+      <p id="easVerifyDesc" style="margin:0 0 8px;font-size:13.8px;color:var(--mid);">Enter the 12-character hexadecimal code printed beside the QR code on any issued EAS certificate to verify its signed public record.</p>
+      <div class="code-slots" id="codeSlots" aria-hidden="true"></div>
+      <form class="verify-row" id="verifyForm">
+        <input id="certificateCode" maxlength="12" pattern="[A-Fa-f0-9]{12}" autocomplete="off" aria-label="Certificate code" placeholder="E461FCD848DB" required />
+        <button type="submit">Verify Code</button>
+      </form>
+      <div id="verificationResult" class="result" aria-live="polite" hidden></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-hdr">
+        <h2 class="panel-title">How EAS Works</h2>
+        <span class="mono" id="easMeta2">3 CLEAR STEPS</span>
+      </div>
+      <div class="rail-steps">
+        <div class="r-step">
+          <div class="r-num">01</div>
+          <div><div class="r-title">Sign in with Google or email code</div><div class="r-desc">Both methods connect to the same verified email identity and open your mobile-friendly dashboard.</div></div>
+        </div>
+        <div class="r-step">
+          <div class="r-num">02</div>
+          <div><div class="r-title">Submit forms or respond to feedback</div><div class="r-desc">Upload course ethics materials, complete requested revisions, or file a controlled amendment.</div></div>
+        </div>
+        <div class="r-step" style="border-bottom:none;">
+          <div class="r-num">03</div>
+          <div><div class="r-title">Track status &amp; audit trail</div><div class="r-desc">View live status, next steps, Amendment ID, and download your QR-verifiable approval certificate.</div></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="foot" id="easFoot">EAS · Wilkinson Daniel Wong Gonzales · Department of English · The Chinese University of Hong Kong</footer>
+</main>
+
+<script>
+(() => {
+  const APP = 'https://script.google.com/macros/s/AKfycbzVzXDA0MGQ90plL9FrNENgIJqEayeAUS-3XRo45lc8TEINDE7_JICMUJx5st5WUV_keg/exec';
+  const PATHS_I18N = {
+    en: {
+      course: "<strong>Use EAS (Course-Use Approval):</strong> Submit directly through the EAS Portal above. Approved projects receive a signed certificate strictly for coursework or capstone use under Prof. Gonzales.",
+      pub: "<strong>Use CUHK SBRE Instead:</strong> EAS does <em>not</em> cover journal publication, conference presentations, theses, or wider public dissemination. Obtain prior CUHK Survey and Behavioural Research Ethics (SBRE) approval before collecting data.",
+      amend: "<strong>Submit a Controlled EAS Amendment:</strong> Sign back into EAS using your original verified email, open your issued approval, and file a tracked post-approval amendment before implementing changes."
+    },
+    "zh-Hant": {
+      course: "<strong>使用 EAS（課程用途倫理審批）：</strong>請直接透過上方 EAS 系統提交申請。獲批項目將獲發電子簽署證書，僅限於 Gonzales 教授指導下之課堂作業或畢業專題使用。",
+      pub: "<strong>請改用香港中文大學 SBRE 審查：</strong>EAS <em>並不涵蓋</em> 期刊發表、會議報告、學位論文或公開發佈。收集數據前必須先取得中大調查及行為研究倫理委員會（SBRE）批准。",
+      amend: "<strong>提交受控 EAS 修訂申請：</strong>請使用原已驗證電郵重新登入 EAS，開啟既有批准紀錄，並在實施研究變更前提交可追蹤之獲批後修訂。"
+    },
+    "zh-Hans": {
+      course: "<strong>使用 EAS（课程用途伦理审批）：</strong>请直接通过上方 EAS 系统提交申请。获批项目将获发电子签署证书，仅限于 Gonzales 教授指导下的课堂作业或毕业专题使用。",
+      pub: "<strong>请改用香港中文大学 SBRE 审查：</strong>EAS <em>并不涵盖</em> 期刊发表、会议报告、学位论文或公开发布。收集数据前必须先取得中大调查及行为研究伦理委员会（SBRE）批准。",
+      amend: "<strong>提交受控 EAS 修订申请：</strong>请使用原已验证邮箱重新登录 EAS，打开既有批准记录，并在实施研究变更前提交可追踪的获批后修订。"
+    },
+    lnu: {
+      course: "<strong>Ing EAS (Course-Use Approvàl):</strong> Tit-tsiáp thau-kuê tíng-bìn e EAS Portàl submît. Approvêd e projêct to e tit-tióh signed certificatê, ka-nā parà Prof. Gonzales e clâss a-sī capstonè iòng.",
+      pub: "<strong>Ing CUHK SBRE:</strong> EAS <em>bo pau-kuát</em> journàl publicatiòn, conferênce talk a-sī MPhil/PhD thesîs. Bagò lí collêct datà, aî sīng tit-tióh CUHK SBRE approvàl.",
+      amend: "<strong>Submît controllêd EAS amendmênt:</strong> Ing lí guān-pûn e verified emaìl sign ìn EAS, khuī lí e approvàl recôrd, tapôs bagò kái methôds sīng submît amendmênt."
+    }
+  };
+  let activePath = "course", curLang = "en";
+  window.setPath = function(key) {
+    activePath = key || activePath;
+    document.querySelectorAll(".path-card").forEach(b => b.classList.toggle("act", b.dataset.p === activePath));
+    const bag = PATHS_I18N[curLang] || PATHS_I18N.en;
+    document.getElementById("pathAnswer").innerHTML = bag[activePath] || bag.course;
+  };
+  setPath("course");
+
+  const codeField = document.getElementById("certificateCode");
+  const slotsBox = document.getElementById("codeSlots");
+  const resultBox = document.getElementById("verificationResult");
+
+  function renderSlots(val) {
+    const clean = String(val || "").toUpperCase().replace(/[^A-F0-9]/g, "").slice(0, 12);
+    slotsBox.innerHTML = Array.from({ length: 12 }, (_, i) =>
+      `<div class="cslot ${clean[i] ? 'filled' : ''}">${clean[i] || '·'}</div>`
+    ).join("");
+  }
+  codeField.addEventListener("input", () => renderSlots(codeField.value));
+  renderSlots("");
+
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]); }
+  function pair(l, v, m) { return `<b>${esc(l)}</b><span${m ? ' style="font-family:var(--mono)"' : ''}>${esc(v || '—')}</span>`; }
+  function renderCertificate(record) {
+    resultBox.hidden = false;
+    if (!record || !record.valid) {
+      resultBox.className = 'result bad';
+      resultBox.innerHTML = `<h3>Not verified</h3><p style="margin:0;">${esc(record && record.message || 'This certificate could not be verified.')}</p>`;
+      return;
+    }
+    resultBox.className = 'result';
+    resultBox.innerHTML = `<h3>Verified · Current Signed Record</h3>
+      <p style="margin:0 0 8px;font-size:13px;">Compare every field below with the paper or PDF certificate.</p>
+      <div class="res-grid">${
+        pair('Certificate ID', record.verificationId, true) + pair('Fingerprint', record.recordFingerprint, true) +
+        pair('Student', record.officialName) + pair('Project', record.projectTitle) +
+        pair('Application', record.applicationId, true) + pair('Revision', record.revisionId, true) +
+        pair('Course', record.course) + pair('Level', record.level) +
+        pair('Pathway', record.pathway) + pair('Approved', record.approvalTimestamp + ' (HKT)') +
+        pair('Approved by', record.approvedBy) +
+        (record.amendmentId ? pair('Amendment ID', record.amendmentId, true) + pair('Amended', record.amendmentSummary) + pair('Amended at', record.amendedAt + ' (HKT)') : '')
+      }</div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--mid);"><strong>Permitted scope:</strong> ${esc(record.permittedScope || 'Course use only.')}</p>`;
+  }
+  function verifyCode(value) {
+    const code = String(value || '').trim().toUpperCase();
+    if (!/^[A-F0-9]{12}$/.test(code)) return;
+    codeField.value = code; renderSlots(code);
+    resultBox.hidden = false; resultBox.className = 'result';
+    resultBox.innerHTML = '<p style="margin:0;">Checking the signed EAS record…</p>';
+    const cb = 'easVerify' + Date.now();
+    const s = document.createElement('script');
+    window[cb] = r => { delete window[cb]; s.remove(); renderCertificate(r); };
+    s.onerror = () => { delete window[cb]; s.remove(); renderCertificate({ valid: false, message: 'Verification is temporarily unavailable. Please try again.' }); };
+    s.src = APP + '?cert=' + encodeURIComponent(code) + '&callback=' + cb;
+    document.body.appendChild(s);
+  }
+  document.getElementById('verifyForm').addEventListener('submit', e => { e.preventDefault(); verifyCode(codeField.value); });
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if (d.type === 'EAS_CERT') verifyCode(d.cert);
+    if (d.type === 'setLang' && d.lang) {
+      curLang = ["en", "zh-Hant", "zh-Hans", "lnu"].includes(d.lang) ? d.lang : "en";
+      document.documentElement.lang = curLang;
+      const E = {
+        en: {
+          topL: "EAS · 01 // COURSE-USE ETHICS REVIEW", topR: "DEPARTMENT OF ENGLISH · CUHK",
+          h1: ["Submit, track", "& verify_"],
+          lead: "Course-use ethics approval for students in Prof. Gonzales’ classes, courses, and capstone supervision. Sign in with Google or receive a six-digit email verification code to manage applications and amendments.",
+          btns: ["Open EAS Portal ↗", "Verify a Certificate ↓", "Verify Code"],
+          pts: ["Which review pathway applies to your project?", "Certificate Verification", "How EAS Works"],
+          metas: ["SELECT YOUR SCENARIO", "NO SIGN-IN REQUIRED", "3 CLEAR STEPS"],
+          pNums: ["01 · COURSE / CAPSTONE", "02 · PUBLICATION / THESIS", "03 · POST-APPROVAL"],
+          pCards: ["Class project or capstone under Prof. Gonzales", "Journal paper, conference talk, or MPhil/PhD thesis", "Changing methods or instruments after approval"],
+          vDesc: "Enter the 12-character hexadecimal code printed beside the QR code on any issued EAS certificate to verify its signed public record.",
+          steps: [["Sign in with Google or email code", "Both methods connect to the same verified email identity and open your mobile-friendly dashboard."], ["Submit forms or respond to feedback", "Upload course ethics materials, complete requested revisions, or file a controlled amendment."], ["Track status & audit trail", "View live status, next steps, Amendment ID, and download your QR-verifiable approval certificate."]],
+          foot: "EAS · Wilkinson Daniel Wong Gonzales · Department of English · The Chinese University of Hong Kong"
+        },
+        "zh-Hant": {
+          topL: "EAS · 01 // 課程研究倫理審查", topR: "香港中文大學英文系",
+          h1: ["提交與追蹤", "倫理審查_"],
+          lead: "專為 Wilkinson Daniel Wong Gonzales 教授任教課程及畢業專題學生而設之課程用途研究倫理審批系統。可使用 Google 登入或透過六位數電郵驗證碼管理申請及修訂。",
+          btns: ["開啟 EAS 系統 ↗", "驗證倫理證書 ↓", "驗證編號"],
+          pts: ["您的項目適用哪一種倫理審查路徑？", "證書真偽驗證", "EAS 運作流程"],
+          metas: ["選擇適用情境", "無需登入", "三個清晰步驟"],
+          pNums: ["01 · 課堂／畢業專題", "02 · 期刊發表／學位論文", "03 · 獲批後修訂"],
+          pCards: ["Gonzales 教授指導之課堂或畢業專題", "期刊論文、國際會議報告或 MPhil／PhD 學位論文", "獲批後需修改研究方法或問卷工具"],
+          vDesc: "請輸入已簽發 EAS 證書二維碼旁之 12 位十六進制編號，即時查驗其電子簽署公開紀錄。",
+          steps: [["以 Google 或電郵驗證碼登入", "兩種方式均綁定同一已驗證電郵身份，並開啟支援手機瀏覽的個人面板。"], ["提交申請表或回覆審查意見", "上載課程倫理表格、完成修改意見，或提交受控修訂申請。"], ["追蹤狀態與完整審計紀錄", "即時檢視審批進度、後續步驟、修訂編號，並下載附 QR 驗證碼之批准證書。"]],
+          foot: "EAS · 課程研究倫理審批系統 · Wilkinson Daniel Wong Gonzales · 香港中文大學英文系"
+        },
+        "zh-Hans": {
+          topL: "EAS · 01 // 课程研究伦理审查", topR: "香港中文大学英文系",
+          h1: ["提交与追踪", "伦理审查_"],
+          lead: "专为 Wilkinson Daniel Wong Gonzales 教授任教课程及毕业专题学生而设的课程用途研究伦理审批系统。可使用 Google 登录或通过六位数邮件验证码管理申请及修订。",
+          btns: ["打开 EAS 系统 ↗", "验证伦理证书 ↓", "验证编号"],
+          pts: ["您的项目适用哪一种伦理审查路径？", "证书真伪验证", "EAS 运行流程"],
+          metas: ["选择适用情境", "无需登录", "三个清晰步骤"],
+          pNums: ["01 · 课堂／毕业专题", "02 · 期刊发表／学位论文", "03 · 获批后修订"],
+          pCards: ["Gonzales 教授指导的课堂或毕业专题", "期刊论文、国际会议报告或 MPhil／PhD 学位论文", "获批后需修改研究方法或问卷工具"],
+          vDesc: "请输入已签发 EAS 证书二维码旁的 12 位十六进制编号，即时查验其电子签署公开记录。",
+          steps: [["以 Google 或邮件验证码登录", "两种方式均绑定同一已验证邮箱身份，并打开支持手机浏览的个人面板。"], ["提交申请表或回复审查意见", "上传课程伦理表格、完成修改意见，或提交受控修订申请。"], ["追踪状态与完整审计记录", "实时查看审批进度、后续步骤、修订编号，并下载附 QR 验证码的批准证书。"]],
+          foot: "EAS · 课程研究伦理审批系统 · Wilkinson Daniel Wong Gonzales · 香港中文大学英文系"
+        },
+        lnu: {
+          topL: "EAS · 01 // COURSE-USE ETHICS REVIÈW", topR: "HIŌ'NG-KÁNG TIŌ'NG-BUN TUA-ÓH · CUHK",
+          h1: ["Submît, trâck", "& verifỳ_"],
+          lead: "Tsuān-bun ho' Prof. Gonzales e clâss kap capstonè hak-seūng io'ng e course-use ethîcs approvàl portàl. Lí e-saî ing Googlè a-sī 6-digît email verification codê sign ìn lai managê applicatiôns kap amendmênts.",
+          btns: ["Khuī EAS Portàl ↗", "Verifỳ Certificatê ↓", "Verifỳ Codê"],
+          pts: ["Lí e projêct aî ing tó tsit-ge review pathwây?", "Certificatê Verificatiòn", "EAS Tsiûⁿ-wâ Wôrk"],
+          metas: ["SUÁN LÍ E SCENARIÒ", "BIÉN SIGN-ÌN", "SĀⁿ-GE CLEAR STÊPS"],
+          pNums: ["01 · CLÂSS / CAPSTÒNE", "02 · PUBLICATIÒN / THESÎS", "03 · POST-APPROVÀL"],
+          pCards: ["Prof. Gonzales e clâss projêct a-sī capstonè", "Journàl papèr, conferênce talk a-sī MPhil/PhD thesîs", "Approvêd liáu-aū bêh kái methôds a-sī instrumênts"],
+          vDesc: "Tshiáⁿ entèr EAS certificatê QR codê pīⁿ-á e 12-charactèr hex codê, to e-saî tsík-sí verifỳ signed publîc recôrd.",
+          steps: [["Ing Googlè a-sī email codê sign ìn", "Nng-ge methôds lóng connêct sáng e verified emaìl, tapôs khuī lí e dashboârd."], ["Submît fôrms a-sī replỳ feedbâck", "Uploâd course ethîcs materiàls, revisiôns a-sī controllêd amendmênt."], ["Trâck statûs & audit traìl", "Khuâⁿ live statûs, Amendment ID, kap downloâd QR-verifiablè certificatê."]],
+          foot: "EAS · Wilkinson Daniel Wong Gonzales · Department of English · CUHK"
+        }
+      }[curLang];
+      if (E) {
+        document.getElementById("easTopLeft").textContent = E.topL;
+        document.getElementById("easTopRight").textContent = E.topR;
+        const h1 = document.querySelector(".step-h"); if (h1) h1.innerHTML = `${E.h1[0]}<span class="s2">${E.h1[1]}</span>`;
+        const ld = document.querySelector(".lead"); if (ld) ld.textContent = E.lead;
+        const b1 = document.querySelector(".btn-dark"), b2 = document.querySelector(".btn-soft"), bv = document.querySelector(".verify-row button");
+        if (b1) b1.textContent = E.btns[0]; if (b2) b2.textContent = E.btns[1]; if (bv) bv.textContent = E.btns[2];
+        document.querySelectorAll(".panel-title").forEach((el, i) => { if (E.pts[i]) el.textContent = E.pts[i]; });
+        E.metas.forEach((m, i) => { const el = document.getElementById("easMeta" + i); if (el) el.textContent = m; });
+        document.querySelectorAll(".path-num").forEach((el, i) => { if (E.pNums[i]) el.textContent = E.pNums[i]; });
+        document.querySelectorAll(".path-name").forEach((el, i) => { if (E.pCards[i]) el.textContent = E.pCards[i]; });
+        document.getElementById("easVerifyDesc").textContent = E.vDesc;
+        document.querySelectorAll(".r-title").forEach((el, i) => { if (E.steps[i]) el.textContent = E.steps[i][0]; });
+        document.querySelectorAll(".r-desc").forEach((el, i) => { if (E.steps[i]) el.textContent = E.steps[i][1]; });
+        document.getElementById("easFoot").textContent = E.foot;
+        setPath(activePath);
+      }
+      reportH();
+    }
+  });
+  const direct = new URLSearchParams(location.search).get('cert'); if (direct) verifyCode(direct);
+  let lastH = 0;
+  function reportH() {
+    const el = document.querySelector(".eas"); if (!el) return;
+    const h = Math.ceil(el.getBoundingClientRect().height) + 12;
+    if (Math.abs(h - lastH) < 4) return;
+    lastH = h;
+    try { window.parent.postMessage({ type: "embedHeight", id: "ethics", height: h }, "*"); } catch (_) {}
+  }
+  if (window.ResizeObserver) new ResizeObserver(reportH).observe(document.querySelector(".eas"));
+  window.addEventListener("resize", reportH);
+  reportH();
+})();
+</script>
+</body>
+</html>
