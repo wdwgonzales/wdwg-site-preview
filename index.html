@@ -636,18 +636,39 @@
       padding: 18px 20px; font-size: 13px; line-height: 1.64; color: #262626;
     }
 
-    /* Mobile Full-Screen Monochrome Menu Sheet */
+    /* Mobile Full-Screen Monochrome Menu Sheet — ZERO white lines/strokes, crisp "/" typographic cadence */
     .mob-drawer {
       display: none; position: fixed; inset: 0; z-index: 5000;
-      background: rgba(10,10,10,0.97); color: #fff; padding: 26px 24px;
-      flex-direction: column; justify-content: space-between;
+      background: #0a0a0a; color: #fff;
+      padding: max(50px, calc(env(safe-area-inset-top) + 18px)) 24px max(28px, calc(env(safe-area-inset-bottom) + 18px));
+      flex-direction: column; justify-content: space-between; overflow-y: auto;
     }
-    .mob-drawer.open { display: flex; animation: contentFade 0.2s ease; }
-    .mob-drawer-links { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
-    .mob-drawer-links span {
-      font-size: 19px; font-weight: 600; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.14);
-      cursor: pointer; display: flex; justify-content: space-between;
+    .mob-drawer.open { display: flex; animation: contentFade 0.22s ease; }
+    .mob-drawer-links { display: flex; flex-direction: column; gap: 4px; margin-top: 26px; }
+    .drawer-item {
+      width: 100%; border: none; background: transparent; color: rgba(255,255,255,0.72);
+      font-family: var(--sans); font-size: 20px; font-weight: 600; letter-spacing: -0.025em;
+      padding: 10px 10px; border-radius: 3px; cursor: pointer; text-align: left;
+      display: flex; justify-content: space-between; align-items: baseline;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.18s ease, color 0.18s ease;
     }
+    .drawer-item:hover, .drawer-item:active {
+      background: rgba(255,255,255,0.08); color: #ffffff; transform: translateX(6px);
+    }
+    .drawer-item.act {
+      color: #ffffff; font-weight: 700; background: rgba(255,255,255,0.10);
+    }
+    .drawer-label { display: inline-flex; align-items: baseline; gap: 10px; }
+    .drawer-slash {
+      font-family: var(--mono); font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.34);
+      transition: color 0.18s ease;
+    }
+    .drawer-item.act .drawer-slash,
+    .drawer-item:hover .drawer-slash { color: #ffffff; }
+    .drawer-num {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: rgba(255,255,255,0.36);
+    }
+    .drawer-item.act .drawer-num { color: rgba(255,255,255,0.82); }
 
     /* =====================================================================
        PLATFORM-NATIVE RESPONSIVE BREAKPOINTS (BOTH REAL RESIZE & DOCK TOGGLE)
@@ -834,7 +855,7 @@
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
       <span style="font-family:var(--mono);font-size:10px;color:#888;">CUHK · APPLIED ENGLISH LINGUISTICS</span>
-      <div class="lang-switch" data-lang-bar style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);">
+      <div class="lang-switch" data-lang-bar style="background:rgba(255,255,255,0.10);border:none;">
         <button data-lang="en" class="act" onclick="setLang('en')" style="color:#fff;">EN</button>
         <button data-lang="zh-Hant" onclick="setLang('zh-Hant')" style="color:#ccc;">繁</button>
         <button data-lang="zh-Hans" onclick="setLang('zh-Hans')" style="color:#ccc;">简</button>
@@ -2155,9 +2176,10 @@
       document.getElementById("top-nav").innerHTML = NAV.map(([n, l, s]) =>
         `<span class="${s === slug ? 'act' : ''}" onclick="setPage('${s}')">${t.nav[s] || l}</span>`
       ).join("");
-      document.getElementById("mob-drawer-links").innerHTML = NAV.map(([n, l, s]) =>
-        `<span onclick="setPage('${s}');toggleDrawer(false);"><span>${t.nav[s] || l}</span><span style="font-family:var(--mono);font-size:12px;opacity:0.5;">${n}</span></span>`
-      ).join("");
+      document.getElementById("mob-drawer-links").innerHTML = NAV.map(([n, l, s]) => {
+        const isAct = s === slug;
+        return `<button type="button" class="drawer-item ${isAct ? 'act' : ''}" onclick="setPage('${s}');toggleDrawer(false);"><span class="drawer-label"><span class="drawer-slash">${isAct ? '//' : '/'}</span><span>${t.nav[s] || l}</span></span><span class="drawer-num">${n}</span></button>`;
+      }).join("");
 
       const slot = document.getElementById("page-slot");
       if (isHome) {
