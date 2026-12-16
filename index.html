@@ -264,7 +264,7 @@
        ===================================================================== */
     .hero-tablet { display: none; flex-direction: column; flex: 1; }
     .tab-step-lockup {
-      display: flex; flex-direction: column; position: relative; z-index: 4; margin-bottom: 14px;
+      display: flex; flex-direction: column; position: relative; z-index: 4; margin-bottom: clamp(22px, 3.4vh, 38px);
     }
     .tab-step-word {
       font-size: clamp(44px, 5.8vw, 52px); font-weight: 700; letter-spacing: var(--ls-display);
@@ -289,46 +289,47 @@
       display: flex; flex-direction: column; justify-content: space-between;
       gap: 14px; height: 100%; align-self: stretch;
     }
-    .tab-portrait { display: flex; align-items: flex-end; justify-content: flex-start; flex: 1; }
-    .tab-portrait img { height: clamp(250px, 34dvh, 355px); width: auto; max-width: 100%; object-fit: contain; object-position: bottom left; display: block; }
+    .tab-portrait { display: flex; align-items: flex-end; justify-content: flex-start; flex: 1; margin-bottom: 0; }
+    .tab-portrait img { height: clamp(280px, 42dvh, 460px); width: auto; max-width: 100%; object-fit: contain; object-position: bottom left; display: block; }
 
     /* =====================================================================
-       IPHONE / MOBILE FRONT PAGE (<= 640px — PORTRAIT ALREADY VISIBLE ABOVE FOLD!)
+       IPHONE / MOBILE FRONT PAGE (<= 640px — BOTTOM-GROUNDED TO EXACT DEVICE SCREEN!)
        ===================================================================== */
     .hero-mobile {
-      display: none; flex-direction: column; flex: 0 0 auto; gap: 7px;
-      width: 100%; max-width: 100%; padding-top: 24px; padding-bottom: 16px;
+      display: none; flex-direction: column; flex: 1; gap: clamp(10px, 1.8vh, 16px);
+      width: 100%; max-width: 100%; padding-top: clamp(46px, 8vh, 74px); padding-bottom: 0;
     }
+    .mob-name-block { margin-bottom: clamp(4px, 0.9vh, 10px); }
     .mob-name-block .m-word {
-      font-size: clamp(32px, 8.6vw, 38px); font-weight: 700; letter-spacing: var(--ls-display);
+      font-size: clamp(32px, 8.6vw, 39px); font-weight: 700; letter-spacing: var(--ls-display);
       line-height: 0.93; color: #0a0a0a;
     }
     .mob-name-block .m-indent { padding-left: clamp(26px, 7.6vw, 38px); }
     .mob-role-sub {
-      font-size: 11.6px; line-height: 1.40; letter-spacing: var(--ls-body); color: #222; margin-top: 1px;
+      font-size: 11.8px; line-height: 1.44; letter-spacing: var(--ls-body); color: #222; margin-top: 2px;
     }
     .mob-role-sub strong { display: block; font-weight: 700; color: #0a0a0a; }
     .mob-bio-copy {
-      font-size: 11.6px; line-height: 1.46; letter-spacing: var(--ls-body); color: #1a1a1a; margin: 0;
+      font-size: 11.8px; line-height: 1.50; letter-spacing: var(--ls-body); color: #1a1a1a; margin: 0;
     }
     .mob-mid-split {
-      display: grid; grid-template-columns: minmax(0, 1fr) clamp(144px, 40vw, 176px); gap: 10px;
-      align-items: end; flex: 0 0 auto; margin-top: 14px; width: 100%;
+      display: grid; grid-template-columns: minmax(0, 1fr) clamp(152px, 43vw, 198px); gap: 8px;
+      align-items: end; flex: 1; margin-top: clamp(18px, 3.2vh, 34px); width: 100%;
     }
     .mob-nav-col {
-      display: flex; flex-direction: column; justify-content: flex-start; gap: 5px;
-      align-self: end; padding-top: 0; padding-bottom: 2px; min-width: 0;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      align-self: stretch; padding-top: 0; padding-bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px)); min-width: 0;
     }
     .mob-nav-col .idx-row {
-      gap: 8px; padding: 3px 0; font-size: 11.8px; white-space: nowrap; line-height: 1.26;
+      gap: 8px; padding: clamp(3.5px, 0.72vh, 6px) 0; font-size: 12px; white-space: nowrap; line-height: 1.28;
     }
     .mob-nav-col .idx-row .n { font-size: 9.5px; width: 15px; }
     .mob-portrait-free {
       display: flex; align-items: flex-end; justify-content: flex-end;
-      align-self: end; margin-bottom: 0;
+      height: 100%; align-self: end; margin-bottom: 0;
     }
     .mob-portrait-free img {
-      width: 100%; max-width: 176px; max-height: 255px; height: auto; object-fit: contain; object-position: bottom right; display: block;
+      width: 100%; max-width: 198px; max-height: clamp(230px, 40dvh, 345px); height: auto; object-fit: contain; object-position: bottom right; display: block;
     }
     .mob-profiles-inline {
       font-size: 9.8px; font-weight: 600; color: #111;
@@ -637,7 +638,7 @@
       body.vp-tablet #viewport-shell,
       body.vp-mobile #viewport-shell { max-width: 100% !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; }
       .site-wrap { padding: 0 !important; background: #f8f8f8; }
-      .site-frame { border: none; min-height: 100vh; width: 100%; max-width: 100%; }
+      .site-frame, body.vp-tablet .site-frame { border: none; min-height: var(--app-vh, 100svh) !important; width: 100%; max-width: 100%; }
       .stage { padding: max(46px, calc(env(safe-area-inset-top) + 28px)) 44px 0; }
       .site-frame:not(.is-landing) .stage { padding-top: 32px; }
       .hero-desktop { display: none; }
@@ -666,7 +667,7 @@
       body.vp-mobile #viewport-shell,
       body.vp-tablet #viewport-shell { max-width: 100% !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; }
       .site-wrap { padding: 0 !important; background: #f8f8f8; }
-      .site-frame, body.vp-mobile .site-frame { border: none; min-height: 100svh !important; width: 100%; max-width: 100%; }
+      .site-frame, body.vp-mobile .site-frame { border: none; min-height: var(--app-vh, 100svh) !important; width: 100%; max-width: 100%; }
       #physics-wave-canvas { display: block; }
       .mobile-wave-band { display: none; }
       .site-frame.is-landing .topbar { display: none; }
@@ -837,6 +838,15 @@
   <button id="dock-mini" class="dock-mini" onclick="toggleDock(true)">Preview Controls ▴</button>
 
   <script>
+    // Lock --app-vh to the device's true visible viewport height (fixes iOS Safari 100vh bottom gap / toolbar overlap)
+    function syncAppVh() {
+      const h = (window.visualViewport && window.visualViewport.height) ? Math.round(window.visualViewport.height) : window.innerHeight;
+      if (h > 300) document.documentElement.style.setProperty("--app-vh", h + "px");
+    }
+    syncAppVh();
+    window.addEventListener("resize", syncAppVh, { passive: true });
+    window.addEventListener("orientationchange", () => setTimeout(syncAppVh, 140), { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", syncAppVh, { passive: true });
     const NAV = [
       ["01", "dashboard", "/"], ["02", "research", "/research"], ["03", "metrics", "/metrics"],
       ["04", "academic tree", "/tree"], ["05", "teaching", "/teaching"], ["06", "talks", "/talks"],
