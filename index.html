@@ -52,7 +52,7 @@
     .lang-switch button:hover { color: #0a0a0a; background: rgba(10,10,10,0.06); }
     .lang-switch button.act { background: #0a0a0a; color: #ffffff; }
     .landing-lang-pos {
-      position: absolute; top: 22px; right: 28px; z-index: 12; display: none;
+      position: absolute; top: 22px; right: clamp(28px, 4vw, 96px); z-index: 12; display: none;
     }
     .site-frame.is-landing .landing-lang-pos { display: block; }
     @media (max-width: 640px) { .landing-lang-pos { top: max(16px, calc(env(safe-area-inset-top) + 8px)); right: 20px; } }
@@ -76,10 +76,11 @@
       margin: 0; padding: 0;
       font-family: var(--sans);
       color: #0a0a0a;
-      background: #1f1f1f;
+      background: #f8f8f8;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    body.vp-tablet, body.vp-mobile { background: #1f1f1f; }
 
     /* Platform Viewport Shell (Desktop 100%, iPad 820px, iPhone 390px) */
     #viewport-shell {
@@ -133,12 +134,12 @@
        PERSISTENT FRAME + FROM-SCRATCH PHYSICS WAVE CANVAS
        ===================================================================== */
     .site-wrap {
-      min-height: 100vh; padding: 14px 18px; background: #dcdcdc;
+      min-height: 100vh; padding: 0; background: #f8f8f8;
       display: flex; align-items: stretch; justify-content: center;
     }
     .site-frame {
-      width: 100%; max-width: 1480px; min-width: 0; min-height: calc(100vh - 28px);
-      border: 4px solid #383838; background: #f8f8f8;
+      width: 100%; max-width: none; min-width: 0; min-height: 100vh;
+      border: none; background: #f8f8f8;
       position: relative; display: flex; flex-direction: column; overflow: clip;
     }
     /* Hide header/footer ONLY on Desktop Landing (/) — native Wix landingPage behavior */
@@ -171,7 +172,7 @@
     .topbar {
       position: relative; z-index: 5; background: rgba(248,248,248,0.88);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid #d4d4d4; padding: 14px 42px;
+      border-bottom: 1px solid #d4d4d4; padding: 14px clamp(42px, 5.5vw, 136px);
       display: flex; justify-content: space-between; align-items: center; gap: 14px;
     }
     .top-brand { display: none; font-weight: 800; font-size: 14px; letter-spacing: -0.02em; cursor: pointer; }
@@ -193,7 +194,7 @@
     .mob-menu-btn:hover { background: #0a0a0a; color: #fff; }
 
     .stage {
-      position: relative; z-index: 3; flex: 1; padding: 38px 52px 0;
+      position: relative; z-index: 3; flex: 1; padding: 38px clamp(48px, 5.5vw, 136px) 0;
       display: flex; flex-direction: column; min-width: 0; max-width: 100%;
     }
     /* Generous editorial top whitespace on Desktop landing matching iPad & iPhone airiness */
@@ -363,8 +364,8 @@
     /* =====================================================================
        SUBPAGES + FULL REVISED HTML EMBEDS (IRONCLAD READABILITY OVER WAVE!)
        ===================================================================== */
-    .subcol { width: 58%; max-width: 780px; padding-bottom: 24px; }
-    .subcol.wide-embed { width: 60%; max-width: 810px; }
+    .subcol { width: min(58%, 880px); max-width: 880px; padding-bottom: 24px; }
+    .subcol.wide-embed { width: min(62%, 1040px); max-width: 1040px; }
     .sub-step-head {
       font-size: clamp(38px, 4.6vw, 62px); font-weight: 700; letter-spacing: -0.04em;
       line-height: 1.05; margin-bottom: 16px; color: #0a0a0a; overflow: visible;
@@ -1456,16 +1457,11 @@
           st.x = 0.748 + dot(dq, dirX) / (texAspect * sc) + drift.x;
           st.y = 0.50  + dot(dq, dirY) / sc + drift.y;
         } else {
-          // Desktop (1440px & Resized Desktop): 100% exact Original #03 framing!
-          if (viewAspect < texAspect) {
-            float scale = viewAspect / texAspect;
-            st.x = 1.0 - (1.0 - p.x) * scale;
-            st.y = p.y;
-          } else {
-            float scale = texAspect / viewAspect;
-            st.x = p.x;
-            st.y = 0.5 + (p.y - 0.5) * scale;
-          }
+          // Desktop & Ultrawide (1280px .. 3440px+): 1:1 right-anchored full-bleed Wix framing!
+          // Seamless #f8f8f8 paper field extends cleanly leftward on wide/ultrawide monitors with zero vertical cropping.
+          float scale = viewAspect / texAspect;
+          st.x = 1.0 - (1.0 - p.x) * scale;
+          st.y = p.y;
           st = (st - vec2(0.55, 0.5)) / zoomBreath + vec2(0.55, 0.5) + drift;
           float tNarrow = 1.0 - clamp((viewAspect - 1.12) / 0.36, 0.0, 1.0);
           st.x -= mix(0.032, 0.115, tNarrow);
