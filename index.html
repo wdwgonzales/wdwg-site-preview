@@ -94,22 +94,38 @@
       max-width: 390px; box-shadow: 0 24px 80px rgba(0,0,0,0.58);
     }
 
-    /* Minimal crisp editorial transitions — "_" cursor ONLY starts blinking AFTER text finishes typing! */
+    /* Crisp editorial transitions — iOS Safari -webkit-clip-path safe + delayed "_" blink ONLY after typing finishes! */
     @keyframes cursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    @keyframes contentFade { from { opacity: 0.94; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes stepIn { from { opacity: 0.96; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes typeReveal { from { clip-path: inset(-22% 100% -30% -4%); } to { clip-path: inset(-22% -14% -30% -4%); } }
+    @keyframes contentFade { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes stepIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes typeReveal {
+      from { -webkit-clip-path: inset(-22% 100% -30% -4%); clip-path: inset(-22% 100% -30% -4%); }
+      to   { -webkit-clip-path: inset(-22% -14% -30% -4%); clip-path: inset(-22% -14% -30% -4%); }
+    }
     body.reduced-motion * { animation: none !important; transition: none !important; }
     body.reduced-motion .cursor-bar, body.reduced-motion .cursor-bar-home { opacity: 1 !important; }
-    .c-fade { animation: contentFade 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .c-step-1 { animation: stepIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    .c-step-2 { animation: stepIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both; }
-    .c-step-3 { animation: stepIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
-    .c-type { display: inline-block; padding: 0 0.08em 0.14em 0; animation: typeReveal 0.48s steps(14, end) 0.04s both; }
-    .cursor-bar { display: inline-block; opacity: 0; animation: cursorBlink 1.05s steps(1) 0.56s infinite; font-weight: 400; margin-left: 4px; }
-    /* Homepage cohesive stepped slash + delayed "_" blink (starts ONLY after Gonzales finishes typing!) */
-    .c-type-home { display: inline-block; padding: 0 0.08em 0.08em 0; animation: typeReveal 0.44s steps(10, end) 0.18s both; }
-    .cursor-bar-home { display: inline-block; opacity: 0; animation: cursorBlink 1.05s steps(1) 0.66s infinite; font-weight: 400; margin-left: 6px; }
+    body.reduced-motion .sr-item { opacity: 1 !important; transform: none !important; }
+    .c-fade { animation: contentFade 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; will-change: transform, opacity; }
+    .c-step-1 { animation: stepIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; will-change: transform, opacity; }
+    .c-step-2 { animation: stepIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.09s both; will-change: transform, opacity; }
+    .c-step-3 { animation: stepIn 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; will-change: transform, opacity; }
+    .c-type { display: inline-block; padding: 0 0.08em 0.14em 0; animation: typeReveal 0.62s steps(14, end) 0.12s both; }
+    .cursor-bar { display: inline-block; opacity: 0; animation: cursorBlink 1.05s steps(1) 0.78s infinite; font-weight: 400; margin-left: 4px; }
+    /* Homepage cohesive stepped typewriter + delayed "_" blink (starts ONLY after Gonzales finishes typing!) */
+    .c-type-home { display: inline-block; padding: 0 0.08em 0.08em 0; animation: typeReveal 0.56s steps(10, end) 0.24s both; }
+    .cursor-bar-home { display: inline-block; opacity: 0; animation: cursorBlink 1.05s steps(1) 0.84s infinite; font-weight: 400; margin-left: 6px; }
+
+    /* Subtle staggered scroll-reveal & tactile touch-active motion for iPhone, iPad & Desktop */
+    .sr-item {
+      opacity: 0; transform: translateY(13px);
+      transition: opacity 0.46s cubic-bezier(0.16, 1, 0.3, 1), transform 0.46s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      will-change: transform, opacity;
+    }
+    .sr-item.in-view { opacity: 1; transform: translateY(0); }
+    .pub-row:active, .idx-row:active { background: rgba(10,10,10,0.055); transform: translateX(4px); }
+    .grant-card:active, .course-card:active, .ps-card:active, .appt-card:active { transform: scale(0.988); border-color: rgba(10,10,10,0.22); }
+    .faq-q:active { background: rgba(10,10,10,0.04); }
+    .f-pill:active, .sub-tab:active { transform: scale(0.96); }
     .step-slash { font-weight: 300; opacity: 0.72; margin-left: 0.06em; }
 
     /* =====================================================================
@@ -643,7 +659,7 @@
       body.vp-tablet #viewport-shell,
       body.vp-mobile #viewport-shell { max-width: 100% !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; }
       .site-wrap { padding: 0 !important; background: #f8f8f8; }
-      .site-frame, body.vp-tablet .site-frame { border: none; min-height: var(--app-vh, 100svh) !important; width: 100%; max-width: 100%; }
+      .site-frame, body.vp-tablet .site-frame { border: none; min-height: var(--app-vh, 100svh) !important; width: 100%; max-width: 100%; overflow: visible; }
       .stage { padding: max(46px, calc(env(safe-area-inset-top) + 28px)) 44px 0; }
       .site-frame:not(.is-landing) .stage { padding-top: 32px; }
       .hero-desktop { display: none; }
@@ -672,7 +688,7 @@
       body.vp-mobile #viewport-shell,
       body.vp-tablet #viewport-shell { max-width: 100% !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; }
       .site-wrap { padding: 0 !important; background: #f8f8f8; }
-      .site-frame, body.vp-mobile .site-frame { border: none; min-height: var(--app-vh, 100svh) !important; width: 100%; max-width: 100%; }
+      .site-frame, body.vp-mobile .site-frame { border: none; min-height: var(--app-vh, 100svh) !important; width: 100%; max-width: 100%; overflow: visible; }
       #physics-wave-canvas { display: block; }
       .mobile-wave-band { display: none; }
       .site-frame.is-landing .topbar { display: none; }
@@ -1308,26 +1324,26 @@
           return clamp(lum, 0.015, 0.990);
         }
 
-        // 06: Oseen Vortex-Pair Glide — Seamless 32s counter-rotating viscous dipole eddy!
-        // Slightly more obvious organic fluid flow (still serene, zero AI warp, C-infinity seamless loop!)
+        // 06: Oseen Vortex-Pair Glide — Seamless 24s counter-rotating viscous dipole eddy!
+        // Serene, unmistakably alive fluid glide on Desktop, iPad & iPhone (zero AI warp, C-infinity seamless loop!)
         if (preset < 6.5) {
-          float ph = t * (6.28318530718 / 32.0);
-          vec2 c1 = vec2(0.84, 0.56) + vec2(cos(ph) * 0.018, sin(ph) * 0.022);
+          float ph = t * (6.28318530718 / 24.0);
+          vec2 c1 = vec2(0.82, 0.54) + vec2(cos(ph) * 0.024, sin(ph) * 0.028);
           vec2 d1 = st - c1;
-          float r1sq = dot(d1, d1) + 0.036;
+          float r1sq = dot(d1, d1) + 0.034;
           vec2 tang1 = vec2(-d1.y, d1.x) / sqrt(r1sq);
-          float str1 = (1.0 - exp(-r1sq * 17.0)) * 0.0086 * sin(ph + r1sq * 4.8);
+          float str1 = (1.0 - exp(-r1sq * 16.0)) * 0.0124 * sin(ph + r1sq * 4.8);
 
-          vec2 c2 = vec2(0.74, 0.27) + vec2(-sin(ph) * 0.015, cos(ph) * 0.018);
+          vec2 c2 = vec2(0.73, 0.28) + vec2(-sin(ph) * 0.020, cos(ph) * 0.024);
           vec2 d2 = st - c2;
-          float r2sq = dot(d2, d2) + 0.044;
+          float r2sq = dot(d2, d2) + 0.042;
           vec2 tang2 = vec2(d2.y, -d2.x) / sqrt(r2sq);
-          float str2 = (1.0 - exp(-r2sq * 14.0)) * 0.0056 * cos(ph - r2sq * 4.2);
+          float str2 = (1.0 - exp(-r2sq * 14.0)) * 0.0086 * cos(ph - r2sq * 4.2);
 
-          float glide = sin(dot(st, spineT) * 4.2 - ph) * 0.0034;
-          vec2 uv = clamp(st + (tang1 * str1 + tang2 * str2 + spineT * glide) * (0.28 + 0.72 * midMask), 0.001, 0.999);
+          float glide = sin(dot(st, spineT) * 4.2 - ph) * 0.0052;
+          vec2 uv = clamp(st + (tang1 * str1 + tang2 * str2 + spineT * glide) * (0.34 + 0.66 * midMask), 0.001, 0.999);
           float lum = texture2D(tex, uv).r;
-          lum += (0.044 * sin(atan(d1.y, d1.x) * 2.0 + ph) + 0.024 * cos(dot(st, spineT) * 5.0 - ph)) * midMask;
+          lum += (0.062 * sin(atan(d1.y, d1.x) * 2.0 + ph) + 0.034 * cos(dot(st, spineT) * 5.0 - ph)) * midMask;
           return clamp(lum, 0.015, 0.990);
         }
 
@@ -1377,10 +1393,11 @@
         float viewAspect = uRes.x / max(uRes.y, 1.0);
         vec2 p = vec2(vUv.x, 1.0 - vUv.y); // top-left image Y
 
-        // Seamless 32s commensurate-harmonic camera breath (ZERO visible cut, ZERO distortion, ZERO portrait glow!)
-        float phase = uTime * (6.28318530718 / 32.0);
-        float zoomBreath = 1.028 + 0.015 * sin(phase);
-        vec2  drift = vec2(sin(phase) * 0.0095, cos(phase) * 0.0110);
+        // Seamless 24s commensurate-harmonic fluid breath (clearly legible on iPhone, iPad & Desktop, zero cut/distortion!)
+        float phase = uTime * (6.28318530718 / 24.0);
+        float mobAmp = (uMode > 0.5) ? 1.60 : 1.0;
+        float zoomBreath = 1.030 + 0.020 * mobAmp * sin(phase);
+        vec2  drift = vec2(sin(phase) * 0.0135 * mobAmp, cos(phase) * 0.0155 * mobAmp);
 
         // STRICT 1:1 ISOTROPIC ASPECT RATIO ON EVERY DEVICE (ZERO SQUEEZING, ZERO CLAMPING, ZERO GLOW!)
         vec2 st;
@@ -1498,8 +1515,20 @@
       const siteFrame = document.getElementById("site-frame");
       const deskGL = initWebGLFluid(deskC);
 
+      let lastTrackKey = "";
       function syncTrackToFrame() {
         if (!waveTrack || !siteFrame) return;
+        // On real iPhone & iPad screens, pin full-bleed once without per-frame DOM thrashing so iOS Safari renders silky 60fps WebGL!
+        if (window.innerWidth <= 1024) {
+          if (lastTrackKey !== "fullbleed") {
+            waveTrack.style.left = "0px";
+            waveTrack.style.top = "0px";
+            waveTrack.style.width = "100vw";
+            waveTrack.style.height = "100vh";
+            lastTrackKey = "fullbleed";
+          }
+          return;
+        }
         const r = siteFrame.getBoundingClientRect();
         const b = parseFloat(getComputedStyle(siteFrame).borderLeftWidth) || 0;
         const top = Math.max(0, r.top + b);
@@ -1507,6 +1536,9 @@
         const left = r.left + b;
         const w = Math.max(0, r.width - b * 2);
         const h = Math.max(0, bot - top);
+        const key = `${left.toFixed(0)},${top.toFixed(0)},${w.toFixed(0)},${h.toFixed(0)}`;
+        if (key === lastTrackKey) return;
+        lastTrackKey = key;
         waveTrack.style.left = left.toFixed(1) + "px";
         waveTrack.style.top = top.toFixed(1) + "px";
         waveTrack.style.width = w.toFixed(1) + "px";
@@ -1531,13 +1563,13 @@
         const nowMs = Date.now();
         if (!state.motion) {
           if (pauseStartMs === null) pauseStartMs = nowMs;
-          return (((pauseStartMs - pausedOffset) * 0.001) % 320.0);
+          return (((pauseStartMs - pausedOffset) * 0.001) % 240.0);
         }
         if (pauseStartMs !== null) {
           pausedOffset += (nowMs - pauseStartMs);
           pauseStartMs = null;
         }
-        return (((nowMs - pausedOffset) * 0.001) % 320.0);
+        return (((nowMs - pausedOffset) * 0.001) % 240.0);
       }
 
       function tick() {
@@ -1565,6 +1597,47 @@
     // =====================================================================
     // PAGE RENDERING (ALL 5 FULL REVISED HTML EMBEDS LIVE!)
     // =====================================================================
+
+    // Subtle staggered scroll-reveal animations (works seamlessly on iPhone, iPad & Desktop!)
+    let srObserver = null;
+    function initScrollReveals(scopeEl) {
+      const root = scopeEl || document.getElementById("stage");
+      if (!root) return;
+      const items = [...root.querySelectorAll(".pub-row, .grant-card, .course-card, .faq-row, .ps-card, .appt-card")];
+      if (!items.length) return;
+      if (srObserver) { try { srObserver.disconnect(); } catch (_) {} }
+      const show = (el, delayMs) => {
+        el.style.transitionDelay = delayMs ? `${delayMs}ms` : "";
+        requestAnimationFrame(() => el.classList.add("in-view"));
+      };
+      items.forEach((el, idx) => {
+        el.classList.add("sr-item");
+        el.classList.remove("in-view");
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.96) {
+          show(el, Math.min(idx, 6) * 38);
+        }
+      });
+      if ("IntersectionObserver" in window) {
+        srObserver = new IntersectionObserver((entries) => {
+          let batch = 0;
+          entries.forEach(ent => {
+            if (ent.isIntersecting) {
+              show(ent.target, Math.min(batch++, 5) * 42);
+              srObserver.unobserve(ent.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: "0px 0px -12px 0px" });
+        items.forEach(el => { if (!el.classList.contains("in-view")) srObserver.observe(el); });
+      } else {
+        items.forEach(el => el.classList.add("in-view"));
+      }
+      // Safety net so no card ever stays hidden even on fast inertial scroll
+      setTimeout(() => items.forEach(el => {
+        if (!el.classList.contains("in-view") && el.getBoundingClientRect().top < window.innerHeight * 1.15) show(el, 0);
+      }), 650);
+    }
+
     function renderPubList() {
       const box = document.getElementById("pub-list-box");
       if (!box) return;
@@ -1630,6 +1703,7 @@
           <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;">Q1 · SSCI · AHCI · ESCI · SCOPUS</span>
         </div>
       `;
+      initScrollReveals(box);
     }
 
     function renderHomeHTML() {
