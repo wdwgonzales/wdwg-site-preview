@@ -24,7 +24,7 @@
   html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html[lang="zh-Hant"] .step-h, html[lang="zh-Hans"] .step-h { line-height: 1.24 !important; letter-spacing: -0.01em !important; }
-  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2 { padding-left: 1.25em !important; margin-top: 2px; }
+  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2 { display: inline; padding-left: 0 !important; margin-left: 0 !important; }
   html, body {
     margin: 0; padding: 0; width: 100%; background: transparent; color: var(--ink);
     font-family: var(--sans); font-size: 14.5px; line-height: 1.58;
@@ -55,7 +55,7 @@
     position: relative; z-index: 2; margin: 0 0 14px;
     font-size: clamp(26px, 3.8vw, 40px); font-weight: 700; letter-spacing: -0.042em; line-height: 0.98;
   }
-  .step-h .s2 { display: block; padding-left: clamp(24px, 5vw, 56px); }
+  .step-h .s2 { display: inline; padding-left: 0; margin-left: 0.22em; }
   .lead { position: relative; z-index: 2; max-width: 660px; font-size: 14.8px; line-height: 1.62; color: var(--ink-2); margin: 0; }
   .cta-row { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .btn-dark {
@@ -163,7 +163,7 @@
       <span class="mono" id="rpTopLeft" style="color:#0a0a0a;font-weight:700;">RP · 02 // RECOMMENDATION PORTAL</span>
       <span class="mono" id="rpTopRight">ALLOW ≥ 7 WORKING DAYS FOR REVIEW</span>
     </div>
-    <h1 class="step-h">Request, track<span class="s2">&amp; manage_</span></h1>
+    <h1 class="step-h">Request, track <span class="s2">&amp; manage</span></h1>
     <p class="lead">One portal for further study, academic and non-academic employment, and award recommendations. Sign in with Google or an email verification code to save drafts, reuse prior materials, and track each destination through delivery.</p>
     <div class="cta-row">
       <a class="btn-dark" href="https://script.google.com/macros/s/AKfycbyRGlkhEjJSN-T8HleeiKHCLlRITmJxN9_1sVBgG5ixX7nX4dh_IjDc3POVKMMRig/exec" target="_blank" rel="noopener noreferrer">Open RP / Sign in ↗</a>
@@ -332,7 +332,7 @@
       const R = {
         en: {
           topL: "RP · 02 // RECOMMENDATION PORTAL", topR: "ALLOW ≥ 7 WORKING DAYS FOR REVIEW",
-          h1: ["Request, track", "& manage_"],
+          h1: ["Request, track", "& manage"],
           lead: "One portal for further study, academic and non-academic employment, and award recommendations. Sign in with Google or an email verification code to save drafts, reuse prior materials, and track each destination through delivery.",
           btns: ["Open RP / Sign in ↗", "Check Letter Allowance ↓"],
           pts: ["Annual Letter Allowance", "Request Lifecycle", "Dossier Readiness"],
@@ -352,7 +352,7 @@
         },
         "zh-Hant": {
           topL: "RP · 02 // 推薦信申請系統", topR: "請預留至少 7 個工作天審核",
-          h1: ["申請與管理", "推薦信_"],
+          h1: ["申請與管理", "推薦信"],
           lead: "統一處理升學、學術與非學術職位及獎項推薦信申請。可使用 Google 或電郵驗證碼登入以儲存草稿、重用過往材料，並即時追蹤每一封推薦信之遞交進度。",
           btns: ["開啟推薦信系統 ↗", "查閱年度配額 ↓"],
           pts: ["年度推薦信配額", "申請處理進度", "申請材料自查清單"],
@@ -372,7 +372,7 @@
         },
         "zh-Hans": {
           topL: "RP · 02 // 推荐信申请系统", topR: "请预留至少 7 个工作日审核",
-          h1: ["申请与管理", "推荐信_"],
+          h1: ["申请与管理", "推荐信"],
           lead: "统一处理升学、学术与非学术职位及奖项推荐信申请。可使用 Google 或邮箱验证码登录以保存草稿、复用过往材料，并实时追踪每一封推荐信的递交进度。",
           btns: ["打开推荐信系统 ↗", "查阅年度配额 ↓"],
           pts: ["年度推荐信配额", "申请处理进度", "申请材料自查清单"],
@@ -392,7 +392,7 @@
         },
         lnu: {
           topL: "RP · 02 // RECOMMENDATION PHUĒ PORTÀL", topR: "TSHIÁⁿ TÁN ≥ 7 WORKING DÂYS",
-          h1: ["Requêst, trâck", "& managê_"],
+          h1: ["Requêst, trâck", "& managê"],
           lead: "Tsî-ge portàl para further studỳ, academic / non-academic jôbs kap award recommendation phuē. Iēng Googlè o email codê sign ìn to ē-tsuê savê drâfts kap trâck deliverỳ.",
           btns: ["Khuī RP / Sign ìn ↗", "Khuâⁿ Annual Allowancê ↓"],
           pts: ["Annual Letter Allowancê", "Request Lifecyclè", "Dossier Readinêss"],

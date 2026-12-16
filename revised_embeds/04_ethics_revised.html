@@ -24,7 +24,7 @@
   html[lang="zh-Hant"] { --sans: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html[lang="zh-Hans"] { --sans: "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif; font-feature-settings: "palt" 1; }
   html[lang="zh-Hant"] .step-h, html[lang="zh-Hans"] .step-h { line-height: 1.24 !important; letter-spacing: -0.01em !important; }
-  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2 { padding-left: 1.25em !important; margin-top: 2px; }
+  html[lang="zh-Hant"] .step-h .s2, html[lang="zh-Hans"] .step-h .s2 { display: inline; padding-left: 0 !important; margin-left: 0 !important; }
   html, body {
     margin: 0; padding: 0; width: 100%; background: transparent; color: var(--ink);
     font-family: var(--sans); font-size: 14.5px; line-height: 1.58;
@@ -56,7 +56,7 @@
     position: relative; z-index: 2; margin: 0 0 14px;
     font-size: clamp(26px, 3.8vw, 40px); font-weight: 700; letter-spacing: -0.042em; line-height: 0.98;
   }
-  .step-h .s2 { display: block; padding-left: clamp(24px, 5vw, 56px); }
+  .step-h .s2 { display: inline; padding-left: 0; margin-left: 0.22em; }
   .lead { position: relative; z-index: 2; max-width: 640px; font-size: 14.8px; line-height: 1.62; color: var(--ink-2); margin: 0; }
   .cta-row { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   .btn-dark {
@@ -179,7 +179,7 @@
       <span class="mono" id="easTopLeft" style="color:#0a0a0a;font-weight:700;">EAS · 01 // COURSE-USE ETHICS REVIEW</span>
       <span class="mono" id="easTopRight">DEPARTMENT OF ENGLISH · CUHK</span>
     </div>
-    <h1 class="step-h">Submit, track<span class="s2">&amp; verify_</span></h1>
+    <h1 class="step-h">Submit, track <span class="s2">&amp; verify</span></h1>
     <p class="lead">Course-use ethics approval for students in Prof. Gonzales’ classes, courses, and capstone supervision. Sign in with Google or receive a six-digit email verification code to manage applications and amendments.</p>
     <div class="cta-row">
       <a class="btn-dark" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbzVzXDA0MGQ90plL9FrNENgIJqEayeAUS-3XRo45lc8TEINDE7_JICMUJx5st5WUV_keg/exec">Open EAS Portal ↗</a>
@@ -343,7 +343,7 @@
       const E = {
         en: {
           topL: "EAS · 01 // COURSE-USE ETHICS REVIEW", topR: "DEPARTMENT OF ENGLISH · CUHK",
-          h1: ["Submit, track", "& verify_"],
+          h1: ["Submit, track", "& verify"],
           lead: "Course-use ethics approval for students in Prof. Gonzales’ classes, courses, and capstone supervision. Sign in with Google or receive a six-digit email verification code to manage applications and amendments.",
           btns: ["Open EAS Portal ↗", "Verify a Certificate ↓", "Verify Code"],
           pts: ["Which review pathway applies to your project?", "Certificate Verification", "How EAS Works"],
@@ -356,7 +356,7 @@
         },
         "zh-Hant": {
           topL: "EAS · 01 // 課程研究倫理審查", topR: "香港中文大學英文系",
-          h1: ["提交與追蹤", "倫理審查_"],
+          h1: ["提交與追蹤", "倫理審查"],
           lead: "專為 Wilkinson Daniel Wong Gonzales 教授任教課程及畢業專題學生而設之課程用途研究倫理審批系統。可使用 Google 登入或透過六位數電郵驗證碼管理申請及修訂。",
           btns: ["開啟 EAS 系統 ↗", "驗證倫理證書 ↓", "驗證編號"],
           pts: ["您的項目適用哪一種倫理審查路徑？", "證書真偽驗證", "EAS 運作流程"],
@@ -369,7 +369,7 @@
         },
         "zh-Hans": {
           topL: "EAS · 01 // 课程研究伦理审查", topR: "香港中文大学英文系",
-          h1: ["提交与追踪", "伦理审查_"],
+          h1: ["提交与追踪", "伦理审查"],
           lead: "专为 Wilkinson Daniel Wong Gonzales 教授任教课程及毕业专题学生而设的课程用途研究伦理审批系统。可使用 Google 登录或通过六位数邮件验证码管理申请及修订。",
           btns: ["打开 EAS 系统 ↗", "验证伦理证书 ↓", "验证编号"],
           pts: ["您的项目适用哪一种伦理审查路径？", "证书真伪验证", "EAS 运行流程"],
@@ -382,7 +382,7 @@
         },
         lnu: {
           topL: "EAS · 01 // COURSE-USE ETHICS REVIÈW", topR: "HIŌ'NG-KÁNG TIŌ'NG-BUN TUA-ÓH · CUHK",
-          h1: ["Submît, trâck", "& verifỳ_"],
+          h1: ["Submît, trâck", "& verifỳ"],
           lead: "Tsuān-bun ho' Prof. Gonzales e clâss kap capstonè hak-seūng iēng e course-use ethics approval portàl. Dî ē-tsuê iēng Googlè o 6-digit email verification codê sign ìn lai managê applicatiôns kap amendmênts.",
           btns: ["Khuī EAS Portàl ↗", "Verifỳ Certificatê ↓", "Verifỳ Codê"],
           pts: ["Dî e projêct tioh iēng tó tsi-ge review pathwày?", "Certificate Verificatiòn", "EAS Tsiûⁿ-wâ Wôrk"],
