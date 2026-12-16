@@ -413,7 +413,7 @@
       border: 1px solid rgba(10,10,10,0.085); border-radius: 3px; padding: 14px 15px;
     }
     .grant-kpi-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #595959; margin-bottom: 5px; }
-    .grant-kpi-val { font-size: clamp(20px, 2.2vw, 27px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; color: #0a0a0a; }
+    .grant-kpi-val { font-size: clamp(16.5px, 1.55vw, 21px); font-weight: 700; letter-spacing: -0.025em; color: #0a0a0a; line-height: 1.15; white-space: nowrap; }
     .grant-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .grant-card {
       background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(244,244,244,0.78) 100%);
@@ -1916,9 +1916,9 @@
               return `
               <article class="course-card">
                 <div>
-                  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:9px;">
-                    <strong style="font-family:var(--mono);font-size:12px;letter-spacing:0.03em;">${code}</strong>
-                    <span class="tiny-meta">${term}</span>
+                  <div style="margin-bottom:8px;">
+                    <strong style="display:block;font-family:var(--mono);font-size:12px;letter-spacing:0.03em;color:#0a0a0a;margin-bottom:3px;">${code}</strong>
+                    <span class="tiny-meta" style="display:block;line-height:1.42;min-height:26px;">${term}</span>
                   </div>
                   <div style="font-size:15px;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px;line-height:1.25;">${dTitle}</div>
                   <div style="font-size:12.2px;line-height:1.58;color:#444;">${dDesc}</div>

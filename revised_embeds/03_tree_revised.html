@@ -51,7 +51,7 @@
   #scholarSearch {
     border: none; border-bottom: 1.5px solid rgba(10,10,10,0.22); background: transparent;
     font-family: var(--sans); font-size: 13px; color: var(--ink);
-    padding: 5px 2px; width: 205px; outline: none;
+    padding: 5px 2px; width: 216px; outline: none;
   }
   #scholarSearch:focus { border-bottom-color: var(--ink); }
   #scholarSearch::placeholder { color: #828282; }
@@ -262,7 +262,7 @@
         <button class="tbtn act" id="tabTree" onclick="setView('tree')">Organic Tree</button>
         <button class="tbtn" id="tabIndex" onclick="setView('index')">Lineage Index</button>
       </div>
-      <input id="scholarSearch" type="text" placeholder="Search scholar (Labov, Boas, Hiramoto...)" autocomplete="off" />
+      <input id="scholarSearch" type="text" placeholder="Search scholar..." autocomplete="off" />
     </div>
     <div class="bar-controls" id="treeControls">
       <button class="ctrl act" id="btnDepth2" onclick="setDepth(2)">2 Gen</button>
@@ -1326,10 +1326,10 @@
     if (d.type === "setLang" && d.lang) {
       document.documentElement.lang = d.lang === "lnu" ? "nan-Latn" : d.lang;
       const T = {
-        en: ["Organic Tree", "Lineage Index", "FIND SUPERVISEE LINEAGE:", "LINEAGE SPOTLIGHT:", "All", "Search scholar (Labov, Boas, Hiramoto...)"],
+        en: ["Organic Tree", "Lineage Index", "FIND SUPERVISEE LINEAGE:", "LINEAGE SPOTLIGHT:", "All", "Search scholar..."],
         "zh-Hant": ["學術譜系圖", "師承名錄", "查詢指導學生譜系：", "譜系聚焦：", "全部", "搜尋學者姓名（Labov, Boas, Hiramoto...）"],
         "zh-Hans": ["学术谱系图", "师承名录", "查询指导学生谱系：", "谱系聚焦：", "全部", "搜索学者姓名（Labov, Boas, Hiramoto...）"],
-        lnu: ["Organic Treè", "Lineage Indêx", "TSHÈ HAK-SEŪNG E LINEAGÊ:", "LINEAGE SPOTLÎGHT:", "Ló'ng-tsò'ng", "Tshè scholàr (Labov, Boas, Hiramoto...)"]
+        lnu: ["Organic Treè", "Lineage Indêx", "TSHÈ HAK-SEŪNG E LINEAGÊ:", "LINEAGE SPOTLÎGHT:", "Ló'ng-tsò'ng", "Tshè scholàr..."]
       }[d.lang];
       if (T) {
         const t1 = document.getElementById("tabTree"), t2 = document.getElementById("tabIndex");
