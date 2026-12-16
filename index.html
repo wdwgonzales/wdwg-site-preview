@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Wilkinson Daniel Wong Gonzales — Applied English Linguistics, CUHK</title>
@@ -83,7 +82,7 @@
     /* Platform Viewport Shell (Desktop 100%, iPad 820px, iPhone 390px) */
     #viewport-shell {
       width: 100%; min-height: 100vh; margin: 0 auto; background: #f8f8f8;
-      position: relative;
+      position: relative; overflow-x: clip;
       transition: max-width 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
     body.vp-tablet #viewport-shell {
@@ -265,76 +264,76 @@
        ===================================================================== */
     .hero-tablet { display: none; flex-direction: column; flex: 1; }
     .tab-step-lockup {
-      display: flex; flex-direction: column; position: relative; z-index: 4; margin-bottom: 24px;
+      display: flex; flex-direction: column; position: relative; z-index: 4; margin-bottom: 14px;
     }
     .tab-step-word {
-      font-size: 52px; font-weight: 700; letter-spacing: var(--ls-display);
+      font-size: clamp(44px, 5.8vw, 52px); font-weight: 700; letter-spacing: var(--ls-display);
       line-height: 0.94; color: #0a0a0a;
     }
-    .tab-step-w2 { padding-left: 88px; }
+    .tab-step-w2 { padding-left: clamp(64px, 9.5vw, 88px); }
     .tab-step-aff {
       font-size: 12.6px; line-height: 1.46; letter-spacing: var(--ls-body);
-      color: #222; margin-bottom: 10px;
+      color: #222; margin-bottom: 8px;
     }
     .tab-step-aff strong { display: block; font-weight: 700; color: #0a0a0a; }
     .tab-lower {
       display: grid; grid-template-columns: clamp(210px, 30vw, 250px) minmax(240px, 320px); gap: clamp(24px, 3.6vw, 42px);
-      align-items: end; flex: 1; margin-top: 8px;
+      align-items: end; flex: 1; margin-top: 4px;
     }
     .tab-nav-col {
       display: flex; flex-direction: column; justify-content: space-between;
-      align-self: stretch; padding-top: 4px; padding-bottom: 32px;
+      align-self: stretch; padding-top: 4px; padding-bottom: 24px;
     }
-    .tab-nav-col .idx-row { padding: 7.5px 0; }
+    .tab-nav-col .idx-row { padding: 6.5px 0; }
     .tab-bio-port-col {
       display: flex; flex-direction: column; justify-content: space-between;
-      gap: 20px; height: 100%; align-self: stretch;
+      gap: 14px; height: 100%; align-self: stretch;
     }
     .tab-portrait { display: flex; align-items: flex-end; justify-content: flex-start; flex: 1; }
-    .tab-portrait img { height: 375px; width: auto; max-width: 100%; object-fit: contain; object-position: bottom left; display: block; }
+    .tab-portrait img { height: clamp(250px, 34dvh, 355px); width: auto; max-width: 100%; object-fit: contain; object-position: bottom left; display: block; }
 
     /* =====================================================================
-       IPHONE / MOBILE FRONT PAGE (<= 640px — GENEROUS TOP WHITESPACE + BALANCED LAYOUT 07!)
+       IPHONE / MOBILE FRONT PAGE (<= 640px — PORTRAIT ALREADY VISIBLE ABOVE FOLD!)
        ===================================================================== */
     .hero-mobile {
-      display: none; flex-direction: column; flex: 1; gap: 12px;
-      width: 100%; max-width: 100%; padding-top: 44px; padding-bottom: 0;
+      display: none; flex-direction: column; flex: 1; gap: 7px;
+      width: 100%; max-width: 100%; padding-top: 26px; padding-bottom: 0;
     }
     .mob-name-block .m-word {
-      font-size: clamp(34px, 9.2vw, 42px); font-weight: 700; letter-spacing: var(--ls-display);
-      line-height: 0.94; color: #0a0a0a;
+      font-size: clamp(32px, 8.6vw, 38px); font-weight: 700; letter-spacing: var(--ls-display);
+      line-height: 0.93; color: #0a0a0a;
     }
-    .mob-name-block .m-indent { padding-left: clamp(30px, 8.5vw, 42px); }
+    .mob-name-block .m-indent { padding-left: clamp(26px, 7.6vw, 38px); }
     .mob-role-sub {
-      font-size: 12.2px; line-height: 1.46; letter-spacing: var(--ls-body); color: #222; margin-top: 2px;
+      font-size: 11.6px; line-height: 1.40; letter-spacing: var(--ls-body); color: #222; margin-top: 1px;
     }
     .mob-role-sub strong { display: block; font-weight: 700; color: #0a0a0a; }
     .mob-bio-copy {
-      font-size: 12.4px; line-height: var(--lh-body); letter-spacing: var(--ls-body); color: #1a1a1a; margin: 0;
+      font-size: 11.6px; line-height: 1.46; letter-spacing: var(--ls-body); color: #1a1a1a; margin: 0;
     }
     .mob-mid-split {
-      display: grid; grid-template-columns: minmax(0, 1fr) clamp(148px, 39vw, 182px); gap: 12px;
-      align-items: end; flex: 1; margin-top: 10px; width: 100%;
+      display: grid; grid-template-columns: minmax(0, 1fr) clamp(142px, 39vw, 174px); gap: 10px;
+      align-items: end; flex: 1; margin-top: 4px; width: 100%;
     }
     .mob-nav-col {
-      display: flex; flex-direction: column; justify-content: space-between;
-      align-self: stretch; padding-top: 2px; padding-bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px)); min-width: 0;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 6px;
+      align-self: end; padding-top: 0; padding-bottom: max(12px, env(safe-area-inset-bottom)); min-width: 0;
     }
     .mob-nav-col .idx-row {
-      gap: 9px; padding: 4.5px 0; font-size: 12.2px; white-space: nowrap;
+      gap: 8px; padding: 3.2px 0; font-size: 11.8px; white-space: nowrap; line-height: 1.28;
     }
-    .mob-nav-col .idx-row .n { font-size: 9.8px; width: 16px; }
+    .mob-nav-col .idx-row .n { font-size: 9.5px; width: 15px; }
     .mob-portrait-free {
       display: flex; align-items: flex-end; justify-content: flex-end;
       height: 100%; align-self: end; margin-bottom: 0;
     }
     .mob-portrait-free img {
-      width: 100%; max-width: 182px; height: auto; object-fit: contain; object-position: bottom right; display: block;
+      width: 100%; max-width: 174px; max-height: 36dvh; height: auto; object-fit: contain; object-position: bottom right; display: block;
     }
     .mob-profiles-inline {
-      font-size: 10.4px; font-weight: 600; color: #111;
-      line-height: 1.52; letter-spacing: var(--ls-prof);
-      padding-top: 6px;
+      font-size: 9.8px; font-weight: 600; color: #111;
+      line-height: 1.42; letter-spacing: var(--ls-prof);
+      padding-top: 4px;
     }
     .mob-profiles-inline a { color: #111; text-decoration: none; }
 
@@ -639,7 +638,7 @@
       body.vp-mobile #viewport-shell { max-width: 100% !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; }
       .site-wrap { padding: 0 !important; background: #f8f8f8; }
       .site-frame { border: none; min-height: 100vh; width: 100%; max-width: 100%; }
-      .stage { padding: max(68px, calc(env(safe-area-inset-top) + 40px)) 48px 0; }
+      .stage { padding: max(46px, calc(env(safe-area-inset-top) + 28px)) 44px 0; }
       .site-frame:not(.is-landing) .stage { padding-top: 32px; }
       .hero-desktop { display: none; }
       .hero-tablet { display: flex; }
@@ -667,7 +666,7 @@
       body.vp-mobile #viewport-shell,
       body.vp-tablet #viewport-shell { max-width: 100% !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; }
       .site-wrap { padding: 0 !important; background: #f8f8f8; }
-      .site-frame { border: none; min-height: 100vh; min-height: 100dvh; width: 100%; max-width: 100%; }
+      .site-frame { border: none; min-height: 100dvh; width: 100%; max-width: 100%; }
       #physics-wave-canvas { display: block; }
       .mobile-wave-band { display: none; }
       .site-frame.is-landing .topbar { display: none; }
@@ -676,19 +675,21 @@
       .topbar .lang-switch button { padding: 4px 6px; font-size: 9.8px; }
       .top-nav, .top-site-tag { display: none; }
       .mob-menu-btn { display: inline-block; padding: 6px 10px; font-size: 10px; white-space: nowrap; }
-      .stage { padding: max(42px, calc(env(safe-area-inset-top) + 22px)) 22px 0; width: 100%; }
+      .stage { padding: max(22px, calc(env(safe-area-inset-top) + 10px)) 20px 0; width: 100%; }
       .site-frame:not(.is-landing) .stage { padding-top: 20px; }
       .hero-desktop, .hero-tablet { display: none; }
       .hero-mobile { display: flex; }
-      .subcol, .subcol.wide-embed { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 18px 14px 32px; }
-      .embed-shell { padding: 10px 10px 10px; }
-      .sub-step-head { font-size: 36px; }
-      .sub-step-head .l2 { padding-left: 32px; }
+      .site-frame:not(.is-landing) .stage { padding-left: 14px; padding-right: 14px; }
+      .subcol { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 16px 14px 28px; overflow-x: hidden; }
+      .subcol.wide-embed { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 14px 10px 24px; overflow-x: hidden; }
+      .embed-shell { padding: 6px 4px 6px; max-width: 100%; overflow: hidden; }
+      .sub-step-head { font-size: clamp(26px, 7.2vw, 33px); line-height: 1.06; max-width: 100%; overflow-wrap: break-word; }
+      .sub-step-head .l2 { padding-left: clamp(14px, 4.5vw, 24px); }
       .course-grid, .two-col-grid, .ps-pillars, .ps-steps, .grant-grid { grid-template-columns: 1fr; }
       .grant-kpis { grid-template-columns: repeat(2, 1fr); }
       .bottombar { padding: 16px 22px max(24px, calc(env(safe-area-inset-bottom) + 16px)); }
       .dock { left: 12px; right: 12px; bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px)); justify-content: center; }
-      .dock-mini { bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px)); right: 12px; padding: 6px 10px; font-size: 10px; opacity: 0.62; }
+      .dock-mini { bottom: max(10px, calc(env(safe-area-inset-bottom) + 6px)); left: 12px; right: auto; padding: 5px 10px; font-size: 9.5px; opacity: 0.48; }
     }
     body.vp-mobile .site-wrap { padding: 0; background: #f8f8f8; }
     body.vp-mobile .site-frame { border: none; min-height: 100vh; width: 100%; max-width: 100%; }
@@ -700,14 +701,16 @@
     body.vp-mobile .topbar .lang-switch button { padding: 4px 6px; font-size: 9.8px; }
     body.vp-mobile .top-nav, body.vp-mobile .top-site-tag { display: none; }
     body.vp-mobile .mob-menu-btn { display: inline-block; padding: 6px 10px; font-size: 10px; white-space: nowrap; }
-    body.vp-mobile .stage { padding: 42px 22px 0; width: 100%; }
+    body.vp-mobile .stage { padding: 22px 20px 0; width: 100%; }
     body.vp-mobile .site-frame:not(.is-landing) .stage { padding-top: 22px; }
     body.vp-mobile .hero-desktop, body.vp-mobile .hero-tablet { display: none; }
     body.vp-mobile .hero-mobile { display: flex; }
-    body.vp-mobile .subcol, body.vp-mobile .subcol.wide-embed { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 18px 16px 32px; }
-    body.vp-mobile .embed-shell { padding: 12px 12px 10px; }
-    body.vp-mobile .sub-step-head { font-size: 36px; }
-    body.vp-mobile .sub-step-head .l2 { padding-left: 32px; }
+    body.vp-mobile .site-frame:not(.is-landing) .stage { padding-left: 14px; padding-right: 14px; }
+    body.vp-mobile .subcol { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 16px 14px 28px; overflow-x: hidden; }
+    body.vp-mobile .subcol.wide-embed { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 14px 10px 24px; overflow-x: hidden; }
+    body.vp-mobile .embed-shell { padding: 6px 4px 6px; max-width: 100%; overflow: hidden; }
+    body.vp-mobile .sub-step-head { font-size: clamp(26px, 7.2vw, 33px); line-height: 1.06; max-width: 100%; overflow-wrap: break-word; }
+    body.vp-mobile .sub-step-head .l2 { padding-left: clamp(14px, 4.5vw, 24px); }
     body.vp-mobile .course-grid, body.vp-mobile .two-col-grid, body.vp-mobile .ps-pillars, body.vp-mobile .ps-steps, body.vp-mobile .grant-grid { grid-template-columns: 1fr; }
     body.vp-mobile .grant-kpis { grid-template-columns: repeat(2, 1fr); }
     body.vp-mobile .bottombar { padding: 16px 26px; }
@@ -913,21 +916,21 @@
         ["语言、性别与性向", "专题研讨课，探讨多语环境下语言如何建构性别与性向意义。", "德国雷根斯堡大学", "研究生"]
       ],
       lnu: [
-        ["Corpus Linguistîcs", "Gién-kiû tsīn-sit e spokèn, writtèn kap digitàl corpòra; óh tsiûⁿ-wâ ing computer tshê sû, khuâⁿ collocatiòn kap frequency.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"],
-        ["Gendèr kap Uè", "Ing sociolinguistîc e kak-tò' khuâⁿ bo-káng communitỳ lai-tê e gendèr, sexualitỳ kap uè e kuān-hè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"],
-        ["World Englishês", "Khuâⁿ tsuan-se-kaì bo-káng só-tsai e Īng-bun-uè, language contâct kap láng tuî Englîsh e kám-kâk.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"],
-        ["Sociolinguistîcs", "Graduatê seminàr na lê thó-lùn uè e piên-huà, multilingualîsm kap sīn-hun identitỳ.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"],
+        ["Corpus Linguistîcs", "Gién-kiû tsīn-sit e spoken, written kap digital corporà; óh tsiûⁿ-wâ iēng computèr tshê sû, khuâⁿ collocatiòn kap frequencỳ.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"],
+        ["Gendèr kap Uè", "Iēng sociolinguistic e kak-tò' khuâⁿ bo-káng communitỳ lai-tê e gendèr, sexualitỳ kap uè e kuān-hè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"],
+        ["World Englishês", "Khuâⁿ tsuan-se-kaì bo-káng só-tsai e English, language contâct kap láng tuî Englîsh e kám-kâk.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"],
+        ["Sociolinguistîcs", "Graduate seminàr na lê thó-dùn uè e piên-huà, multilingualìsm kap sīn-hun identitỳ.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"],
         ["Uè kap Sia-huè", "Introductiòn e clâss, kaî-siau speech communitỳ, language diversitỳ kap to-gí sia-huè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"],
-        ["Uè kap Sia-huè 101", "Faculty foundation clâss, khuâⁿ uè tsiûⁿ-wâ shâpe lán e culturè kap sia-huè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"],
-        ["Research Methôds ti Applied Linguistîcs", "Graduatê research desîgn clâss — óh quantitatîve, qualitatîve kap mixed methôds.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"],
-        ["Applied Linguistics Research in Practîce", "Undergraduatê workshôp parà fieldwork ethîcs, data collectiòn kap statistical analysîs.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"],
-        ["Uè, Gendèr kap Sexualitỳ", "Speciàl topîcs seminàr na lê khuâⁿ to-gí sia-huè lai-tê uè tsiûⁿ-wâ show gendèr kap sexualitỳ.", "University of Regensburg", "Graduatê"]
+        ["Uè kap Sia-huè 101", "Faculty foundation clâss, khuâⁿ uè tsiûⁿ-wâ shapê dân e culturè kap sia-huè.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"],
+        ["Research Methods ti Applied Linguistîcs", "Graduate research design clâss — óh quantitativê, qualitativê kap mixed methôds.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Graduatê"],
+        ["Applied Linguistics Research in Practicê", "Undergraduate workshôp para fieldwork ethîcs, data collectiòn kap statistical analysîs.", "Hiō'ng-káng Tiō'ng-bun Tua-óh", "Undergraduatê"],
+        ["Uè, Gendèr kap Sexualitỳ", "Special topics seminàr na lê khuâⁿ to-gí sia-huè lai-tê uè tsiûⁿ-wâ shòw gendèr kap sexualitỳ.", "University of Regensburg", "Graduatê"]
       ]
     };
     const FILTER_ZH = {
       "zh-Hant": { "All": "全部", "Q1": "Q1 頂尖期刊", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "專著", "Book Chapter": "書章", "Conference Paper": "會議論文", "Newest": "最新優先", "Top Quartile": "頂級分區優先", "External": "外部資助", "Internal": "校內資助", "PI / CUHK Lead": "主持／中大負責", "Co-I / Team": "合作參與", "Research": "研究", "Impact": "知識轉移", "Teaching": "教學創新", "Graduate": "研究生", "Undergraduate": "本科生", "CUHK": "香港中文大學", "Regensburg": "雷根斯堡大學", "2022 & Earlier": "2022 及以前", "Plenary & Invited": "大會及特邀演講", "Poster": "海報報告", "Plenary": "大會演講", "Invited": "特邀演講", "Conference": "學術會議" },
       "zh-Hans": { "All": "全部", "Q1": "Q1 顶尖期刊", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "专著", "Book Chapter": "书章", "Conference Paper": "会议论文", "Newest": "最新优先", "Top Quartile": "顶级分区优先", "External": "外部资助", "Internal": "校内资助", "PI / CUHK Lead": "主持／港中大负责", "Co-I / Team": "合作参与", "Research": "研究", "Impact": "知识转移", "Teaching": "教学创新", "Graduate": "研究生", "Undergraduate": "本科生", "CUHK": "香港中文大学", "Regensburg": "雷根斯堡大学", "2022 & Earlier": "2022 及以前", "Plenary & Invited": "大会及特邀演讲", "Poster": "海报报告", "Plenary": "大会演讲", "Invited": "特邀演讲", "Conference": "学术会议" },
-      lnu: { "All": "Ló'ng-tsò'ng", "Q1": "Q1 Top Journâls", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "Tshêh (Book)", "Book Chapter": "Book Chaptèr", "Conference Paper": "Conference Papèr", "Newest": "Té Sīn", "Top Quartile": "Top Quartilè", "External": "Externàl", "Internal": "Internàl", "PI / CUHK Lead": "PI / CUHK Leâd", "Co-I / Team": "Co-I / Teàm", "Research": "Gién-kiù", "Impact": "Communitỳ Impâct", "Teaching": "Kâ-tshêh", "Graduate": "Graduatê", "Undergraduate": "Undergraduatê", "CUHK": "CUHK", "Regensburg": "Regensburg", "2022 & Earlier": "2022 kap Í-tsuín", "Plenary & Invited": "Plenarỳ & Invitêd", "Poster": "Postèr", "Plenary": "Plenarỳ", "Invited": "Invitêd", "Conference": "Conferênce" }
+      lnu: { "All": "Ló'ng-tsò'ng", "Q1": "Q1 Top Journâls", "SSCI": "SSCI", "ESCI": "ESCI", "Monograph": "Tshêh (Boôk)", "Book Chapter": "Book Chaptèr", "Conference Paper": "Conference Papèr", "Newest": "Té Sīn", "Top Quartile": "Top Quartilè", "External": "Externàl", "Internal": "Internàl", "PI / CUHK Lead": "PI / CUHK Leâd", "Co-I / Team": "Co-I / Teàm", "Research": "Gién-kiù", "Impact": "Community Impâct", "Teaching": "Kâ-tshêh", "Graduate": "Graduatê", "Undergraduate": "Undergraduatê", "CUHK": "CUHK", "Regensburg": "Regensburg", "2022 & Earlier": "2022 kap Í-tsuín", "Plenary & Invited": "Plenarỳ & Invitêd", "Poster": "Postèr", "Plenary": "Plenarỳ", "Invited": "Invitêd", "Conference": "Conferencê" }
     };
     function FL(key) { return (FILTER_ZH[state.lang] && FILTER_ZH[state.lang][key]) || (key === "Q1" ? "Q1 Top Journals" : key); }
     // Complete archive of all 111 talks (2015–2026; managed via Wix CMS Content Manager)
@@ -1123,46 +1126,46 @@
         nav: { "/": "Homè", "/research": "Gién-kiù", "/metrics": "Metrîcs", "/tree": "Academic Treè", "/teaching": "Kâ-tshêh", "/talks": "Tâlks", "/prospective-students": "Sīn Hak-seūng", "/appointmentbooking": "I-iô'k", "/ethics": "Ethîcs", "/recommendations": "Recommendation Phuē" },
         affRole: "Assistant Professòr · Applied English Linguistîcs",
         affOrg: "Hiō'ng-káng Tiō'ng-bun Tua-óh (CUHK) · wdwgonzales.com",
-        bio: "Guá si tsit-ge linguîst, tsit-tsùn ti Hiō'ng-káng Tiō'ng-bun Tua-óh (CUHK) tsô Applied English Linguistîcs e Assistant Professòr. Guá e gién-kiù tsú-iaû lê khuâⁿ uè ti to-gí sia-huè lai-tê tsiûⁿ-wâ piên-huà, evôlve kap ho'-sio'ng tsiáp-tshiô'k — tik-piét khuâⁿ language contâct, language changê kap applied linguistîcs. Guá siuⁿ bêh bing-piák láng ti bo-káng communitỳ lai-tê tsiûⁿ-wâ ing uè, kap tsê tuî sia-huè kap sīn-hun identitỳ u shammíh kuān-hè.",
-        stepped: { "/research": ["Gién-kiù /", "& Grânts"], "/metrics": ["Gién-kiû /", "Metrîcs"], "/tree": ["Academîc /", "Treè"], "/teaching": ["Kâ-tshêh /", "& Clâsses"], "/talks": ["Tâlks /", "2015–26"], "/prospective-students": ["Sīn Hak-seūng /", "& Supervisiòn"], "/appointmentbooking": ["I-ió'k /", "Meetìng"], "/ethics": ["Gién-kiû /", "Ethîcs"], "/recommendations": ["Recommendation /", "Phuē Portàl"] },
+        bio: "Guâ sī tsi-ge linguîst, tsī-tsùn ti Hiō'ng-káng Tiō'ng-bun Tua-óh (CUHK) tsô Applied English Linguistîcs e Assistant Professòr. Guâ e gién-kiù tsú-iaû lê khuâⁿ uè ti to-gí sia-huè lai-tê tsiûⁿ-wâ piên-huà, evolvê kap ho'-sio'ng tsiáp-tshiô'k — tik-piét khuâⁿ language contâct, language changê kap applied linguistîcs. Guâ siuⁿ bêh bing-piák láng ti mga bo-káng communitỳ lai-tê tsiûⁿ-wâ iēng uè, kap tsê tuî sia-huè kap sīn-hun identitỳ u shammîh kuān-hè.",
+        stepped: { "/research": ["Gién-kiù /", "& Grânts"], "/metrics": ["Gién-kiû /", "Metrîcs"], "/tree": ["Academîc /", "Treè"], "/teaching": ["Kâ-tshêh /", "& Classês"], "/talks": ["Tâlks /", "2015–26"], "/prospective-students": ["Sīn Hak-seūng /", "& Supervisiòn"], "/appointmentbooking": ["I-ió'k /", "Meetìng"], "/ethics": ["Gién-kiû /", "Ethîcs"], "/recommendations": ["Recommendation /", "Phuē Portàl"] },
         resTabs: ["Publicatiôns", "Awarded Grânts"],
-        resIntroPubs: "Tsiá u guá ló'ng-tsò'ng e peer-reviewed journàl papêrs kap university-press tshêh (Englîsh titlês kap author namês bo uàⁿ), lóng u piau Q1, SSCI, ESCI, WoS kap Scopus. E-bìn e wôrd cloûd a-sī 3D netwôrk, lí e-saî clîck tsit-ge topîc lai filtèr guá e publicatiôns.",
-        resIntroGrants: "Tsiá ka-nā liét-tshût í-kīng sîng-kō'ng tít-tióh e externàl kap internàl grânts, parà support gién-kiù, Lánnang-uè communitỳ knowledge transfèr kap kâ-tshêh innovatiòn. Guá kai-ki leâd (PI / CUHK) e budgêt kap Co-I team grânts lóng hūn ho' tshīng-tshô'.",
+        resIntroPubs: "Tsiá u guâ ló'ng-tsò'ng e peer-reviewed journal papêrs kap university-press tshêh (English titlês kap author namês bo uàⁿ), lóng u piau Q1, SSCI, ESCI, WoS kap Scopûs. E-bìn e word cloûd o 3D netwôrk, dî ē-tsuê clîck tsi-ge topîc lai filtèr guâ e publicatiôns.",
+        resIntroGrants: "Tsiá ka-nā diét-tshût î-kiēng sîng-kō'ng tít-tióh e external kap internal grânts, para suppôrt gién-kiù, Lánnang-uè community knowledge transfèr kap kâ-tshêh innovatiòn. Guâ kai-kì leâd (PI / CUHK) e budgêt kap Co-I team grânts lóng hūn ho' tshīng-tshô'.",
         pubKpis: [["Q1 Top Journâls", "34"], ["SSCI Corè", "28"], ["WoS / Scopus", "39 / 44"], ["Ló'ng-tsò'ng", "69"]],
         grantKpis: ["PI / CUHK Budgêt", "Awarded Grânts", "Externàl / Internàl", "Co-I Team Grânts"],
         scopeExt: "Externàl", scopeInt: "Internàl",
-        metIntro: "Tsiá e-saî khuâⁿ citatiòn trend, tsuan-se-kaì hap-tsok te-tó', 3D co-author netwôrk kap Q1/SSCI/ESCI journâls — lóng tuî-îng Google Scholar (VZFHIkAAAAAJ), Web of Science, Scopus kap live OpenAlex / ORCID.",
-        treeIntro: "Tsiá u tshít-tai linguîst e academic treè. Clîck jim-ho tsit-ge scholàr to e-saî khuâⁿ īn e profilè kap live lînk; nā clîck e-bìn guá e CUHK hak-seūng miá, to e-saî khuâⁿ īn ló'ng-tsò'ng e lineagê.",
-        teachIntro: "Tsiá si guá ti Hiō'ng-káng Tiō'ng-bun Tua-óh (CUHK) kap University of Regensburg kà e graduatê kap undergraduatê clâsses — pau-kuát sociolinguistîcs, World Englishês, corpus methôds kap research desîgn.",
-        talksIntro: "Tsiá si guá ti Ā-tsiū, Au-tsiū kap North Americà kô'ng e plenarỳ, invited lecturês kap internationàl conference presentatiôns (Englîsh titlês bo uàⁿ).",
-        psHeading: "Siuⁿ bêh tsô guá e hak-seūng bâ?",
-        psP1: "Nā lí tuî uè, sia-huè kap technologỳ tsiûⁿ-wâ ho'-sio'ng íng-hiông yá u hîng-tshù, huān-ging lien-lo'k guâ. Guá yá kah-î kap curioûs, open-mindêd e hak-seūng sāⁿ-kâp hap-tsô'k — tsuê-huê khuâⁿ láng tsiûⁿ-wâ ing uè piáu-tat sīn-hùn kap kiên-lip communitỳ.",
-        psP2: "Guá e gién-kiù tsú-iaû khuâⁿ sociolinguistic variatiòn, multilingualîsm kap láng ti dit-sio'ng kap digitàl spacês tsiûⁿ-wâ kó'ng-uè — pau-kuát linguistic landscapês, World Englishês, Lánnang-uè kap language contâct, tsakà marginalized, neurodivergênt kap sensory-divêrse communitỳ.",
+        metIntro: "Tsiá ē-tsuê khuâⁿ citation trênd, tsuan-se-kaì hap-tsok te-tó', 3D co-author netwôrk kap Q1/SSCI/ESCI journâls — lóng tuî-îng Google Scholar (VZFHIkAAAAAJ), Web of Sciencê, Scopûs kap live OpenAlex / ORCID.",
+        treeIntro: "Tsiá u tshít-tai linguîst e academic treè. Clîck jim-ho tsi-ge scholàr to ē-tsuê khuâⁿ īn e profilè kap live lînk; nā clîck e-bìn guâ e CUHK hak-seūng miá, to ē-tsuê khuâⁿ īn ló'ng-tsò'ng e lineagê.",
+        teachIntro: "Tsiá sī guâ ti Hiō'ng-káng Tiō'ng-bun Tua-óh (CUHK) kap University of Regensburg kà e graduate kap undergraduate classês — pau-kuát sociolinguistîcs, World Englishês, corpus methôds kap research desìgn.",
+        talksIntro: "Tsiá sī guâ ti Ā-tsiū, Au-tsiū kap North Americà kô'ng e plenarỳ, invited lecturês kap international conference presentatiôns (English titlês bo uàⁿ).",
+        psHeading: "Siuⁿ bêh tsô guâ e hak-seūng bá?",
+        psP1: "Nā dî tuî uè, sia-huè kap technologỳ tsiûⁿ-wâ ho'-sio'ng íng-hiông yá u hîng-tshù, huān-ging dién-lo'k guâ. Guâ yá kah-î kap curioûs, open-mindêd e hak-seūng sāⁿ-kâp hap-tsô'k — sāⁿ-kâp khuâⁿ láng tsiûⁿ-wâ iēng uè piáu-tat sīn-hùn kap kiên-lip communitỳ.",
+        psP2: "Guâ e gién-kiù tsú-iaû khuâⁿ sociolinguistic variatiòn, multilingualìsm kap láng ti dit-sio'ng kap digital spacês tsiûⁿ-wâ kó'ng-uè — pau-kuát linguistic landscapês, World Englishês, Lánnang-uè kap language contâct, tsaka marginalizêd, neurodivergênt kap sensory-diversê communitỳ.",
         psFaqTitle: "Sio'ng-kiên Bun-tué (FAQs)", psExpand: "Lóng Khuī", psCollapse: "Lóng Siū",
-        psPillarsTitle: "Supervisiòn & Research Fît", psStepsTitle: "Bagò Kiâ Emaìl · Sāⁿ-ge Stêps",
-        psMentorTitle: "Mentorshîp Philosophỳ",
-        psMentorBody: "Ti guá e groûp, lán si sāⁿ-kâp hap-tsô'k, tiōng-si empirical methôds, tapôs tsàu lí e long-term goâls lai an-paí — kahît lí bêh tsô academià, language technologỳ, policỳ a-sī communitỳ wôrk.",
-        apptTitle: "Sū-iaû i-ió'k meetìng bâ?",
-        apptBody: "Huān-ging i-ió'k Zoom a-sī ti CUHK bin-tuî-bìn khuâⁿ guâ, lai thó-lùn clâss, gién-kiù a-sī hap-tsô'k. Ló'ng-tsò'ng e i-iô'k lóng aî guá manuàl khák-lìn; lí e-saî suán 60 hūn-tsīng a-sī 30 hūn-tsīng.",
-        appt60: "Tsit tiám-tsīng (60 min) ↗", appt30: "Puâⁿ tiám-tsīng (30 min) ↗",
+        psPillarsTitle: "Supervisiòn & Research Fît", psStepsTitle: "Bago Kiâ Emaìl · Sāⁿ-ge Stêps",
+        psMentorTitle: "Mentorship Philosophỳ",
+        psMentorBody: "Ti guâ e groûp, dân sī sāⁿ-kâp hap-tsô'k, tiōng-si empirical methôds, tapos tsàu dî e long-term goâls lai an-paí — kahit dî bêh tsô academià, language technologỳ, policỳ o community wôrk.",
+        apptTitle: "Sū-iaû i-ió'k meetìng bá?",
+        apptBody: "Huān-ging i-ió'k Zoòm o ti CUHK bin-tuî-bìn khuâⁿ guâ, lai thó-dùn clâss, gién-kiù o hap-tsô'k. Ló'ng-tsò'ng e i-iô'k lóng aî guâ manual khák-lìn; dî ē-tsuê suán 60 hūn-tsīng o 30 hūn-tsīng.",
+        appt60: "Tsi tiám-tsīng (60 min) ↗", appt30: "Puâⁿ tiám-tsīng (30 min) ↗",
         faqs: [
-          ["Guá e-saí lien-lo'k lí parà tsô guá e supervisòr bâ?", 'Huān-ging piáu-tat interêst, però ló\'ng-tsò\'ng e postgraduate applicatiôns lóng aî kīng-kuê <a href="https://www.gs.cuhk.edu.hk" target="_blank" rel="noopener">CUHK Graduate Schoòl ↗</a> tsîng-siak submît. Supervisòr si admît liáu-aū tsiah assîgn e.'],
-          ["Lí u hue-táp ló'ng-tsò'ng sīn hak-seūng e emaìl a-sī proposàl bâ?", "Bo ít-tìng. Nā emaìl khuâⁿ-khí-laî bo io'ng-sīm, topîc kap guá e gién-kiù bo kuān-hè, a-sī khuâⁿ bo prior engagemênt, guá khó-ling be replỳ.<br><br>Bagò lí lien-lo'k guâ, tshiáⁿ sīng thak guá tsuê-kūn e publicatiôns, siuⁿ ho' tshīng-tshô' lí e ideàs tsiûⁿ-wâ kap guá e gién-kiù connêct, tapôs siá tsit-hō'ng u sing-î e emaìl — m-si generîc template!"],
-          ["Bagò tsîng-siak applỳ, lí e-saí pāng-tsàn guá khuâⁿ research proposàl bâ?", "Pháiⁿ-sè, bue-saî. Applicatiòn procêss si parà khuâⁿ lí kai-ki desîgn gién-kiû kê-hiák e abilîtỳ. Però lí e-saî ing publîc resourcês kap lí kai-ki siēn-sīⁿ e feedbâck lai kái lí e proposàl."],
-          ["Guá e-saí tit-tsiáp ka lí applỳ research assistantshîp (RA) bâ?", "Nā lí si self-financìng, tsakà tuî guá tsit-tsùn e gién-kiû projêcts u hîng-tshù, e-saî — huān-ging sāⁿ-kâp hap-tsô'k! Però nā lí bêh tshè u sīn-suî e RA, ka-nā ti guá u fundìng huât-pô' formal recruitmênt call sí tsiah u."],
-          ["Tsiûⁿ-wâ khâh u kī-huè admît a-sī kap lí hap-tsô'k?", 'Khâh malakâs e applicatiòn aî tshīng-tshô\' show lí kai-ki tsô gién-kiù e independênce, methodologicàl awarenêss, kap lí e topîc tsiûⁿ-wâ fit sociolinguistîcs, multilingualîsm a-sī applied linguistîcs. Yá gaú e applicânts kiên-gī tō\'ng-sí applỳ <a href="https://www.gs.cuhk.edu.hk/admissions/scholarships-fees/hkpfs" target="_blank" rel="noopener">HKPFS ↗</a>.'],
-          ["Nā guá tsô lí e research assistânt, PhD admissiòn e khâh kuè bâ?", "Ti CUHK, tsô RA kap PhD admît bo tit-tsiáp kuān-hè — tsô RA be íng-hiông lí e PhD applicatiòn kiét-kô'. Però u passiòn, kút-lát kap commitmênt e ho' lí khâh tshút-tsìng."],
-          ["U kuān-he AEL postgraduate progràm e bun-tué bêh mng siang-ngá?", 'Nā u kuān-he Applied English Linguistics postgraduate progràm e bun-tué, tshiáⁿ lien-lo\'k Prof. Haerim Hwang (<a href="mailto:haerimhwang@cuhk.edu.hk">haerimhwang@cuhk.edu.hk</a>) a-sī <a href="mailto:English@cuhk.edu.hk">English@cuhk.edu.hk</a>.']
+          ["Guâ ē-tsuê dién-lo'k dî para tsô guâ e supervisòr bá?", 'Huān-ging piáu-tat interêst, pero ló'ng-tsò'ng e postgraduate applicatiôns lóng tioh kīng-kuê <a href="https://www.gs.cuhk.edu.hk" target="_blank" rel="noopener">CUHK Graduate Schoòl ↗</a> tsîng-siak submît. Supervisòr sī admît diaû-aū tsiah assìgn e.'],
+          ["Dî u hue-táp ló'ng-tsò'ng sīn hak-seūng e emaìl o proposàl bá?", "Bo ít-tìng. Nā emaìl khuâⁿ-khí-laî bo io'ng-sīm, topîc kap guâ e gién-kiù bo kuān-hè, o khuâⁿ bo prior engagemênt, guâ khó-ling buē replỳ.<br><br>Bago dî dién-lo'k guâ, tshiáⁿ sīng thak guâ tsuê-kūn e publicatiôns, siuⁿ ho' tshīng-tshô' dî e ideâs tsiûⁿ-wâ kap guâ e gién-kiù connêct, tapos siá tsi-hō'ng u sing-î e emaìl — m-sī generic templatê!"],
+          ["Bago tsîng-siak applỳ, dî ē-tsuê pāng-tsàn guâ khuâⁿ research proposàl bá?", "Phaíⁿ-sè, buē-tsuê. Application procêss sī para khuâⁿ dî kai-kì desìgn gién-kiû kê-hiák e abilitỳ. Pero dî ē-tsuê iēng public resourcês kap dî kai-kì siēn-sīⁿ e feedbâck lai kái dî e proposàl."],
+          ["Guâ ē-tsuê tit-tsiáp ka dî applỳ research assistantshîp (RA) bá?", "Nā dî sī self-financìng, tsaka tuî guâ tsī-tsùn e gién-kiû projêcts u hîng-tshù, ē-tsuê — huān-ging sāⁿ-kâp hap-tsô'k! Pero nā dî bêh tshè u sīn-suî e RA, ka-nā ti guâ u fundìng huât-pô' formal recruitment càll sí tsiah u."],
+          ["Tsiûⁿ-wâ khâ u kī-huè admît o kap dî hap-tsô'k?", 'Khâ malakâs e applicatiòn tioh tshīng-tshô' shòw dî kai-kì tsô gién-kiù e independencê, methodological awarenêss, kap dî e topîc tsiûⁿ-wâ fît sociolinguistîcs, multilingualìsm o applied linguistîcs. Yá gaú e applicânts kiên-gī tō'ng-sí applỳ <a href="https://www.gs.cuhk.edu.hk/admissions/scholarships-fees/hkpfs" target="_blank" rel="noopener">HKPFS ↗</a>.'],
+          ["Nā guâ tsô dî e research assistânt, PhD admissiòn ē khâ kuè bá?", "Ti CUHK, tsô RA kap PhD admît bo tit-tsiáp kuān-hè — tsô RA buē íng-hiông dî e PhD application kiét-kô'. Pero u passiòn, kút-lát kap commitmênt ē ho' dî khâ tshút-tsìng."],
+          ["U kuān-he AEL postgraduate progràm e bun-tué bêh mng siang-ngá?", 'Nā u kuān-he Applied English Linguistics postgraduate progràm e bun-tué, tshiáⁿ dién-lo'k Prof. Haerim Hwang (<a href="mailto:haerimhwang@cuhk.edu.hk">haerimhwang@cuhk.edu.hk</a>) o <a href="mailto:English@cuhk.edu.hk">English@cuhk.edu.hk</a>.']
         ],
         pillars: [
-          ["01", "Sociolinguistic Variatiòn & Changê", "Gién-kiû Ā-tsiū Englishês kap urban to-gí communitỳ lai-tê e gí-īm, morphosyntâx kap pragmatîc piên-huà."],
-          ["02", "Language Contâct & Multilingualîsm", "Khuâⁿ Lánnang-uè, Hokaglish tíng hybrid contact languagê, translanguagìng kap communitỳ uè e documentatiòn."],
-          ["03", "Corpûs & Quantitative Methôds", "Ing spokèn, writtèn kap digitàl corpòra, sāⁿ-kâp Bayesian / mixed-effects modelìng kap acoustic sociophonetîcs."],
-          ["04", "Sīn-hùn, Equitỳ & Digital Spacês", "Pau-kuát linguistic landscapês, gendèr kap uè, onlinè discoursê, tsakà neurodivergênt / sensory-divêrse communitỳ."]
+          ["01", "Sociolinguistic Variatiòn & Changê", "Gién-kiû Ā-tsiū Englishês kap urban to-gí communitỳ lai-tê e gí-īm, morphosyntax kap pragmatic piên-huà."],
+          ["02", "Language Contâct & Multilingualìsm", "Khuâⁿ Lánnang-uè, Hokaglîsh tíng hybrid contact languagê, translanguagìng kap community uè e documentatiòn."],
+          ["03", "Corpûs & Quantitative Methôds", "Iēng spoken, written kap digital corporà, sāⁿ-kâp Bayesian / mixed-effects modelìng kap acoustic sociophonetîcs."],
+          ["04", "Sīn-hùn, Equitỳ & Digital Spacês", "Pau-kuát linguistic landscapês, gendèr kap uè, online discoursê, tsaka neurodivergênt / sensory-diversê communitỳ."]
         ],
         steps: [
-          ["01", "Sīng khuâⁿ research overlâp", "Sīng ti Gién-kiù iáh thak nng-sāⁿ phiēn tsuê-kūn e publicatiôns, khuâⁿ lí e bun-tué kap guá e projêcts tsiûⁿ-wâ connêct."],
-          ["02", "Tsún-pi brief dossièr", "Tsún-pi kán-tān e CV, unofficiàl transcrîpts, tsit-iáh research skêtch kap tsit-phiēn writìng samplè."],
+          ["01", "Sīng khuâⁿ research overlâp", "Sīng ti Gién-kiù iáh thak nng-sāⁿ phiēn tsuê-kūn e publicatiôns, khuâⁿ dî e bun-tué kap guâ e projêcts tsiûⁿ-wâ connêct."],
+          ["02", "Tsún-pi brief dossièr", "Tsún-pi kán-tān e CV, unofficial transcrîpts, tsi-iáh research skêtch kap tsi-phiēn writing samplè."],
           ["03", "Chêck CUHK & HKPFS datês", "The-tsíng nng-sāⁿ ko-géh chêck ho' tshīng-tshô' CUHK Graduate Schoòl kap HKPFS deadlinês."]
         ]
       }
@@ -1965,9 +1968,9 @@
         } catch (_) {}
       }
       const c30Title = isTC ? "半小時簡短諮詢" : (isSC ? "半小时简短咨询" : (isLnu ? "Puâⁿ Tiám-tsīng Meetìng" : "Focused Consultation"));
-      const c30Desc = isTC ? "適合課程提問、研究進度簡短跟進、研究倫理或推薦信事宜，以及初次學術交流。" : (isSC ? "适合课程提问、研究进度简短跟进、研究伦理或推荐信事宜，以及初次学术交流。" : (isLnu ? "Hô parà clâss bun-tué, quick research check-ìn, ethîcs a-sī recommendatiòn phuē, kap first introductiòn." : "Ideal for course questions, quick research check-ins, ethics or recommendation queries, and initial introductions."));
-      const c60Title = isTC ? "一小時深度指導與討論" : (isSC ? "一小时深度指导与讨论" : (isLnu ? "Tsit Tiám-tsīng Supervisiòn & Gién-kiù" : "In-Depth Supervision & Research"));
-      const c60Desc = isTC ? "適合 MPhil／PhD 論文指導、手稿與數據分析討論、項目規劃或跨校研究合作。" : (isSC ? "适合 MPhil／PhD 论文指导、手稿与数据分析讨论、项目规划或跨校研究合作。" : (isLnu ? "Hô parà MPhil/PhD thesîs supervisiòn, manuscrîpt feedbâck, data & methôds revièw, a-sī research collaboratiòn." : "Designed for MPhil/PhD thesis supervision, manuscript feedback, data & methods review, or research collaboration."));
+      const c30Desc = isTC ? "適合課程提問、研究進度簡短跟進、研究倫理或推薦信事宜，以及初次學術交流。" : (isSC ? "适合课程提问、研究进度简短跟进、研究伦理或推荐信事宜，以及初次学术交流。" : (isLnu ? "Hô para class bun-tué, quick research check-ìn, ethîcs o recommendation phuē, kap first introductiòn." : "Ideal for course questions, quick research check-ins, ethics or recommendation queries, and initial introductions."));
+      const c60Title = isTC ? "一小時深度指導與討論" : (isSC ? "一小时深度指导与讨论" : (isLnu ? "Tsi Tiám-tsīng Supervisiòn & Gién-kiù" : "In-Depth Supervision & Research"));
+      const c60Desc = isTC ? "適合 MPhil／PhD 論文指導、手稿與數據分析討論、項目規劃或跨校研究合作。" : (isSC ? "适合 MPhil／PhD 论文指导、手稿与数据分析讨论、项目规划或跨校研究合作。" : (isLnu ? "Hô para MPhil/PhD thesis supervisiòn, manuscript feedbâck, data & methods revièw, o research collaboratiòn." : "Designed for MPhil/PhD thesis supervision, manuscript feedback, data & methods review, or research collaboration."));
       const notes = isTC ? [
         ["01 · 會面形式", "Zoom 線上或中大面談", "面談地點為香港中文大學馮景禧樓英文系；線上會議確認後自動附上 Zoom 連結。"],
         ["02 · 手動確認", "提前 1–2 個工作天預約", "所有預約均須由本人手動審核確認，確認後將透過電郵發送行事曆邀請。"],
@@ -1977,9 +1980,9 @@
         ["02 · 手动确认", "提前 1–2 个工作日预约", "所有预约均须由本人手动审核确认，确认后将通过邮件发送日历邀请。"],
         ["03 · 会前准备", "附上简短议程", "请在预约备注中以两三句简述讨论主题，并于会前发送相关文稿或资料。"]
       ] : (isLnu ? [
-        ["01 · Fôrmat", "Zoom a-sī In-Persòn (CUHK)", "In-persòn ti Fung King Hey Buildìng, Dept. of Englîsh, CUHK; Zoom lînk e hù ti confirmatiòn emaìl."],
-        ["02 · Confirmatiòn", "Manual Revièw (1–2 Dâys)", "Ló'ng-tsò'ng e i-iô'k lóng aî guá manuàl khák-lìn; approvêd liáu-aū e kià calendàr invitê ho' lí."],
-        ["03 · Preparatiòn", "Sharè Brief Agendà", "Ti booking messâge siá nng-sāⁿ kù bêh thó-lùn shammíh — kap jim-ho drâft, slidês a-sī data notês."]
+        ["01 · Formât", "Zoom o In-Persòn (CUHK)", "In-persòn ti Fung King Hey Buildìng, Dept. of Englîsh, CUHK; Zoom lînk ē hù ti confirmation emaìl."],
+        ["02 · Confirmatiòn", "Manual Revièw (1–2 Dâys)", "Ló'ng-tsò'ng e i-iô'k lóng aî guâ manual khák-lìn; approved diaû-aū ē kià calendar invitê ho' dî."],
+        ["03 · Preparatiòn", "Sharè Brief Agendà", "Ti booking messagê siá nng-sāⁿ kù bêh thó-dùn shammîh — kap jim-ho drâft, slidês o data notês."]
       ] : [
         ["01 · Format", "Zoom or In-Person (CUHK)", "In-person sessions take place at Fung King Hey Building, Dept. of English, CUHK; Zoom details attach upon confirmation."],
         ["02 · Confirmation", "Manual Review (1–2 Days)", "All slot requests are manually confirmed to prevent schedule conflicts; a calendar invite follows once approved."],
@@ -1993,7 +1996,7 @@
             <span class="appt-clock-val">${hktStr} HKT</span>
           </div>
           <div class="appt-clock-item">
-            <span class="tiny-meta">${isTC ? '您的當地時間' : (isSC ? '您的当地时间' : (isLnu ? 'LÍ E LOCÀL SI-KĀN' : 'YOUR LOCAL TIME'))} · ${locTz}</span>
+            <span class="tiny-meta">${isTC ? '您的當地時間' : (isSC ? '您的当地时间' : (isLnu ? 'DÎ E LOCAL SI-KĀN' : 'YOUR LOCAL TIME'))} · ${locTz}</span>
             <span class="appt-clock-val">${locStr}</span>
           </div>
           <span class="tiny-meta">${isTC ? 'ZOOM 線上 · 中大面談' : (isSC ? 'ZOOM 线上 · 港中大面谈' : (isLnu ? 'ZOOM · IN-PERSÒN' : 'ZOOM · IN-PERSON'))}</span>

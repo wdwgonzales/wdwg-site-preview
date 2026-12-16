@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Research Metrics — Wilkinson Daniel Wong Gonzales</title>
@@ -186,17 +185,28 @@
   .pane.act { display: flex; }
 
   @media (max-width: 740px) {
-    .kpi-grid, .idx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .two-col { grid-template-columns: 1fr; }
-    .panel { padding: 16px 16px 18px; }
+    .kpi-grid, .idx-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .two-col { grid-template-columns: 1fr; gap: 12px; }
+    .panel { padding: 14px 13px 16px; }
+    .panel-head { flex-direction: column; align-items: flex-start; gap: 6px; }
   }
-  @media (max-width: 480px) {
-    .kpi-tile { padding: 14px 14px 13px; }
-    .kpi-num { font-size: 28px; }
-    .m-tabs { gap: 2px 14px; }
-    .m-tab { font-size: 13px; }
-    .work-title { min-width: 0; flex-basis: 100%; }
-    #netCanvasWrap { height: 330px; }
+  @media (max-width: 520px) {
+    .m-app { gap: 12px; }
+    .m-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .m-nav::-webkit-scrollbar { display: none; }
+    .m-tabs { flex-wrap: nowrap; gap: 14px; white-space: nowrap; }
+    .m-tab { font-size: 12.2px; padding: 6px 0 8px; white-space: nowrap; }
+    .kpi-tile { padding: 11px 11px 10px; }
+    .kpi-label { font-size: 9px; }
+    .kpi-num { font-size: 23px; }
+    .kpi-sub { font-size: 10px; }
+    .panel-title { font-size: 15px; }
+    .work-row { padding: 8px 0; }
+    .work-title { min-width: 0; flex-basis: 100%; font-size: 12.6px; }
+    #netCanvasWrap { height: 305px; }
+    #worldSvg { min-height: 195px; }
+    .co-pills { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+    .co-pill { flex: 0 0 auto; white-space: nowrap; font-size: 10.5px; padding: 4px 8px; }
   }
 </style>
 </head>
@@ -505,10 +515,10 @@
     NL: ["荷蘭", "荷兰"], FR: ["法國", "法国"], KR: ["南韓", "韩国"], TW: ["台灣", "台湾"]
   };
   const COUNTRY_LNU = {
-    HK: "Hiō'ng-kâng", US: "Bí-kô'k", SG: "Sīng-kā-phō", GB: "Īng-kô'k",
-    DE: "Tiák-kô'k", PH: "Huī-li-pīn", JP: "Lip-pûn", CA: "Kā-ná-taì",
-    AU: "Ô-tsiū", MY: "Má-lai-sē-yā", CH: "Sui-sī", CN: "Tiō'ng-kô'k",
-    NL: "Ho-lán", FR: "Huát-kô'k", KR: "Han-kô'k", TW: "Tai-wán"
+    HK: "Hiō'ng-kâng", US: "Bí-kôk", SG: "Sīng-kā-phō", GB: "Īng-kôk",
+    DE: "Tiák-kôk", PH: "Huī-dī-pīn", JP: "Dih-pûn", CA: "Kā-ná-taì",
+    AU: "Ô-tsiū", MY: "Má-lai-sē-yā", CH: "Sui-sī", CN: "Tiō'ng-kôk",
+    NL: "Ho-lán", FR: "Huát-kôk", KR: "Han-kôk", TW: "Tai-wán"
   };
   function trInst(name) {
     if (currentLang === "en" || currentLang === "lnu") return name;
@@ -572,20 +582,20 @@
       openSci: ["Q1 顶级期刊论文", "SSCI / AHCI 核心合集收录", "Web of Science 与 Scopus 收录", "开放获取（Open Access）比例", "国际研究合作地区"]
     },
     lnu: {
-      tabs: ["Overvièw", "Global Mâp", "Collaboratiôns", "Venuès & Impâct"],
+      tabs: ["Overvièw", "Global Mâp", "Collaboratiôns", "Venuês & Impâct"],
       kpis: ["Publicatiôns", "Google Scholar Citatiôns", "h-index", "i10-index"],
-      kpiSubs: (r, avg, nC) => ["Peer-reviewed kap editêd tî-tsô'k", `${DATA.since2021Cites} uî 2021 · ${r.cites} ti ${r.year}`, `15 uî 2021 · avg ${avg} / wôrk`, `30 uî 2021 · ${nC} partner regiòns`],
-      impKpis: ["2-Yr Mean Impâct", "Open Accêss", "Collaboratòrs", "Global Reâch"],
-      impSubs: ["Avg citatiôns / recênt wôrk", "Publîcly accessiblè scholarship", "Co-authòrs ti netwôrk", "Kó'k-kā kap regiòns connêcted"],
-      panels: ["Annual Citatiôns (Google Scholar)", "Té Tsuè Cited Wôrks (Google Scholar)", "Globàl Gién-kiû Reâch", "3D Co-Authorship Netwôrk", "Partner Tua-óh", "Primary Journâls (Q1 / SSCI / ESCI)", "Open Sciencê & Reâch"],
-      metas: ["GOOGLE SCHOLAR CITATIÒNS · CLÎCK TITLÈ LAI KHUĪ", null, "ACTÎVE RESEARCH AFFILIATIÒNS", "INDEXÊD JOURNÀLS & VOLUMÈS", "LÎVE SCHOLARLỲ PROFILÈ"],
-      btns: ["Citatiôns / ní", "Cumulatîve", "Wôrks / ní", "3D Rotâte", "2D Forcè", "Ló'ng-tsò'ng", "Corè (3+ wôrks)"],
-      hints: ["Hovèr a-sī clîck jim-ho tsit ní to e-saî khuâⁿ exâct Google Scholar figurês.", "Hovèr a-sī clîck jim-ho kó'k-kā ti te-tó' lai khuâⁿ partnèr tua-óh kap joint outpût.", "Drâg lai rotâte 3D · Clîck jim-ho scholàr bubblè lai khuâⁿ īn e hap-tsok netwôrk."],
-      spinOn: "Auto-Spìn", spinOff: "Paûsed", reset3d: "Resêt 3D",
-      legend3d: "DRÂG LAI ROTÂTE 3D · KHÂH TSHŌ E SUÀⁿ = KHÂH TSUÈ JOINT WÔRKS · CLÎCK SCHOLÀR LAI KHUÀⁿ",
-      footerSrc: "INDEXÊD SOURCÊS · GOOGLE SCHOLAR KAP OPENALEX / ORCID",
-      mapMeta: n => `${n} KÓ'K-KĀ KAP REGIÒNS · UÎ CUHK HIŌ'NG-KÂNG`,
-      openSci: ["Q1 Tôp-Quartilè Journàl Articlês", "SSCI / AHCI Corè Web of Sciênce", "Web of Sciênce kap Scopûs", "Open Accêss Publicatiôns", "Internationàl Countrỳ Reâch"]
+      kpiSubs: (r, avg, nC) => ["Peer-reviewed kap edited tî-tsô'k", `${DATA.since2021Cites} uî 2021 · ${r.cites} ti ${r.year}`, `15 uî 2021 · avg ${avg} / wôrk`, `30 uî 2021 · ${nC} partner regiôns`],
+      impKpis: ["2-Yr Mean Impâct", "Open Accêss", "Collaboratôrs", "Global Reâch"],
+      impSubs: ["Avg citatiôns / recent wôrk", "Publiclỳ accessiblè scholarshîp", "Co-authôrs ti netwôrk", "Kó'k-kā kap regiôns connectêd"],
+      panels: ["Annual Citatiôns (Google Scholàr)", "Té Tsuè Cited Wôrks (Google Scholàr)", "Global Gién-kiû Reâch", "3D Co-Authorship Netwôrk", "Partner Tua-óh", "Primary Journâls (Q1 / SSCI / ESCI)", "Open Sciencê & Reâch"],
+      metas: ["GOOGLE SCHOLAR CITATIÒNS · CLÎCK TITLÈ LAI KHUĪ", null, "ACTIVE RESEARCH AFFILIATIÒNS", "INDEXED JOURNÀLS & VOLUMÊS", "LIVE SCHOLARLY PROFILÈ"],
+      btns: ["Citatiôns / ní", "Cumulativê", "Wôrks / ní", "3D Rotatê", "2D Forcê", "Ló'ng-tsò'ng", "Corè (3+ wôrks)"],
+      hints: ["Hovèr o tap jim-ho tsi ní to ē-tsuê khuâⁿ exact Google Scholar figurês.", "Hovèr o tap jim-ho kó'k-kā ti te-tó' lai khuâⁿ partner tua-óh kap joint outpût.", "Drâg lai rotatê 3D · Clîck jim-ho scholar bubblè lai khuâⁿ īn e hap-tsok netwôrk."],
+      spinOn: "Auto-Spìn", spinOff: "Pausêd", reset3d: "Resêt 3D",
+      legend3d: "DRÂG LAI ROTATÊ 3D · KHÂ TSHŌ E SUÀⁿ = KHÂ TSUÈ JOINT WÔRKS · CLÎCK SCHOLÀR LAI KHUÂⁿ",
+      footerSrc: "INDEXED SOURCÊS · GOOGLE SCHOLAR KAP OPENALEX / ORCID",
+      mapMeta: n => `${n} KÓ'K-KĀ KAP REGIÔNS · UÎ CUHK HIŌ'NG-KÂNG`,
+      openSci: ["Q1 Top-Quartile Journal Articlês", "SSCI / AHCI Core Web of Sciencê", "Web of Sciencê kap Scopûs", "Open Access Publicatiôns", "International Country Reâch"]
     }
   };
 

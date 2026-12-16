@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>EAS — Course-Use Ethics Approval System</title>
@@ -156,15 +155,18 @@
   }
 
   @media (max-width: 740px) {
-    .grid-2, .path-grid { grid-template-columns: 1fr; }
-    .spec-hero, .panel { padding: 20px 18px 22px; }
+    .grid-2, .path-grid { grid-template-columns: 1fr; gap: 10px; }
+    .spec-hero, .panel { padding: 16px 14px 18px; }
   }
   @media (max-width: 480px) {
-    .cta-row, .verify-row { flex-direction: column; }
+    .spec-hero h1 { font-size: clamp(24px, 7.6vw, 32px); }
+    .lead { font-size: 13px; }
+    .cta-row, .verify-row { flex-direction: column; gap: 8px; }
     .btn-dark, .btn-soft, .verify-row button, .verify-row input { width: 100%; min-width: 0; }
     .code-slots { gap: 2px; }
-    .cslot { height: 28px; font-size: 11px; }
+    .cslot { height: 26px; font-size: 10.5px; }
     .res-grid { grid-template-columns: 1fr; }
+    .p-card { padding: 12px 12px; }
   }
 </style>
 </head>
@@ -266,9 +268,9 @@
       amend: "<strong>提交受控 EAS 修订申请：</strong>请使用原已验证邮箱重新登录 EAS，打开既有批准记录，并在实施研究变更前提交可追踪的获批后修订。"
     },
     lnu: {
-      course: "<strong>Ing EAS (Course-Use Approvàl):</strong> Tit-tsiáp thau-kuê tíng-bìn e EAS Portàl submît. Approvêd e projêct to e tit-tióh signed certificatê, ka-nā parà Prof. Gonzales e clâss a-sī capstonè iòng.",
-      pub: "<strong>Ing CUHK SBRE:</strong> EAS <em>bo pau-kuát</em> journàl publicatiòn, conferênce talk a-sī MPhil/PhD thesîs. Bagò lí collêct datà, aî sīng tit-tióh CUHK SBRE approvàl.",
-      amend: "<strong>Submît controllêd EAS amendmênt:</strong> Ing lí guān-pûn e verified emaìl sign ìn EAS, khuī lí e approvàl recôrd, tapôs bagò kái methôds sīng submît amendmênt."
+      course: "<strong>Iēng EAS (Course-Use Approvàl):</strong> Tit-tsiáp thau-kuê tíng-bìn e EAS Portàl submît. Approved e projêct to ē tit-tióh signed certificatê, ka-nā para Prof. Gonzales e clâss o capstonè iòng.",
+      pub: "<strong>Iēng CUHK SBRE:</strong> EAS <em>bo pau-kuát</em> journal publicatiòn, conference tâlk o MPhil/PhD thesîs. Bago dî collect datà, dapat sīng tit-tióh CUHK SBRE approvàl.",
+      amend: "<strong>Submît controlled EAS amendmênt:</strong> Iēng dî guān-pûn e verified emaìl sign ìn EAS, khuī dî e approval recôrd, tapos bago kái methôds sīng submît amendmênt."
     }
   };
   let activePath = "course", curLang = "en";
@@ -379,14 +381,14 @@
         lnu: {
           topL: "EAS · 01 // COURSE-USE ETHICS REVIÈW", topR: "HIŌ'NG-KÁNG TIŌ'NG-BUN TUA-ÓH · CUHK",
           h1: ["Submît, trâck", "& verifỳ_"],
-          lead: "Tsuān-bun ho' Prof. Gonzales e clâss kap capstonè hak-seūng io'ng e course-use ethîcs approvàl portàl. Lí e-saî ing Googlè a-sī 6-digît email verification codê sign ìn lai managê applicatiôns kap amendmênts.",
+          lead: "Tsuān-bun ho' Prof. Gonzales e clâss kap capstonè hak-seūng iēng e course-use ethics approval portàl. Dî ē-tsuê iēng Googlè o 6-digit email verification codê sign ìn lai managê applicatiôns kap amendmênts.",
           btns: ["Khuī EAS Portàl ↗", "Verifỳ Certificatê ↓", "Verifỳ Codê"],
-          pts: ["Lí e projêct aî ing tó tsit-ge review pathwây?", "Certificatê Verificatiòn", "EAS Tsiûⁿ-wâ Wôrk"],
-          metas: ["SUÁN LÍ E SCENARIÒ", "BIÉN SIGN-ÌN", "SĀⁿ-GE CLEAR STÊPS"],
-          pNums: ["01 · CLÂSS / CAPSTÒNE", "02 · PUBLICATIÒN / THESÎS", "03 · POST-APPROVÀL"],
-          pCards: ["Prof. Gonzales e clâss projêct a-sī capstonè", "Journàl papèr, conferênce talk a-sī MPhil/PhD thesîs", "Approvêd liáu-aū bêh kái methôds a-sī instrumênts"],
-          vDesc: "Tshiáⁿ entèr EAS certificatê QR codê pīⁿ-á e 12-charactèr hex codê, to e-saî tsík-sí verifỳ signed publîc recôrd.",
-          steps: [["Ing Googlè a-sī email codê sign ìn", "Nng-ge methôds lóng connêct sáng e verified emaìl, tapôs khuī lí e dashboârd."], ["Submît fôrms a-sī replỳ feedbâck", "Uploâd course ethîcs materiàls, revisiôns a-sī controllêd amendmênt."], ["Trâck statûs & audit traìl", "Khuâⁿ live statûs, Amendment ID, kap downloâd QR-verifiablè certificatê."]],
+          pts: ["Dî e projêct tioh iēng tó tsi-ge review pathwày?", "Certificate Verificatiòn", "EAS Tsiûⁿ-wâ Wôrk"],
+          metas: ["SUÁN DÎ E SCENARIÒ", "MIÉN SIGN-ÌN", "SĀⁿ-GE CLEAR STÊPS"],
+          pNums: ["01 · CLÂSS / CAPSTONÈ", "02 · PUBLICATIÒN / THESÎS", "03 · POST-APPROVÀL"],
+          pCards: ["Prof. Gonzales e class projêct o capstonè", "Journal papèr, conference tâlk o MPhil/PhD thesîs", "Approved diaû-aū bêh kái methôds o instrumênts"],
+          vDesc: "Tshiáⁿ entèr EAS certificate QR codê pīⁿ-á e 12-character hex codê, to ē-tsuê tsík-sí verifỳ signed public recôrd.",
+          steps: [["Iēng Googlè o email codê sign ìn", "Nng-ge methôds lóng connêct sáng e verified emaìl, tapos khuī dî e dashboârd."], ["Submît fôrms o replỳ feedbâck", "Uploâd course ethics materiâls, revisiôns o controlled amendmênt."], ["Trâck statûs & audit traìl", "Khuâⁿ live statûs, Amendment ID, kap downloâd QR-verifiablè certificatê."]],
           foot: "EAS · Wilkinson Daniel Wong Gonzales · Department of English · CUHK"
         }
       }[curLang];

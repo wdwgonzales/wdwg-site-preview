@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Research Themes — Wilkinson Daniel Wong Gonzales</title>
@@ -150,11 +149,21 @@
   .list-pill:hover, .list-pill.sel { background: var(--ink); color: #fff; }
   .list-pill:hover span, .list-pill.sel span { color: rgba(255,255,255,0.72); }
 
+  @media (max-width: 720px) {
+    .wc-bar { flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 10px; }
+    .wc-lead { font-size: 9.5px; line-height: 1.45; }
+    .wc-modes { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .wc-btn { text-align: center; padding: 7px 4px; font-size: 10px; }
+    .wc-btn.clear-btn { grid-column: 1 / -1; }
+  }
   @media (max-width: 560px) {
-    .cloud-stage { height: 274px; }
-    .net3d-stage { height: 330px; }
-    .dossier { padding: 11px 13px; }
-    .dos-text { font-size: 13px; }
+    body { padding: 2px 0; }
+    .cloud-stage { height: 268px; }
+    .net3d-stage { height: 315px; }
+    .dossier { padding: 10px 12px; }
+    .dos-kicker { font-size: 9px; }
+    .dos-text { font-size: 12.2px; line-height: 1.5; }
+    .list-pill { font-size: 11.5px; padding: 5px 8px; }
   }
 </style>
 </head>
@@ -258,30 +267,28 @@
   };
 
   const KW_LNU = {
-    "World Englishes": ["World Englishês", "Gién-kiû Hiō'ng-kâng, Huī-li-pīn kap Sīng-kā-phō e Īng-bun-uè varietỳ."],
+    "World Englishes": ["World Englishês", "Gién-kiû Hiō'ng-kâng, Huī-dī-pīn kap Sīng-kā-phō e English varietỳ."],
     "Sociolinguistics": ["Sociolinguistîcs", "Gién-kiû age, gendèr, ethnicitỳ kap sia-huè tsiûⁿ-wâ íng-hiông uè e piên-huà."],
-    "Hong Kong English": ["Hiō'ng-káng Englîsh", "Hiō'ng-káng to-gí sia-huè lai-tê e Īng-bun-uè gí-īm, syntâx kap discoursê innovatiòn."],
+    "Hong Kong English": ["Hiō'ng-káng Englîsh", "Hiō'ng-káng to-gí sia-huè lai-tê e English phonology, syntax kap discourse innovatiòn."],
     "Language contact": ["Language Contâct", "Gién-kiû bo-káng speech communitỳ ho'-sio'ng tsiáp-tshiô'k e sí-tsūn e piên-huà."],
-    "Lánnang-uè": ["Lánnang-uè", "Lán Huī-li-pīn Lánnáng communitỳ e contact languagê — halô Hó'k-kiên-uè, Tagalôg, Englîsh kap Spanîsh."],
-    "Variation": ["Variatiòn", "Ing quantitatîve variationîst methôds hun-sîk gí-īm, morphosyntâx kap pragmatîcs."],
-    "Philippine languages": ["Huī-li-pīn e Uè", "Huī-li-pīn bo-káng uè e diversitỳ, language contâct kap liak-sî piên-huà."],
-    "Multilingualism": ["To-gí Sia-huè", "Ā-tsiū tua-siáⁿ, tua-óh kap digitàl spacês lai-tê e to-gí sí-iò'ng."],
-    "Corpus": ["Corpûs", "Tuà e spokèn, writtèn kap web corpòra (pau-kuát CoSEM kap TCOPE) parà empirical linguistîcs."],
+    "Lánnang-uè": ["Lánnang-uè", "Dân Huī-dī-pīn Lánnáng communitỳ e contact languagê — halò Hó'k-kiên-uè, Tagalôg, English kap Spanîsh."],
+    "Variation": ["Variatiòn", "Iēng quantitative variationist methôds hun-sîk gí-īm, morphosyntax kap pragmatîcs."],
+    "Philippine languages": ["Huī-dī-pīn e Uè", "Huī-dī-pīn mga bo-káng uè e diversitỳ, language contâct kap diak-sî piên-huà."],
+    "Multilingualism": ["To-gí Sia-huè", "Ā-tsiū tua-siáⁿ, tua-óh kap digital spacês lai-tê e to-gí sí-iò'ng."],
+    "Corpus": ["Corpûs", "Tuà e spoken, written kap web corporà (pau-kuát CoSEM kap TCOPE) para empirical linguistîcs."],
     "Identity": ["Sīn-hun Identitỳ", "Láng tsiûⁿ-wâ thau-kuê kó'ng-uè piáu-tat belongìng kap sia-huè sīn-hùn."],
-    "Philippine English": ["Huī-li-pīn Englîsh", "Huī-li-pīn Īng-bun-uè e nativizatiòn, acceptabilitỳ kap te-khū variatiòn."],
-    "Translanguaging": ["Translanguagìng", "Ti classroòm, mâll kap onlinè communitỳ lai-tê tsū-iú tshām-io'ng bo-káng uè."],
-    "Applied linguistics": ["Applied Linguistîcs", "Ing sociolinguistîc theorỳ ti language educatiòn, equitỳ kap real-world communicatiòn."],
-    "Singapore English": ["Sīng-kā-phō Englîsh", "Singlîsh discoursê particlês kap syntâx ti bo-káng ethnîc kap gendèr groûps e sí-iò'ng."],
-    "Sociophonetics": ["Sociophonetîcs", "Acoustîc kap perceptuàl gién-kiù — khâ-láng English (r) kap uptâlk ti urban communitỳ."],
-    "Code-switching": ["Code-switchìng", "Lánnáng communitỳ kó'ng-uè sí tshām sāⁿ-tsióng uè (pau-kuát Hokaglish)."],
-    "Linguistic landscape": ["Linguistic Landscapê", "Hiō'ng-kâng kap Southeast Asià publîc signâge kap visuàl multilingualîsm."],
-    "Discourse particles": ["Discourse Particlês", "Ā-tsiū Īng-bun-uè lai-tê piáu-tat stânce, solidarîtỳ kap sīn-hùn e particlês."],
-    "Gender": ["Gendèr", "Uî variationîst kap discoursê kak-tò' khuâⁿ uè, gendèr kap sexualitỳ."],
-    "Hokaglish": ["Hokaglish", "Manilà Lánnáng tshām Hó'k-kiên-uè, Tagalôg kap Englîsh e trilinguàl code-switchìng."],
-    "Cantonese": ["Keúng-tāng-uè", "Hiō'ng-káng Keúng-tāng-uè kap Englîsh e contact dynamîcs kap transfèr."],
-    "Hokkien": ["Hó'k-kiên-uè", "Southeast Asià heritâge Hó'k-kiên-uè varietỳ e contact evolutiòn."],
-    "Digital discourse": ["Digital Discoursê", "Sociàl medià, messagìng corpòra kap GenAI si-taì e onlinè communicatiòn."],
-    "Language change": ["Language Changê", "Apparênt-time kap real-tîme e grammaticalizatiòn kap phonetîc piên-huà."]
+    "Philippine English": ["Huī-dī-pīn Englîsh", "Huī-dī-pīn English e nativizatiòn, acceptabilitỳ kap te-khū variatiòn."],
+    "Translanguaging": ["Translanguagìng", "Ti classroòm, màll kap online communitỳ lai-tê tsū-iú tshām-io'ng bo-káng uè."],
+    "Applied linguistics": ["Applied Linguistîcs", "Iēng sociolinguistic theorỳ ti language educatiòn, equitỳ kap real-world communicatiòn."],
+    "Singapore English": ["Sīng-kā-phō Englîsh", "Singlish discourse particlês kap syntâx ti bo-káng ethnic kap gender groûps e sí-iò'ng."],
+    "Sociophonetics": ["Sociophonetîcs", "Acoustic kap perceptual gién-kiù — khâ-láng English (r) kap uptâlk ti urban communitỳ."],
+    "Code-switching": ["Code-switchìng", "Lánnáng communitỳ kó'ng-uè sí tshām sāⁿ-tsióng uè (pau-kuát Hokaglîsh)."],
+    "Linguistic landscape": ["Linguistic Landscapê", "Hiō'ng-kâng kap Southeast Asià public signagê kap visual multilingualìsm."],
+    "Discourse particles": ["Discourse Particlês", "Ā-tsiū English lai-tê piáu-tat stancê, solidaritỳ kap sīn-hùn e particlês."],
+    "Gender": ["Gendèr", "Uî variationist kap discourse kak-tò' khuâⁿ uè, gendèr kap sexualitỳ."],
+    "Hokaglish": ["Hokaglîsh", "Manilà Lánnáng tshām Hó'k-kiên-uè, Tagalôg kap Englîsh e translingual practicê."],
+    "Language change": ["Uè e Piên-huà", "Khuâⁿ gí-īm, gí-huât kap discourse feature tsiûⁿ-wâ tsàu se-taī piên-huà."],
+    "Pragmatics": ["Pragmatîcs", "Uè ti tshíng-kíng lai-tê e ì-sù, stance kap interactionàl structurè."]
   };
 
   function kwLabel(enName) {
@@ -332,14 +339,15 @@
       filtering: t => `已筛选主题：“${t}”`
     },
     lnu: {
-      leadCloud: "CLÎCK TSIT-GE TOPÎC PARÀ FILTÈR · UÂⁿ KHÎ 3D NETWÔRK KHUÂⁿ ABSTRACT COLLOCATIÒNS",
-      leadNet: "DRÂG PARÀ ROTÂTE 3D · CLÎCK JIM-HO KEYWÔRD PARÀ FILTÈR TÎ-TSÔ'K",
+      leadCloud: "CLÎCK TSI-GE TOPÎC PARA FILTÈR · UÂⁿ KHÎ 3D NETWÔRK KHUÂⁿ ABSTRACT COLLOCATIÒNS",
+      leadNet: "DRÂG PARA ROTATÊ 3D · CLÎCK JIM-HO KEYWÔRD PARA FILTÈR TÎ-TSÔ'K",
       cloud: "Word Cloûd", net: "3D Netwôrk", idx: "Indêx", clear: "Cleàr ×",
-      spinOn: "Auto-Spìn", spinOff: "Paûsed", reset3d: "Resêt 3D",
-      legend: "DRÂG PARÀ ROTÂTE 3D · KHÂH TSHŌ E SUÀⁿ = KHÂH MALAKÂS E ABSTRACT CO-OCCURRÊNCE",
-      kickerDefault: "ABSTRACT CO-OCCURRÊNCE MÂP // 79 TÎ-TSÔ'K & ABSTRÂCTS",
-      textDefault: "Hovèr ti jim-ho topîc parà khuâⁿ collocatêd keywôrds uî Gonzales e abstrâcts, o clîck parà filtèr e-bìn e publicatiôns.",
-      filtering: t => `TNG-TEH FILTÈR TOPÎC: “${t}”`
+      spinOn: "Auto-Spìn", spinOff: "Pausêd", reset3d: "Resêt 3D",
+      legend: "DRÂG PARA ROTATÊ 3D · KHÂ TSHŌ E SUÀⁿ = KHÂ MALAKÂS E ABSTRACT CO-OCCURRENCÊ",
+      kickerDefault: "ABSTRACT CO-OCCURRENCE MÂP // 79 TÎ-TSÔ'K & ABSTRÂCTS",
+      textDefault: "Hovèr o tap jim-ho topîc para khuâⁿ collocated keywôrds uî Gonzales e abstrâcts, o clîck para filtèr e-bìn e publicatiôns.",
+      filtering: t => `LÊ FILTÈR TOPÎC: “${t}”`
+    }”`
     }
   };
 
@@ -412,65 +420,79 @@
   // ============================================================================
   function packCloud() {
     const rect = stage.getBoundingClientRect();
-    const W = Math.max(320, Math.round(rect.width || 720));
-    const H = Math.max(250, Math.round(rect.height || 296));
+    const W = Math.max(280, Math.round(rect.width || 720));
+    const H = Math.max(230, Math.round(rect.height || 296));
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
-    const isNarrow = W < 500;
+    const isMobile = W < 480;
+    const isTablet = W >= 480 && W < 680;
     const sorted = words.slice().sort((a, b) => (b.value || 10) - (a.value || 10));
     const vals = sorted.map(d => Number(d.value || d.size || 10));
     const lo = Math.min(...vals, 1), hi = Math.max(...vals, lo + 1);
-    const minF = isNarrow ? 12.5 : 13.5;
-    const maxF = isNarrow ? 23 : 31;
+    const baseMinF = isMobile ? 9.6 : (isTablet ? 11.2 : 13.5);
+    const baseMaxF = isMobile ? 18.2 : (isTablet ? 23.5 : 31);
+    const padX = isMobile ? 4.5 : (isTablet ? 7 : 10);
+    const padY = isMobile ? 2.6 : (isTablet ? 4 : 5.5);
 
-    const cx0 = W * 0.5, cy0 = H * 0.51;
-    const boxes = [];
-    placed = [];
+    const cx0 = W * 0.5, cy0 = H * 0.50;
+    let bestPlaced = [];
 
-    sorted.forEach((item, idx) => {
-      const v = Number(item.value || item.size || 10);
-      const t = (Math.sqrt(v) - Math.sqrt(lo)) / Math.max(0.001, Math.sqrt(hi) - Math.sqrt(lo));
-      const fSize = minF + t * (maxF - minF);
-      const weight = t > 0.62 ? 800 : (t > 0.32 ? 700 : 600);
+    // Multi-pass auto-compression: shrink slightly until ALL 22 words fit cleanly with zero overlap!
+    for (let pass = 0; pass < 5; pass++) {
+      const scale = Math.pow(0.87, pass);
+      const minF = Math.max(8.2, baseMinF * scale);
+      const maxF = Math.max(13.5, baseMaxF * scale);
+      const boxes = [];
+      const attempt = [];
 
-      // Measure true horizontal width of active language label with conservative factor + crisp padding so boxes NEVER touch!
-      const disp = kwLabel(item.text);
-      measureCtx.font = `${weight} ${fSize}px "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif`;
-      const rawW = measureCtx.measureText(disp).width * 1.05;
-      const padX = 11, padY = 6;
-      const bw = rawW + padX * 2;
-      const bh = fSize * 1.18 + padY * 2;
+      sorted.forEach((item, idx) => {
+        const v = Number(item.value || item.size || 10);
+        const t = (Math.sqrt(v) - Math.sqrt(lo)) / Math.max(0.001, Math.sqrt(hi) - Math.sqrt(lo));
+        const fSize = minF + t * (maxF - minF);
+        const weight = t > 0.62 ? 800 : (t > 0.32 ? 700 : 600);
 
-      let px = cx0, py = cy0, ok = false;
-      const startAngle = (idx * 2.39996) % (Math.PI * 2);
-      for (let s = 0; s < 900; s++) {
-        const a = startAngle + s * 0.20;
-        const rad = s * 0.42;
-        const tx = cx0 + Math.cos(a) * rad * (W / H) * 0.90;
-        const ty = cy0 + Math.sin(a) * rad * 0.78;
-        const x1 = tx - bw / 2, x2 = tx + bw / 2, y1 = ty - bh / 2, y2 = ty + bh / 2;
-        if (x1 < 6 || x2 > W - 6 || y1 < 6 || y2 > H - 6) continue;
-        let hit = false;
-        for (let j = 0; j < boxes.length; j++) {
-          const b = boxes[j];
-          if (!(x2 + 2 < b.x1 || x1 - 2 > b.x2 || y2 + 2 < b.y1 || y1 - 2 > b.y2)) { hit = true; break; }
+        const disp = kwLabel(item.text);
+        measureCtx.font = `${weight} ${fSize}px "PingFang TC", "Noto Sans TC", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Helvetica, Arial, sans-serif`;
+        const rawW = measureCtx.measureText(disp).width * 1.03;
+        const bw = rawW + padX * 2;
+        const bh = fSize * 1.12 + padY * 2;
+
+        let px = cx0, py = cy0, ok = false;
+        const startAngle = (idx * 2.39996) % (Math.PI * 2);
+        const aspect = Math.max(0.95, (W / H) * 0.92);
+        for (let s = 0; s < 1600; s++) {
+          const a = startAngle + s * 0.17;
+          const rad = s * (isMobile ? 0.24 : 0.36);
+          const tx = cx0 + Math.cos(a) * rad * aspect;
+          const ty = cy0 + Math.sin(a) * rad * 0.82;
+          const x1 = tx - bw / 2, x2 = tx + bw / 2, y1 = ty - bh / 2, y2 = ty + bh / 2;
+          if (x1 < 3 || x2 > W - 3 || y1 < 3 || y2 > H - 3) continue;
+          let hit = false;
+          for (let j = 0; j < boxes.length; j++) {
+            const b = boxes[j];
+            if (!(x2 + 1 < b.x1 || x1 - 1 > b.x2 || y2 + 1 < b.y1 || y1 - 1 > b.y2)) { hit = true; break; }
+          }
+          if (!hit) {
+            px = tx; py = ty; ok = true;
+            boxes.push({ x1, x2, y1, y2 });
+            break;
+          }
         }
-        if (!hit) {
-          px = tx; py = ty; ok = true;
-          boxes.push({ x1, x2, y1, y2 });
-          break;
+        if (ok) {
+          const shade = Math.round(112 - t * 102);
+          attempt.push({
+            text: item.text, disp, value: v, fSize, weight,
+            x: px, y: py, bw, bh, rawW,
+            color: `rgb(${shade},${shade},${shade})`
+          });
         }
-      }
-      if (ok) {
-        const shade = Math.round(112 - t * 102); // #707070 -> #0a0a0a
-        placed.push({
-          text: item.text, disp, value: v, fSize, weight,
-          x: px, y: py, bw, bh, rawW,
-          color: `rgb(${shade},${shade},${shade})`
-        });
-      }
-    });
+      });
 
+      if (attempt.length >= bestPlaced.length) bestPlaced = attempt;
+      if (attempt.length === sorted.length) break;
+    }
+
+    placed = bestPlaced;
     renderCloudDOM();
     renderListDOM();
   }

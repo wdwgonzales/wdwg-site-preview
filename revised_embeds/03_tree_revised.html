@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Academic Tree — Wilkinson Daniel Wong Gonzales</title>
@@ -231,11 +230,25 @@
   #tracePath strong { font-weight: 800; }
   .foot-right { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10.5px; }
 
+  @media (max-width: 760px) {
+    .student-strip, .branch-strip {
+      flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding: 7px 6px; gap: 6px;
+    }
+    .student-strip::-webkit-scrollbar, .branch-strip::-webkit-scrollbar { display: none; }
+    .strip-lbl, .schip, .bchip { flex: 0 0 auto; white-space: nowrap; }
+    .schip, .bchip { font-size: 11.5px; padding: 5px 9px; }
+  }
   @media (max-width: 520px) {
-    #scholarSearch { width: 100%; }
-    .bar-left { width: 100%; justify-content: space-between; }
+    .bar { gap: 7px; padding: 8px 6px; }
+    #scholarSearch { width: 100%; font-size: 12px; padding: 6px 9px; }
+    .bar-left { width: 100%; justify-content: space-between; gap: 6px; }
+    .tbtn { font-size: 11.5px; padding: 6px 10px; }
     .bar-controls { display: none !important; }
-    #scholarBubble { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 68%; }
+    #scholarBubble { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 66%; padding: 13px 14px; }
+    .mob-tree { padding: 10px 8px 18px; }
+    .mob-card { padding: 10px 11px; }
+    .mob-name { font-size: 14.5px; }
   }
 </style>
 </head>
@@ -860,7 +873,7 @@
       en: ["00 · CENTER", "−01 · ADVISORS", "−02 · GRAND-ADVISORS", "+01 · CUHK SUPERVISEES"],
       "zh-Hant": ["00 · 本人核心", "−01 · 導師", "−02 · 師祖", "+01 · 中大指導學生"],
       "zh-Hans": ["00 · 本人核心", "−01 · 导师", "−02 · 师祖", "+01 · 港中大指导学生"],
-      lnu: ["00 · CENTÈR", "−01 · ADVISÒRS", "−02 · GRAND-ADVISÒRS", "+01 · CUHK HAK-SEŪNG"]
+      lnu: ["00 · CENTÈR", "−01 · ADVISÔRS", "−02 · GRAND-ADVISÔRS", "+01 · CUHK HAK-SEŪNG"]
     }[curL] || ["00 · CENTER", "−01 · ADVISORS", "−02 · GRAND-ADVISORS", "+01 · CUHK SUPERVISEES"];
     const genLevels = [
       { y: 0, label: genMap[0] },
@@ -1312,7 +1325,7 @@
         en: ["Organic Tree", "Lineage Index", "FIND SUPERVISEE LINEAGE:", "LINEAGE SPOTLIGHT:", "All", "Search scholar (Labov, Boas, Hiramoto...)"],
         "zh-Hant": ["學術譜系圖", "師承名錄", "查詢指導學生譜系：", "譜系聚焦：", "全部", "搜尋學者姓名（Labov, Boas, Hiramoto...）"],
         "zh-Hans": ["学术谱系图", "师承名录", "查询指导学生谱系：", "谱系聚焦：", "全部", "搜索学者姓名（Labov, Boas, Hiramoto...）"],
-        lnu: ["Organic Treè", "Lineage Indêx", "TSHÈ HAK-SEŪNG E LINEÂGE:", "LINEÂGE SPOTLÎGHT:", "Ló'ng-tsò'ng", "Tshè scholàr (Labov, Boas, Hiramoto...)"]
+        lnu: ["Organic Treè", "Lineage Indêx", "TSHÈ HAK-SEŪNG E LINEAGÊ:", "LINEAGE SPOTLÎGHT:", "Ló'ng-tsò'ng", "Tshè scholàr (Labov, Boas, Hiramoto...)"]
       }[d.lang];
       if (T) {
         const t1 = document.getElementById("tabTree"), t2 = document.getElementById("tabIndex");

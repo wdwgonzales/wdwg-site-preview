@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>RP — Recommendation Portal</title>
@@ -141,13 +140,17 @@
   }
 
   @media (max-width: 760px) {
-    .quota-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2 { grid-template-columns: 1fr; }
-    .spec-hero, .panel { padding: 20px 18px 22px; }
+    .quota-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-2 { grid-template-columns: 1fr; gap: 10px; }
+    .spec-hero, .panel { padding: 16px 14px 18px; }
   }
   @media (max-width: 480px) {
-    .cta-row { flex-direction: column; }
+    .spec-hero h1 { font-size: clamp(24px, 7.6vw, 32px); }
+    .lead { font-size: 13px; }
+    .cta-row { flex-direction: column; gap: 8px; }
     .btn-dark, .btn-soft { width: 100%; }
+    .q-tile { padding: 12px 10px; }
+    .q-num { font-size: 26px; }
   }
 </style>
 </head>
@@ -257,10 +260,10 @@
       other: "<strong>每个年度周期最多可申请 1 个目标机构</strong>，适用于所有其他申请人。所有申请均须经审核决定是否接纳，并视所提交支持材料的充实程度而定。"
     },
     lnu: {
-      phd: "<strong>Muí ní té tsuè 10 destinatiôns</strong> (uî thau-tsit-paí submît khí tsit-ní resêt). Drâfts bo count; withdrawn e credît bâck; declinêd be credît bâck.",
-      ma: "<strong>Muí ní té tsuè 4 destinatiôns</strong>, ho' bat kap Prof. Gonzales tsô gién-kiù e MA hak-seūng.",
-      ug: "<strong>Muí ní té tsuè 3 destinatiôns</strong>, ho' bat kap Prof. Gonzales tsô gién-kiù e undergraduatê hak-seūng.",
-      other: "<strong>Muí ní té tsuè 1 destinatiòn</strong>, ho' ló'ng-tsò'ng othèr applicânts."
+      phd: "<strong>Muí ní té tsuè 10 destinatiôns</strong> (uî thau-tsi-paí submît khí tsi-ní resêt). Drâfts bo coûnt; withdrawn ē credit bâck; declinêd buē credit bâck.",
+      ma: "<strong>Muí ní té tsuè 4 destinatiôns</strong>, ho' pât kap Prof. Gonzales tsô gién-kiù e MA hak-seūng.",
+      ug: "<strong>Muí ní té tsuè 3 destinatiôns</strong>, ho' pât kap Prof. Gonzales tsô gién-kiù e undergraduate hak-seūng.",
+      other: "<strong>Muí ní té tsuè 1 destinatiòn</strong>, ho' ló'ng-tsò'ng other applicânts."
     }
   };
   const STAGES_I18N = {
@@ -286,11 +289,11 @@
       "<strong>已接纳，推荐信已寄出：</strong>Gonzales 教授已完成并登记推荐信递交至相关院校、网申系统或雇主。"
     ],
     lnu: [
-      "<strong>Undèr revièw:</strong> Í-kīng siū-tióh lí e dossièr. Tshiáⁿ tán at leâst tshít-ge working dâys.",
-      "<strong>Need correctiòn / amendmênt:</strong> Khuâⁿ dashboârd feedbâck, updâte lí e answèrs a-sī uploâds, tapôs submît cleàn revisiòn.",
-      "<strong>Declinêd:</strong> Tsî-ge requêst be proceêd, kap e count ti lí e annuàl allowancê.",
-      "<strong>Successfùl, draftìng lettèr:</strong> Approvêd! Prof. Gonzales tng-teh siá confidentiàl recommendatiòn phuē.",
-      "<strong>Successfùl, lettèr sênt:</strong> Prof. Gonzales í-kīng kià recommendatiòn phuē ho' lí e tua-óh, portàl a-sī employèr."
+      "<strong>Under revièw:</strong> Î-kiēng siū-tióh dî e dossièr. Tshiáⁿ tán at leâst tshít-ge working dâys.",
+      "<strong>Need correctiòn / amendmênt:</strong> Khuâⁿ dashboard feedbâck, updatê dî e answêrs o uploâds, tapos submît clean revisiòn.",
+      "<strong>Declinêd:</strong> Tsî-ge requêst buē proceêd, kap ē coûnt ti dî e annual allowancê.",
+      "<strong>Successfùl, drafting lettèr:</strong> Approvêd! Prof. Gonzales lê siá confidential recommendation phuē.",
+      "<strong>Successfùl, letter sênt:</strong> Prof. Gonzales î-kiēng kià recommendation phuē ho' dî e tua-óh, portàl o employèr."
     ]
   };
   let activeQ = "phd", activeS = 0, rpLang = "en";
@@ -388,22 +391,22 @@
         lnu: {
           topL: "RP · 02 // RECOMMENDATION PHUĒ PORTÀL", topR: "TSHIÁⁿ TÁN ≥ 7 WORKING DÂYS",
           h1: ["Requêst, trâck", "& managê_"],
-          lead: "Tsit-ge portàl parà furthèr studỳ, academîc / non-academîc jôbs kap awârd recommendatiòn phuē. Ing Googlè a-sī email codê sign ìn to e-saî sâve drâfts kap trâck deliverỳ.",
+          lead: "Tsî-ge portàl para further studỳ, academic / non-academic jôbs kap award recommendation phuē. Iēng Googlè o email codê sign ìn to ē-tsuê savê drâfts kap trâck deliverỳ.",
           btns: ["Khuī RP / Sign ìn ↗", "Khuâⁿ Annual Allowancê ↓"],
           pts: ["Annual Letter Allowancê", "Request Lifecyclè", "Dossier Readinêss"],
-          metas: ["SUÁN LÍ E CATEGORỲ", "GŌ'-GE TRANSPARENT STAGÊS"],
+          metas: ["SUÁN DÎ E CATEGORỲ", "GŌ'-GE TRANSPARENT STAGÊS"],
           unit: "/ní",
-          qLbls: ["Prof. Gonzales e PhD a-sī MPhil hak-seūng", "Bat kap Prof. Gonzales tsô gién-kiù e MA hak-seūng", "Bat kap Prof. Gonzales tsô gién-kiù e undergraduatê", "Ló'ng-tsò'ng othèr applicânts"],
-          stages: ["01 · Undèr revièw", "02 · Need correctiòn / amendmênt", "03 · Declinêd", "04 · Successfùl, draftìng lettèr", "05 · Successfùl, lettèr sênt"],
-          stTags: ["In progrêss", "Lí e actiòn", "Clôsed", "Acceptêd", "Deliverêd"],
+          qLbls: ["Prof. Gonzales e PhD o MPhil hak-seūng", "Pât kap Prof. Gonzales tsô gién-kiù e MA hak-seūng", "Pât kap Prof. Gonzales tsô gién-kiù e undergraduatê", "Ló'ng-tsò'ng other applicânts"],
+          stages: ["01 · Under revièw", "02 · Need correctiòn / amendmênt", "03 · Declinêd", "04 · Successfùl, drafting lettèr", "05 · Successfùl, letter sênt"],
+          stTags: ["In progrêss", "Dî e actiòn", "Closêd", "Acceptêd", "Deliverêd"],
           checks: [
-            "<strong>CV (Requirêd)</strong> — kap lí kap Prof. Gonzales e relationshîp, clâss / gién-kiù kap concrete examplês.",
-            "<strong>Goâls & Progràm Fît</strong> — explaìn ui-shammíh lí applỳ kap tsiûⁿ-wâ fit lí e trajectorỳ.",
-            "<strong>Destinatiôns & Deadlinês</strong> — exâct tua-óh, departmênt, progràm, submissiòn methôd, deadlîne kap timezonè.",
-            "<strong>Research Proposàl / Evidencê</strong> — MPhil/PhD aî u proposàl; optionàl certificatês a-sī outpûts."
+            "<strong>CV (Requirêd)</strong> — kap dî kap Prof. Gonzales e relationshîp, clâss / gién-kiù kap concrete examplês.",
+            "<strong>Goâls & Program Fît</strong> — explaìn ui-shammîh dî applỳ kap tsiûⁿ-wâ fît dî e trajectorỳ.",
+            "<strong>Destinatiôns & Deadlinês</strong> — exact tua-óh, departmênt, progràm, submission methôd, deadlinè kap timezonè.",
+            "<strong>Research Proposàl / Evidencê</strong> — MPhil/PhD aî u proposàl; optional certificatês o outpûts."
           ],
-          priv: "<strong>Recôrd Verificatiòn & Privacỳ:</strong> System-generatêd PDFs u QR codê, record ID kap fingerprînt parà authenticitỳ chêck — bo expôse privâte contâcts, uploâds a-sī confidentiàl lettèrs.",
-          foot: 'RP · Recommendation Phuē Portàl · Wilkinson Daniel Wong Gonzales · Parà course-use ethîcs, khî <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.'
+          priv: "<strong>Record Verificatiòn & Privacỳ:</strong> System-generated PDFs u QR codê, record ID kap fingerprînt para authenticity chêck — bo exposê private contâcts, uploâds o confidential lettêrs.",
+          foot: 'RP · Recommendation Phuē Portàl · Wilkinson Daniel Wong Gonzales · Para course-use ethîcs, khî <a href="https://www.wdwgonzales.com/ethics" target="_blank" rel="noopener noreferrer">EAS ↗</a>.'
         }
       }[rpLang];
       if (R) {
