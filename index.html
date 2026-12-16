@@ -216,7 +216,7 @@
     }
     /* Generous editorial top whitespace on Desktop landing matching iPad & iPhone airiness */
     body.vp-desktop .site-frame.is-landing .stage {
-      padding-top: clamp(56px, 6.6vh, 74px);
+      padding-top: clamp(48px, 5.8vh, 68px);
     }
 
     .bottombar {
@@ -253,30 +253,30 @@
        ===================================================================== */
     .hero-desktop { display: flex; flex-direction: column; flex: 1; }
     .step-lockup {
-      display: flex; flex-direction: column; position: relative; z-index: 4; margin-bottom: 14px;
+      display: flex; flex-direction: column; position: relative; z-index: 4; margin-bottom: 12px;
     }
     .step-word {
-      font-size: clamp(48px, 5.5vw, 88px); font-weight: 700;
+      font-size: clamp(46px, min(5.5vw, 8.8vh), 88px); font-weight: 700;
       letter-spacing: var(--ls-display); line-height: 0.94; color: #0a0a0a;
     }
     .step-w2 { padding-left: clamp(74px, 8.8vw, 126px); }
     .step-aff {
       font-size: clamp(12.2px, 0.92vw, 13.2px); line-height: 1.44;
-      letter-spacing: var(--ls-body); color: #222; margin-bottom: 10px;
+      letter-spacing: var(--ls-body); color: #222; margin-bottom: 8px;
     }
     .step-aff strong { display: block; font-weight: 700; color: #0a0a0a; }
     /* Layout 07 Grid: Left 01-10 Numbered Hairline Index | Center-Right Affiliation + Bio over Portrait */
     .hero-lower {
       display: grid; grid-template-columns: clamp(232px, 20.5vw, 276px) clamp(268px, 24.5vw, 340px);
-      gap: clamp(28px, 3.2vw, 48px); align-items: end; flex: 1; margin-top: 10px;
+      gap: clamp(28px, 3.2vw, 48px); align-items: end; flex: 1; margin-top: 8px;
     }
     .hero-nav-col {
       display: flex; flex-direction: column; justify-content: flex-end;
-      gap: 18px; padding-bottom: 24px; align-self: stretch;
+      gap: 20px; padding-bottom: clamp(48px, 6.2vh, 72px); align-self: stretch;
     }
     .hero-bio-port-col {
       display: flex; flex-direction: column; justify-content: space-between;
-      gap: 16px; height: 100%; align-self: stretch;
+      gap: 12px; height: 100%; align-self: stretch;
     }
     .bio-text {
       font-size: clamp(12.6px, 0.94vw, 13.5px); line-height: var(--lh-body);
@@ -292,7 +292,7 @@
       display: flex; align-items: flex-end; justify-content: flex-start; flex: 1;
     }
     .portrait-slot img {
-      width: auto; max-width: 100%; height: clamp(242px, 35.5vh, 344px);
+      width: auto; max-width: 100%; height: clamp(200px, 31vh, 326px);
       object-fit: contain; object-position: bottom left; display: block;
     }
 
@@ -319,8 +319,8 @@
       align-items: end; flex: 1; margin-top: 4px;
     }
     .tab-nav-col {
-      display: flex; flex-direction: column; justify-content: space-between;
-      align-self: stretch; padding-top: 4px; padding-bottom: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+      align-self: stretch; padding-top: 4px; padding-bottom: clamp(44px, 4.8vh, 56px);
     }
     .tab-nav-col .idx-row { font-size: 16px; gap: 15px; padding: 7px 0; }
     .tab-nav-col .idx-row .n { font-size: 12.8px; width: 24px; }
@@ -336,9 +336,9 @@
        IPHONE / MOBILE FRONT PAGE (<= 640px — GENEROUS TOP AIR + ZERO BOTTOM GAP!)
        ===================================================================== */
     .hero-mobile {
-      display: none; flex-direction: column; flex: 1; gap: clamp(6px, 1.05dvh, 11px);
+      display: none; flex-direction: column; flex: 1; gap: clamp(6px, 1.0dvh, 10px);
       width: 100%; max-width: 100%;
-      padding-top: clamp(50px, 7.6dvh, 72px);
+      padding-top: clamp(46px, 7.2dvh, 68px);
       padding-bottom: 0;
     }
     .mob-name-block { margin-bottom: clamp(2px, 0.5vh, 6px); }
@@ -356,14 +356,14 @@
     }
     .mob-mid-split {
       display: grid; grid-template-columns: minmax(0, 1fr) clamp(144px, 41vw, 186px); gap: 8px;
-      align-items: end; flex: 1; margin-top: clamp(10px, 1.8dvh, 20px); width: 100%;
+      align-items: end; flex: 1; margin-top: clamp(8px, 1.6dvh, 18px); width: 100%;
     }
     .mob-nav-col {
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-      align-self: stretch; padding-top: 0; padding-bottom: max(16px, env(safe-area-inset-bottom)); min-width: 0;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      align-self: stretch; padding-top: 0; padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 24px)); min-width: 0;
     }
     .mob-nav-col .idx-row {
-      gap: 8px; padding: clamp(3.5px, 0.6dvh, 5.2px) 0; font-size: 13.4px; white-space: nowrap; line-height: 1.24;
+      gap: 8px; padding: clamp(3px, 0.52dvh, 4.8px) 0; font-size: 13.4px; white-space: nowrap; line-height: 1.24;
     }
     html[lang="fil"] .mob-nav-col .idx-row { font-size: 12.4px; gap: 6.5px; }
     .mob-nav-col .idx-row .n { font-size: 11px; width: 18px; }
