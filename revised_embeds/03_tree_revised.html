@@ -984,13 +984,15 @@
         }
       }
 
-      g.addEventListener("mouseenter", () => {
+      g.addEventListener("pointerenter", ev => {
+        if (ev.pointerType !== "mouse") return;
         if (!activeKey && !activeSupervisee && activeBranchFilter === "all") {
           const set = n.dir === "down" ? traceSuperviseeSet(n.key) : traceKeys(n.key);
           applyHighlight(set, n);
         }
       });
-      g.addEventListener("mouseleave", () => {
+      g.addEventListener("pointerleave", ev => {
+        if (ev.pointerType !== "mouse") return;
         if (!activeKey && !activeSupervisee && activeBranchFilter === "all") applyHighlight(null, null);
       });
       g.addEventListener("click", ev => {

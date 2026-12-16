@@ -55,10 +55,11 @@
   svg#cloudSvg { width: 100%; height: 100%; display: block; }
 
   @keyframes threadDraw { from { stroke-dashoffset: 360; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+  @keyframes threadFade { from { opacity: 0; } to { opacity: 1; } }
   .co-thread {
-    fill: none; stroke: rgba(10, 10, 10, 0.34);
-    stroke-dasharray: 360; pointer-events: none;
-    animation: threadDraw 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    fill: none; stroke: rgba(10, 10, 10, 0.42);
+    stroke-linecap: round; pointer-events: none;
+    animation: threadFade 0.22s ease-out both;
   }
   .wc-node {
     cursor: pointer;
@@ -303,8 +304,8 @@
   }
 
   // Real keyword frequencies & pairwise abstract co-occurrence weights from 79 works & reconstructed OpenAlex abstracts
-  const DEFAULT_WORDS = [{"text": "World Englishes", "value": 12}, {"text": "Sociolinguistics", "value": 25}, {"text": "Hong Kong English", "value": 16}, {"text": "Language contact", "value": 20}, {"text": "Lánnang-uè", "value": 15}, {"text": "Variation", "value": 31}, {"text": "Philippine languages", "value": 34}, {"text": "Multilingualism", "value": 21}, {"text": "Corpus", "value": 23}, {"text": "Identity", "value": 20}, {"text": "Philippine English", "value": 10}, {"text": "Applied linguistics", "value": 15}, {"text": "Translanguaging", "value": 2}, {"text": "Singapore English", "value": 10}, {"text": "Sociophonetics", "value": 7}, {"text": "Code-switching", "value": 7}, {"text": "Linguistic landscape", "value": 5}, {"text": "Discourse particles", "value": 4}, {"text": "Language change", "value": 8}, {"text": "Gender", "value": 6}, {"text": "Hokaglish", "value": 3}, {"text": "Cantonese", "value": 6}, {"text": "Hokkien", "value": 10}, {"text": "Digital discourse", "value": 21}];
-  const ABSTRACT_EDGES = [{"a": "Philippine languages", "b": "Variation", "w": 18}, {"a": "Sociolinguistics", "b": "Variation", "w": 16}, {"a": "Corpus", "b": "Variation", "w": 16}, {"a": "Language contact", "b": "Philippine languages", "w": 13}, {"a": "Multilingualism", "b": "Sociolinguistics", "w": 13}, {"a": "Lánnang-uè", "b": "Philippine languages", "w": 13}, {"a": "Philippine languages", "b": "Sociolinguistics", "w": 13}, {"a": "Corpus", "b": "Digital discourse", "w": 13}, {"a": "Identity", "b": "Sociolinguistics", "w": 12}, {"a": "Identity", "b": "Variation", "w": 12}, {"a": "Corpus", "b": "Philippine languages", "w": 12}, {"a": "Multilingualism", "b": "Variation", "w": 11}, {"a": "Hong Kong English", "b": "Sociolinguistics", "w": 10}, {"a": "Philippine English", "b": "Philippine languages", "w": 10}, {"a": "Corpus", "b": "Sociolinguistics", "w": 10}, {"a": "Digital discourse", "b": "Variation", "w": 10}, {"a": "Language contact", "b": "Variation", "w": 9}, {"a": "Digital discourse", "b": "Hong Kong English", "w": 9}, {"a": "Multilingualism", "b": "Philippine languages", "w": 9}, {"a": "Hong Kong English", "b": "Variation", "w": 8}, {"a": "Identity", "b": "Multilingualism", "w": 8}, {"a": "Digital discourse", "b": "Sociolinguistics", "w": 8}, {"a": "Digital discourse", "b": "Philippine languages", "w": 8}, {"a": "Corpus", "b": "Multilingualism", "w": 8}, {"a": "Hokkien", "b": "Language contact", "w": 7}, {"a": "Identity", "b": "Lánnang-uè", "w": 7}, {"a": "Hokkien", "b": "Lánnang-uè", "w": 7}, {"a": "Identity", "b": "Philippine languages", "w": 7}, {"a": "Hokkien", "b": "Philippine languages", "w": 7}, {"a": "Corpus", "b": "Singapore English", "w": 7}, {"a": "Lánnang-uè", "b": "Sociolinguistics", "w": 7}, {"a": "Lánnang-uè", "b": "Variation", "w": 7}, {"a": "Hokkien", "b": "Variation", "w": 7}, {"a": "Language contact", "b": "Multilingualism", "w": 7}, {"a": "Corpus", "b": "Philippine English", "w": 7}, {"a": "Hong Kong English", "b": "Identity", "w": 6}, {"a": "Sociophonetics", "b": "Variation", "w": 6}, {"a": "Gender", "b": "Variation", "w": 6}, {"a": "Philippine English", "b": "Variation", "w": 6}, {"a": "Hong Kong English", "b": "Multilingualism", "w": 6}, {"a": "Language contact", "b": "Lánnang-uè", "w": 6}, {"a": "Hokkien", "b": "Identity", "w": 6}, {"a": "Singapore English", "b": "Variation", "w": 6}, {"a": "Language change", "b": "Variation", "w": 6}, {"a": "Digital discourse", "b": "Multilingualism", "w": 6}, {"a": "Language contact", "b": "Sociolinguistics", "w": 6}, {"a": "Variation", "b": "World Englishes", "w": 6}, {"a": "Language contact", "b": "Philippine English", "w": 5}, {"a": "Hong Kong English", "b": "World Englishes", "w": 5}, {"a": "Identity", "b": "World Englishes", "w": 5}, {"a": "Applied linguistics", "b": "World Englishes", "w": 5}, {"a": "Applied linguistics", "b": "Hong Kong English", "w": 5}, {"a": "Identity", "b": "Language contact", "w": 5}, {"a": "Language change", "b": "Philippine languages", "w": 5}, {"a": "Corpus", "b": "Identity", "w": 5}, {"a": "Digital discourse", "b": "Language change", "w": 5}, {"a": "Code-switching", "b": "Multilingualism", "w": 5}, {"a": "Cantonese", "b": "Sociolinguistics", "w": 5}, {"a": "Corpus", "b": "Hong Kong English", "w": 5}, {"a": "Corpus", "b": "Language contact", "w": 5}, {"a": "Corpus", "b": "Lánnang-uè", "w": 5}, {"a": "Lánnang-uè", "b": "Multilingualism", "w": 5}, {"a": "Language contact", "b": "World Englishes", "w": 5}, {"a": "Philippine languages", "b": "World Englishes", "w": 5}, {"a": "Gender", "b": "Sociolinguistics", "w": 4}, {"a": "Identity", "b": "Sociophonetics", "w": 4}, {"a": "Identity", "b": "Singapore English", "w": 4}, {"a": "Linguistic landscape", "b": "Sociolinguistics", "w": 4}, {"a": "Hong Kong English", "b": "Philippine languages", "w": 4}, {"a": "Digital discourse", "b": "Singapore English", "w": 4}, {"a": "Code-switching", "b": "Sociolinguistics", "w": 4}, {"a": "Cantonese", "b": "Hong Kong English", "w": 4}, {"a": "Hokkien", "b": "Sociolinguistics", "w": 4}, {"a": "Code-switching", "b": "Language contact", "w": 4}, {"a": "Corpus", "b": "Hokkien", "w": 4}, {"a": "Applied linguistics", "b": "Philippine languages", "w": 4}, {"a": "Corpus", "b": "Language change", "w": 4}, {"a": "Digital discourse", "b": "Philippine English", "w": 4}, {"a": "Corpus", "b": "World Englishes", "w": 4}, {"a": "Cantonese", "b": "Identity", "w": 4}, {"a": "Digital discourse", "b": "Language contact", "w": 4}, {"a": "Applied linguistics", "b": "Digital discourse", "w": 4}, {"a": "Sociolinguistics", "b": "Sociophonetics", "w": 3}, {"a": "Hong Kong English", "b": "Sociophonetics", "w": 3}, {"a": "Gender", "b": "Hong Kong English", "w": 3}, {"a": "Gender", "b": "Identity", "w": 3}, {"a": "Applied linguistics", "b": "Sociolinguistics", "w": 3}, {"a": "Applied linguistics", "b": "Identity", "w": 3}, {"a": "Corpus", "b": "Gender", "w": 3}, {"a": "Discourse particles", "b": "Singapore English", "w": 3}, {"a": "Gender", "b": "Singapore English", "w": 3}, {"a": "Language change", "b": "Sociolinguistics", "w": 3}, {"a": "Hong Kong English", "b": "Linguistic landscape", "w": 3}, {"a": "Linguistic landscape", "b": "Variation", "w": 3}, {"a": "Linguistic landscape", "b": "Philippine languages", "w": 3}, {"a": "Cantonese", "b": "Multilingualism", "w": 3}];
+  const DEFAULT_WORDS = [{"text": "World Englishes", "value": 15}, {"text": "Sociolinguistics", "value": 25}, {"text": "Hong Kong English", "value": 16}, {"text": "Language contact", "value": 20}, {"text": "Lánnang-uè", "value": 15}, {"text": "Variation", "value": 31}, {"text": "Philippine languages", "value": 34}, {"text": "Multilingualism", "value": 21}, {"text": "Corpus", "value": 23}, {"text": "Identity", "value": 20}, {"text": "Philippine English", "value": 10}, {"text": "Applied linguistics", "value": 15}, {"text": "Translanguaging", "value": 23}, {"text": "Singapore English", "value": 11}, {"text": "Sociophonetics", "value": 7}, {"text": "Code-switching", "value": 7}, {"text": "Linguistic landscape", "value": 5}, {"text": "Discourse particles", "value": 22}, {"text": "Language change", "value": 24}, {"text": "Gender", "value": 6}, {"text": "Hokaglish", "value": 15}, {"text": "Cantonese", "value": 6}, {"text": "Hokkien", "value": 10}, {"text": "Digital discourse", "value": 21}];
+  const ABSTRACT_EDGES = [{"a": "Philippine languages", "b": "Variation", "w": 18}, {"a": "Sociolinguistics", "b": "Variation", "w": 16}, {"a": "Corpus", "b": "Variation", "w": 16}, {"a": "Language contact", "b": "Philippine languages", "w": 13}, {"a": "Multilingualism", "b": "Sociolinguistics", "w": 13}, {"a": "Lánnang-uè", "b": "Philippine languages", "w": 13}, {"a": "Philippine languages", "b": "Sociolinguistics", "w": 13}, {"a": "Corpus", "b": "Digital discourse", "w": 13}, {"a": "Identity", "b": "Sociolinguistics", "w": 12}, {"a": "Identity", "b": "Variation", "w": 12}, {"a": "Corpus", "b": "Philippine languages", "w": 12}, {"a": "Hokaglish", "b": "Translanguaging", "w": 12}, {"a": "Lánnang-uè", "b": "Translanguaging", "w": 12}, {"a": "Hokaglish", "b": "Lánnang-uè", "w": 12}, {"a": "Multilingualism", "b": "Variation", "w": 11}, {"a": "Hong Kong English", "b": "Sociolinguistics", "w": 10}, {"a": "Philippine English", "b": "Philippine languages", "w": 10}, {"a": "Corpus", "b": "Sociolinguistics", "w": 10}, {"a": "Digital discourse", "b": "Variation", "w": 10}, {"a": "Multilingualism", "b": "Translanguaging", "w": 10}, {"a": "Discourse particles", "b": "World Englishes", "w": 10}, {"a": "Discourse particles", "b": "Variation", "w": 10}, {"a": "Language contact", "b": "Variation", "w": 9}, {"a": "Digital discourse", "b": "Hong Kong English", "w": 9}, {"a": "Multilingualism", "b": "Philippine languages", "w": 9}, {"a": "Philippine languages", "b": "Translanguaging", "w": 9}, {"a": "Discourse particles", "b": "Sociolinguistics", "w": 9}, {"a": "Hong Kong English", "b": "Variation", "w": 8}, {"a": "Identity", "b": "Multilingualism", "w": 8}, {"a": "Digital discourse", "b": "Sociolinguistics", "w": 8}, {"a": "Digital discourse", "b": "Philippine languages", "w": 8}, {"a": "Corpus", "b": "Multilingualism", "w": 8}, {"a": "Discourse particles", "b": "Language change", "w": 8}, {"a": "Hokkien", "b": "Language contact", "w": 7}, {"a": "Identity", "b": "Lánnang-uè", "w": 7}, {"a": "Hokkien", "b": "Lánnang-uè", "w": 7}, {"a": "Identity", "b": "Philippine languages", "w": 7}, {"a": "Hokkien", "b": "Philippine languages", "w": 7}, {"a": "Corpus", "b": "Singapore English", "w": 7}, {"a": "Lánnang-uè", "b": "Sociolinguistics", "w": 7}, {"a": "Lánnang-uè", "b": "Variation", "w": 7}, {"a": "Hokkien", "b": "Variation", "w": 7}, {"a": "Language contact", "b": "Multilingualism", "w": 7}, {"a": "Corpus", "b": "Philippine English", "w": 7}, {"a": "Hokaglish", "b": "Philippine languages", "w": 7}, {"a": "Hong Kong English", "b": "Identity", "w": 6}, {"a": "Sociophonetics", "b": "Variation", "w": 6}, {"a": "Gender", "b": "Variation", "w": 6}, {"a": "Philippine English", "b": "Variation", "w": 6}, {"a": "Hong Kong English", "b": "Multilingualism", "w": 6}, {"a": "Language contact", "b": "Lánnang-uè", "w": 6}, {"a": "Hokkien", "b": "Identity", "w": 6}, {"a": "Singapore English", "b": "Variation", "w": 6}, {"a": "Language change", "b": "Variation", "w": 6}, {"a": "Digital discourse", "b": "Multilingualism", "w": 6}, {"a": "Language contact", "b": "Sociolinguistics", "w": 6}, {"a": "Variation", "b": "World Englishes", "w": 6}, {"a": "Hokaglish", "b": "Sociolinguistics", "w": 6}, {"a": "Language contact", "b": "Philippine English", "w": 5}, {"a": "Hong Kong English", "b": "World Englishes", "w": 5}, {"a": "Identity", "b": "World Englishes", "w": 5}, {"a": "Applied linguistics", "b": "World Englishes", "w": 5}, {"a": "Applied linguistics", "b": "Hong Kong English", "w": 5}, {"a": "Identity", "b": "Language contact", "w": 5}, {"a": "Language change", "b": "Philippine languages", "w": 5}, {"a": "Corpus", "b": "Identity", "w": 5}, {"a": "Digital discourse", "b": "Language change", "w": 5}, {"a": "Code-switching", "b": "Multilingualism", "w": 5}, {"a": "Cantonese", "b": "Sociolinguistics", "w": 5}, {"a": "Corpus", "b": "Hong Kong English", "w": 5}, {"a": "Corpus", "b": "Language contact", "w": 5}, {"a": "Corpus", "b": "Lánnang-uè", "w": 5}, {"a": "Lánnang-uè", "b": "Multilingualism", "w": 5}, {"a": "Language contact", "b": "World Englishes", "w": 5}, {"a": "Philippine languages", "b": "World Englishes", "w": 5}, {"a": "Hokaglish", "b": "Language change", "w": 5}, {"a": "Gender", "b": "Sociolinguistics", "w": 4}, {"a": "Identity", "b": "Sociophonetics", "w": 4}, {"a": "Identity", "b": "Singapore English", "w": 4}, {"a": "Linguistic landscape", "b": "Sociolinguistics", "w": 4}, {"a": "Hong Kong English", "b": "Philippine languages", "w": 4}, {"a": "Digital discourse", "b": "Singapore English", "w": 4}, {"a": "Code-switching", "b": "Sociolinguistics", "w": 4}, {"a": "Cantonese", "b": "Hong Kong English", "w": 4}, {"a": "Hokkien", "b": "Sociolinguistics", "w": 4}, {"a": "Code-switching", "b": "Language contact", "w": 4}, {"a": "Corpus", "b": "Hokkien", "w": 4}, {"a": "Applied linguistics", "b": "Philippine languages", "w": 4}, {"a": "Corpus", "b": "Language change", "w": 4}, {"a": "Digital discourse", "b": "Philippine English", "w": 4}, {"a": "Corpus", "b": "World Englishes", "w": 4}, {"a": "Cantonese", "b": "Identity", "w": 4}, {"a": "Digital discourse", "b": "Language contact", "w": 4}, {"a": "Applied linguistics", "b": "Digital discourse", "w": 4}, {"a": "Sociolinguistics", "b": "Sociophonetics", "w": 3}, {"a": "Hong Kong English", "b": "Sociophonetics", "w": 3}, {"a": "Gender", "b": "Hong Kong English", "w": 3}, {"a": "Gender", "b": "Identity", "w": 3}, {"a": "Applied linguistics", "b": "Sociolinguistics", "w": 3}, {"a": "Applied linguistics", "b": "Identity", "w": 3}, {"a": "Corpus", "b": "Gender", "w": 3}, {"a": "Discourse particles", "b": "Singapore English", "w": 3}, {"a": "Gender", "b": "Singapore English", "w": 3}, {"a": "Language change", "b": "Sociolinguistics", "w": 3}, {"a": "Hong Kong English", "b": "Linguistic landscape", "w": 3}, {"a": "Linguistic landscape", "b": "Variation", "w": 3}, {"a": "Linguistic landscape", "b": "Philippine languages", "w": 3}, {"a": "Cantonese", "b": "Multilingualism", "w": 3}, {"a": "Code-switching", "b": "Translanguaging", "w": 3}, {"a": "Code-switching", "b": "Digital discourse", "w": 2}, {"a": "Code-switching", "b": "Hong Kong English", "w": 2}, {"a": "Code-switching", "b": "Corpus", "w": 2}];
   const MAX_EDGE_W = Math.max(...ABSTRACT_EDGES.map(e => e.w), 1);
 
   const I18N = {
@@ -314,8 +315,8 @@
       cloud: "Word Cloud", net: "3D Network", idx: "Index", clear: "Clear Filter ×",
       spinOn: "Auto-Spin", spinOff: "Paused", reset3d: "Reset 3D",
       legend: "DRAG TO ROTATE 3D · HEAVIER LINES = STRONGER ABSTRACT CO-OCCURRENCE · CLICK NODE TO FILTER",
-      kickerDefault: "ABSTRACT CO-OCCURRENCE MAP // 79 WORKS & ABSTRACTS",
-      textDefault: "Hover over any research theme to trace collocated keywords from Dr. Gonzales's abstracts, or click any word to filter publications below.",
+      kickerDefault: "RESEARCH THEMES // INTERCONNECTED TOPICS",
+      textDefault: "Select any theme to trace related topics and filter publications below.",
       filtering: t => `FILTERING PUBLICATIONS BY “${t.toUpperCase()}”`
     },
     "zh-Hant": {
@@ -344,8 +345,8 @@
       cloud: "Word Cloûd", net: "3D Netwôrk", idx: "Indêx", clear: "Cleàr ×",
       spinOn: "Auto-Spìn", spinOff: "Pausêd", reset3d: "Resêt 3D",
       legend: "DRÂG PARA ROTATÊ 3D · KHÂ TSHŌ E SUÀⁿ = KHÂ MALAKÂS E ABSTRACT CO-OCCURRENCÊ",
-      kickerDefault: "ABSTRACT CO-OCCURRENCE MÂP // 79 TÎ-TSÔ'K & ABSTRÂCTS",
-      textDefault: "Hovèr o tap jim-ho topîc para khuâⁿ collocated keywôrds uî Gonzales e abstrâcts, o clîck para filtèr e-bìn e publicatiôns.",
+      kickerDefault: "GIÉN-KIÙ TOPÎCS // CONNECTED THEMÊS",
+      textDefault: "Clîck jim-ho topîc para khuâⁿ connected themês kap filtèr e-bìn e publicatiôns.",
       filtering: t => `LÊ FILTÈR TOPÎC: “${t}”`
     }
   };
@@ -528,12 +529,14 @@
       g.appendChild(bg);
       g.appendChild(txt);
 
-      g.addEventListener("pointerenter", () => {
+      g.addEventListener("pointerenter", ev => {
+        if (ev.pointerType !== "mouse") return;
         if (hoveredText === p.text) return;
         hoveredText = p.text;
         updateVisualState(p.text);
       });
-      g.addEventListener("pointerleave", () => {
+      g.addEventListener("pointerleave", ev => {
+        if (ev.pointerType !== "mouse") return;
         if (hoveredText === p.text) {
           hoveredText = null;
           updateVisualState(null);
@@ -541,6 +544,7 @@
       });
       g.addEventListener("click", ev => {
         ev.stopPropagation();
+        hoveredText = null;
         selectTopic(selectedText === p.text ? null : p.text);
       });
       p.el = g;
@@ -582,8 +586,8 @@
         if (other !== focusNode && w) {
           const mx = (focusNode.x + other.x) * 0.5;
           const my = (focusNode.y + other.y) * 0.5 - 18;
-          const sw = (0.85 + (w / MAX_EDGE_W) * 2.8).toFixed(2);
-          const op = (0.24 + (w / MAX_EDGE_W) * 0.58).toFixed(2);
+          const sw = (1.15 + (w / MAX_EDGE_W) * 2.6).toFixed(2);
+          const op = (0.32 + (w / MAX_EDGE_W) * 0.50).toFixed(2);
           threadLayer.appendChild(svgEl("path", {
             d: `M ${focusNode.x.toFixed(1)} ${focusNode.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${other.x.toFixed(1)} ${other.y.toFixed(1)}`,
             class: "co-thread",
@@ -710,7 +714,7 @@
         const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
         if (kw3d.dragging) {
           const dx = ev.clientX - kw3d.lastX, dy = ev.clientY - kw3d.lastY;
-          if (Math.hypot(ev.clientX - kw3d.downX, ev.clientY - kw3d.downY) > 5) kw3d.didDrag = true;
+          if (Math.hypot(ev.clientX - kw3d.downX, ev.clientY - kw3d.downY) > (ev.pointerType === "touch" ? 13 : 5)) kw3d.didDrag = true;
           kw3d.rotY += dx * 0.0075;
           kw3d.rotX = Math.max(-1.35, Math.min(1.35, kw3d.rotX + dy * 0.0075));
           kw3d.velY = dx * 0.0032;
@@ -757,7 +761,7 @@
     for (let i = kw3d.projected.length - 1; i >= 0; i--) {
       const p = kw3d.projected[i];
       if (mx >= p.bx1 && mx <= p.bx2 && my >= p.by1 && my <= p.by2) return p;
-      if (Math.hypot(mx - p.sx, my - p.sy) <= p.sr + 8) return p;
+      if (Math.hypot(mx - p.sx, my - p.sy) <= p.sr + 15) return p;
     }
     return null;
   }
@@ -1005,6 +1009,7 @@
 
   window.addEventListener("message", ev => {
     const d = ev.data || {};
+    if (d.type === "clearSelection") { hoveredText = null; selectedText = null; updateVisualState(null); refreshChromeText(); return; }
     if (d.type === "setLang" && d.lang) {
       currentLang = (d.lang === "zh-Hant" || d.lang === "zh-Hans" || d.lang === "lnu") ? d.lang : "en";
       document.documentElement.lang = currentLang === "lnu" ? "nan-Latn" : currentLang;

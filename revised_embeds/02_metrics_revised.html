@@ -219,8 +219,8 @@
       <button class="m-tab" data-t="network" onclick="setTab('network')"><span class="n">03</span>Collaborations</button>
       <button class="m-tab" data-t="impact" onclick="setTab('impact')"><span class="n">04</span>Venues &amp; Impact</button>
     </div>
-    <button class="live-pill" id="liveBadge" type="button" onclick="syncLiveOnline(true)" title="Refresh live data from OpenAlex & ORCID">
-      <span id="liveLabel">LIVE // GOOGLE SCHOLAR &amp; OPENALEX</span>
+    <button class="live-pill" id="liveBadge" type="button" onclick="syncLiveOnline(true)" title="Refresh metrics">
+      <span id="liveLabel">LIVE METRICS</span>
     </button>
   </nav>
 
@@ -244,7 +244,7 @@
         <div class="idx-sub">34 Q1 top-quartile articles</div>
       </a>
       <a class="idx-box" href="https://orcid.org/0000-0001-6073-256X" target="_blank" rel="noopener">
-        <div class="idx-src">OpenAlex / ORCID ↗</div>
+        <div class="idx-src">ORCID Profile ↗</div>
         <div class="idx-stat" id="srcOaStat">73 works · 828 cites</div>
         <div class="idx-sub">Live map &amp; 3D co-author graph</div>
       </a>
@@ -340,7 +340,7 @@
   </section>
 
   <footer style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-top:10px;border-top:1px solid var(--hair);font-family:var(--mono);font-size:10px;letter-spacing:0.06em;color:var(--mid);">
-    <span id="metFooterSrc">INDEXED SOURCES · GOOGLE SCHOLAR &amp; OPENALEX / ORCID</span>
+    <span id="metFooterSrc">RESEARCH PROFILES</span>
     <span style="display:inline-flex;flex-wrap:wrap;gap:14px;">
       <a href="https://scholar.google.com/citations?user=VZFHIkAAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
       <a href="https://orcid.org/0000-0001-6073-256X" target="_blank" rel="noopener">ORCID ↗</a>
@@ -545,7 +545,7 @@
       hints: ["Hover or tap any year to inspect exact Google Scholar figures.", "Hover or tap any destination on the map to inspect partner institutions and joint output.", "Drag to rotate in 3D · Click any scholar bubble or name below to highlight their immediate network."],
       spinOn: "Auto-Spin", spinOff: "Paused", reset3d: "Reset 3D",
       legend3d: "DRAG TO ROTATE 3D · HEAVIER LINES = MORE JOINT WORKS · CLICK ANY SCHOLAR TO INSPECT",
-      footerSrc: "INDEXED SOURCES · GOOGLE SCHOLAR & OPENALEX / ORCID",
+      footerSrc: "RESEARCH PROFILES",
       mapMeta: n => `${n} COUNTRIES & REGIONS · RADIATING FROM CUHK HONG KONG`,
       openSci: ["Q1 Top-Quartile Journal Articles", "SSCI / AHCI Core Web of Science", "Web of Science & Scopus Indexed", "Open Access Publications", "International Country Reach"]
     },
@@ -561,7 +561,7 @@
       hints: ["懸停或點擊任一年份即可檢視精確 Google Scholar 引用數據。", "懸停或點擊地圖上任一國家／地區以檢視合作機構與合著成果。", "拖曳旋轉 3D 網絡 · 點擊任一學者氣泡或下方姓名以高亮其直接合著網絡。"],
       spinOn: "自動旋轉", spinOff: "已暫停", reset3d: "重設視角",
       legend3d: "拖曳 3D 旋轉 · 線條越粗代表合著越多 · 點擊任一學者氣泡檢視其合作網絡",
-      footerSrc: "數據來源 · GOOGLE SCHOLAR 與 OPENALEX / ORCID",
+      footerSrc: "學術檔案連結",
       mapMeta: n => `${n} 個國家及地區 · 以香港中文大學為核心輻射全球`,
       openSci: ["Q1 頂級期刊論文", "SSCI / AHCI 核心合集收錄", "Web of Science 與 Scopus 收錄", "開放取用（Open Access）比例", "國際研究合作地區"]
     },
@@ -577,7 +577,7 @@
       hints: ["悬停或点击任一年份即可查看精确 Google Scholar 引用数据。", "悬停或点击地图上任一国家／地区以查看合作机构与合著成果。", "拖拽旋转 3D 网络 · 点击任一学者气泡或下方姓名以高亮其直接合著网络。"],
       spinOn: "自动旋转", spinOff: "已暂停", reset3d: "重设视角",
       legend3d: "拖拽 3D 旋转 · 线条越粗代表合著越多 · 点击任一学者气泡查看其合作网络",
-      footerSrc: "数据来源 · GOOGLE SCHOLAR 与 OPENALEX / ORCID",
+      footerSrc: "学术档案链接",
       mapMeta: n => `${n} 个国家及地区 · 以香港中文大学为核心辐射全球`,
       openSci: ["Q1 顶级期刊论文", "SSCI / AHCI 核心合集收录", "Web of Science 与 Scopus 收录", "开放获取（Open Access）比例", "国际研究合作地区"]
     },
@@ -593,7 +593,7 @@
       hints: ["Hovèr o tap jim-ho tsi ní to ē-tsuê khuâⁿ exact Google Scholar figurês.", "Hovèr o tap jim-ho kó'k-kā ti te-tó' lai khuâⁿ partner tua-óh kap joint outpût.", "Drâg lai rotatê 3D · Clîck jim-ho scholar bubblè lai khuâⁿ īn e hap-tsok netwôrk."],
       spinOn: "Auto-Spìn", spinOff: "Pausêd", reset3d: "Resêt 3D",
       legend3d: "DRÂG LAI ROTATÊ 3D · KHÂ TSHŌ E SUÀⁿ = KHÂ TSUÈ JOINT WÔRKS · CLÎCK SCHOLÀR LAI KHUÂⁿ",
-      footerSrc: "INDEXED SOURCÊS · GOOGLE SCHOLAR KAP OPENALEX / ORCID",
+      footerSrc: "RESEARCH PROFILÊS",
       mapMeta: n => `${n} KÓ'K-KĀ KAP REGIÔNS · UÎ CUHK HIŌ'NG-KÂNG`,
       openSci: ["Q1 Top-Quartile Journal Articlês", "SSCI / AHCI Core Web of Sciencê", "Web of Sciencê kap Scopûs", "Open Access Publicatiôns", "International Country Reâch"]
     }
@@ -749,7 +749,7 @@
     }
     box.querySelectorAll(".pt-g").forEach(g => {
       const show = () => { readout.innerHTML = `<strong>${g.dataset.yr}</strong> — <strong>${g.dataset.val}</strong>`; };
-      g.addEventListener("mouseenter", show);
+      g.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") show(); });
       g.addEventListener("click", show);
     });
   }
@@ -805,7 +805,7 @@
       pills.querySelectorAll(".c-pill").forEach(b => b.classList.toggle("act", b.dataset.code === code));
     }
     box.querySelectorAll(".map-node").forEach(n => {
-      n.addEventListener("mouseenter", () => focusCountry(n.dataset.code));
+      n.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") focusCountry(n.dataset.code); });
       n.addEventListener("click", () => { focusCountry(n.dataset.code); renderWorldMap(); });
     });
     pills.innerHTML = DATA.countries.map(c =>
@@ -962,7 +962,7 @@
         const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
         if (net3d.dragging) {
           const dx = ev.clientX - net3d.lastX, dy = ev.clientY - net3d.lastY;
-          if (Math.hypot(ev.clientX - net3d.downX, ev.clientY - net3d.downY) > 5) net3d.didDrag = true;
+          if (Math.hypot(ev.clientX - net3d.downX, ev.clientY - net3d.downY) > (ev.pointerType === "touch" ? 13 : 5)) net3d.didDrag = true;
           net3d.rotY += dx * 0.0075;
           net3d.rotX = Math.max(-1.35, Math.min(1.35, net3d.rotX + dy * 0.0075));
           net3d.velY = dx * 0.0032;
@@ -998,7 +998,7 @@
   function hitTestNet3d(mx, my) {
     for (let i = net3d.projected.length - 1; i >= 0; i--) {
       const p = net3d.projected[i];
-      if (Math.hypot(mx - p.sx, my - p.sy) <= p.sr + 8) return p;
+      if (Math.hypot(mx - p.sx, my - p.sy) <= p.sr + 15) return p;
       if (p.bx1 !== undefined && mx >= p.bx1 && mx <= p.bx2 && my >= p.by1 && my <= p.by2) return p;
     }
     return null;
@@ -1487,7 +1487,7 @@
       lbl.textContent = `SYNCED LIVE · ${nowStr.toUpperCase()}`;
       renderAll();
     } catch (_) {
-      lbl.textContent = "GOOGLE SCHOLAR + OPENALEX";
+      lbl.textContent = "LIVE METRICS";
     }
   };
 
@@ -1514,7 +1514,7 @@
         DATA.yearly.sort((a, b) => a.year - b.year);
       }
       const lbl = document.getElementById("liveLabel");
-      if (lbl && hasScholarBridge) lbl.textContent = "GOOGLE SCHOLAR + OPENALEX LIVE";
+      if (lbl && hasScholarBridge) lbl.textContent = "LIVE METRICS";
       renderAll();
     }
   });
