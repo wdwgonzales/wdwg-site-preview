@@ -122,7 +122,8 @@
       will-change: transform, opacity;
     }
     .sr-item.in-view { opacity: 1; transform: translateY(0); }
-    .pub-row:active, .idx-row:active { background: rgba(10,10,10,0.055); transform: translateX(4px); }
+    .pub-row:active { background: rgba(10,10,10,0.055); }
+    .idx-row:active { background: rgba(10,10,10,0.055); transform: translateX(3px); }
     .grant-card:active, .course-card:active, .ps-card:active, .appt-card:active { transform: scale(0.988); border-color: rgba(10,10,10,0.22); }
     .faq-q:active { background: rgba(10,10,10,0.04); }
     .f-pill:active, .sub-tab:active { transform: scale(0.96); }
@@ -467,18 +468,22 @@
     .fpill.act { background: #0a0a0a; color: #fff; font-weight: 600; }
 
     .pub-row {
-      position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+      position: relative; display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 8px 14px;
+      width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
       border-bottom: 1px solid rgba(10,10,10,0.08);
-      padding: 15px 16px; font-size: 13px; cursor: pointer; background: rgba(255,255,255,0.78);
+      padding: 15px 16px; font-size: 13px; cursor: pointer; background: rgba(255,255,255,0.82);
+      overflow-wrap: anywhere; word-break: break-word;
       transition: background 0.24s ease, padding-left 0.26s cubic-bezier(0.16,1,0.3,1);
     }
-    .pub-row:hover {
-      background: linear-gradient(90deg, rgba(10,10,10,0.045) 0%, rgba(255,255,255,0.98) 38%);
-      padding-left: 22px;
+    @media (hover: hover) {
+      .pub-row:hover {
+        background: linear-gradient(90deg, rgba(10,10,10,0.045) 0%, rgba(255,255,255,0.98) 38%);
+        padding-left: 22px;
+      }
     }
     .row-year { font-family: var(--mono); font-size: 11px; color: #555; width: 48px; flex-shrink: 0; transition: color 0.18s ease; }
     .pub-row:hover .row-year { color: #0a0a0a; font-weight: 700; }
-    .row-title { font-weight: 600; color: #0a0a0a; flex: 1; min-width: 200px; line-height: 1.38; }
+    .row-title { font-weight: 600; color: #0a0a0a; flex: 1; min-width: 0; line-height: 1.38; overflow-wrap: anywhere; word-break: break-word; }
     .row-meta { font-size: 11.5px; color: #666; }
     .chip-sm {
       font-size: 10.5px; border: none; padding: 6px 12px; border-radius: 2px;
@@ -676,7 +681,7 @@
        ===================================================================== */
     /* iPad / Tablet (641px – 1024px) — Native edge-to-edge on real iPad + generous top whitespace */
     @media (max-width: 1024px) and (min-width: 641px) {
-      html, body { background: #f8f8f8; }
+      html, body { background: #f8f8f8; width: 100%; max-width: 100%; overflow-x: clip; }
       #viewport-shell,
       body.vp-tablet #viewport-shell,
       body.vp-mobile #viewport-shell { max-width: 100% !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; }
@@ -686,7 +691,7 @@
       .site-frame:not(.is-landing) .stage { padding-top: 32px; }
       .hero-desktop { display: none; }
       .hero-tablet { display: flex; }
-      .subcol, .subcol.wide-embed { width: 84%; background: rgba(248,248,248,0.88); backdrop-filter: blur(10px); padding: 20px 24px 36px; }
+      .subcol, .subcol.wide-embed { width: 86%; max-width: 100%; min-width: 0; box-sizing: border-box; background: rgba(248,248,248,0.88); backdrop-filter: blur(10px); padding: 20px 22px 36px; overflow-x: clip; }
       .course-grid, .grant-kpis { grid-template-columns: repeat(2, 1fr); }
       .two-col-grid, .ps-steps, .grant-grid { grid-template-columns: 1fr; }
       .topbar { padding: max(16px, calc(env(safe-area-inset-top) + 10px)) 44px 16px; }
@@ -705,7 +710,7 @@
 
     /* iPhone / Mobile (<= 640px) — Generous editorial margins + continuous background! */
     @media (max-width: 640px) {
-      html, body { background: #f8f8f8; }
+      html, body { background: #f8f8f8; width: 100%; max-width: 100%; overflow-x: clip; }
       #viewport-shell,
       body.vp-mobile #viewport-shell,
       body.vp-tablet #viewport-shell { max-width: 100% !important; width: 100% !important; margin: 0 !important; box-shadow: none !important; }
@@ -725,8 +730,13 @@
       .hero-desktop, .hero-tablet { display: none; }
       .hero-mobile { display: flex; }
       .site-frame:not(.is-landing) .stage { padding-left: 14px; padding-right: 14px; }
-      .subcol { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 16px 14px 28px; overflow-x: hidden; }
-      .subcol.wide-embed { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 14px 10px 24px; overflow-x: hidden; }
+      .subcol { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 16px 14px 28px; overflow-x: clip; }
+      .subcol.wide-embed { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 14px 10px 24px; overflow-x: clip; }
+      .pub-row { display: grid !important; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 10px; padding: 13px 12px !important; width: 100%; max-width: 100%; }
+      .pub-row .row-year { width: auto !important; font-size: 10.5px; }
+      .pub-row .chip-sm { grid-column: 2; justify-self: start; margin-top: 4px; }
+      .filter-strip { width: 100%; max-width: 100%; }
+      .filter-strip input[type="search"], .pub-search { width: 100% !important; max-width: 100% !important; font-size: 16px !important; }
       .embed-shell { padding: 6px 4px 6px; max-width: 100%; overflow: hidden; }
       .sub-step-head { font-size: clamp(26px, 7.2vw, 33px); line-height: 1.06; max-width: 100%; overflow-wrap: break-word; }
       .sub-step-head .l2 { padding-left: clamp(14px, 4.5vw, 24px); }
@@ -749,8 +759,11 @@
     body.vp-mobile .hero-desktop, body.vp-mobile .hero-tablet { display: none; }
     body.vp-mobile .hero-mobile { display: flex; }
     body.vp-mobile .site-frame:not(.is-landing) .stage { padding-left: 14px; padding-right: 14px; }
-    body.vp-mobile .subcol { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 16px 14px 28px; overflow-x: hidden; }
-    body.vp-mobile .subcol.wide-embed { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 14px 10px 24px; overflow-x: hidden; }
+    body.vp-mobile .subcol { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 16px 14px 28px; overflow-x: clip; }
+    body.vp-mobile .subcol.wide-embed { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 14px 10px 24px; overflow-x: clip; }
+    body.vp-mobile .pub-row { display: grid !important; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 10px; padding: 13px 12px !important; width: 100%; max-width: 100%; }
+    body.vp-mobile .pub-row .row-year { width: auto !important; font-size: 10.5px; }
+    body.vp-mobile .pub-row .chip-sm { grid-column: 2; justify-self: start; margin-top: 4px; }
     body.vp-mobile .embed-shell { padding: 6px 4px 6px; max-width: 100%; overflow: hidden; }
     body.vp-mobile .sub-step-head { font-size: clamp(26px, 7.2vw, 33px); line-height: 1.06; max-width: 100%; overflow-wrap: break-word; }
     body.vp-mobile .sub-step-head .l2 { padding-left: clamp(14px, 4.5vw, 24px); }
@@ -1546,7 +1559,7 @@
           if (lastTrackKey !== "fullbleed") {
             waveTrack.style.left = "0px";
             waveTrack.style.top = "-60px";
-            waveTrack.style.width = "100vw";
+            waveTrack.style.width = "100%";
             waveTrack.style.height = "calc(100vh + 120px)";
             lastTrackKey = "fullbleed";
           }
@@ -1706,7 +1719,7 @@
         ${shown.map(p => `
           <a class="pub-row" href="${p.doi}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;align-items:flex-start;">
             <span class="row-year" style="padding-top:2px;">${p.year}</span>
-            <div style="flex:1;min-width:210px;">
+            <div style="flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word;">
               <div class="row-title" style="font-weight:500;font-size:13.2px;line-height:1.48;">${p.citation}</div>
               <div class="pub-tags-row">
                 <span class="j-badge ${p.q === 'Q1' ? 'q1' : (p.kind === 'Monograph' ? 'mono-book' : '')}">${p.q}</span>
@@ -1985,7 +1998,7 @@
             ${shown.map(([yr, kind, head, desc]) => `
               <div class="pub-row" style="align-items:flex-start;padding:14px 16px;cursor:default;">
                 <span class="row-year" style="width:52px;padding-top:2px;">${yr}</span>
-                <div style="flex:1;min-width:200px;">
+                <div style="flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word;">
                   <span class="talk-tag">${FL(kind)}</span>
                   <div style="font-weight:700;font-size:13.6px;letter-spacing:-0.012em;margin-bottom:3px;line-height:1.38;">${head}</div>
                   ${desc ? `<div style="font-size:12.2px;color:#444;line-height:1.52;">${desc}</div>` : ''}
