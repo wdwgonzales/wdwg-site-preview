@@ -643,7 +643,8 @@
       padding: max(50px, calc(env(safe-area-inset-top) + 18px)) 24px max(28px, calc(env(safe-area-inset-bottom) + 18px));
       flex-direction: column; justify-content: space-between; overflow-y: auto;
     }
-    .mob-drawer.open { display: flex; animation: contentFade 0.22s ease; }
+    @keyframes drawerIn { from { opacity: 0.94; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .mob-drawer.open { display: flex; animation: drawerIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
     .mob-drawer-links { display: flex; flex-direction: column; gap: 4px; margin-top: 26px; }
     .drawer-item {
       width: 100%; border: none; background: transparent; color: rgba(255,255,255,0.72);
