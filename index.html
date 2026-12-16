@@ -671,12 +671,13 @@
       #physics-wave-canvas { display: block; }
       .mobile-wave-band { display: none; }
       .site-frame.is-landing .topbar { display: none; }
-      .topbar { padding: max(46px, calc(env(safe-area-inset-top) + 14px)) 24px 16px; border-bottom: 1px solid rgba(10,10,10,0.08); }
-      .top-brand { display: inline-block; }
+      .topbar { padding: max(46px, calc(env(safe-area-inset-top) + 12px)) 16px 14px; border-bottom: 1px solid rgba(10,10,10,0.08); gap: 8px; }
+      .top-brand { display: inline-block; font-size: 12px; letter-spacing: -0.02em; white-space: nowrap; }
+      .topbar .lang-switch button { padding: 4px 6px; font-size: 9.8px; }
       .top-nav, .top-site-tag { display: none; }
-      .mob-menu-btn { display: inline-block; }
-      .stage { padding: max(42px, calc(env(safe-area-inset-top) + 22px)) 24px 0; width: 100%; }
-      .site-frame:not(.is-landing) .stage { padding-top: 22px; }
+      .mob-menu-btn { display: inline-block; padding: 6px 10px; font-size: 10px; white-space: nowrap; }
+      .stage { padding: max(42px, calc(env(safe-area-inset-top) + 22px)) 22px 0; width: 100%; }
+      .site-frame:not(.is-landing) .stage { padding-top: 20px; }
       .hero-desktop, .hero-tablet { display: none; }
       .hero-mobile { display: flex; }
       .subcol, .subcol.wide-embed { width: 100%; max-width: 100%; background: rgba(248,248,248,0.92); backdrop-filter: blur(10px); padding: 18px 14px 32px; }
@@ -685,20 +686,21 @@
       .sub-step-head .l2 { padding-left: 32px; }
       .course-grid, .two-col-grid, .ps-pillars, .ps-steps, .grant-grid { grid-template-columns: 1fr; }
       .grant-kpis { grid-template-columns: repeat(2, 1fr); }
-      .bottombar { padding: 16px 24px max(24px, calc(env(safe-area-inset-bottom) + 16px)); }
+      .bottombar { padding: 16px 22px max(24px, calc(env(safe-area-inset-bottom) + 16px)); }
       .dock { left: 12px; right: 12px; bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px)); justify-content: center; }
-      .dock-mini { bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px)); right: 14px; }
+      .dock-mini { bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px)); right: 12px; padding: 6px 10px; font-size: 10px; opacity: 0.62; }
     }
     body.vp-mobile .site-wrap { padding: 0; background: #f8f8f8; }
     body.vp-mobile .site-frame { border: none; min-height: 100vh; width: 100%; max-width: 100%; }
     body.vp-mobile #physics-wave-canvas { display: block; }
     body.vp-mobile .mobile-wave-band { display: none; }
     body.vp-mobile .site-frame.is-landing .topbar { display: none; }
-    body.vp-mobile .topbar { padding: 46px 26px 16px; border-bottom: 1px solid rgba(10,10,10,0.08); }
-    body.vp-mobile .top-brand { display: inline-block; }
+    body.vp-mobile .topbar { padding: 46px 16px 14px; border-bottom: 1px solid rgba(10,10,10,0.08); gap: 8px; }
+    body.vp-mobile .top-brand { display: inline-block; font-size: 12px; letter-spacing: -0.02em; white-space: nowrap; }
+    body.vp-mobile .topbar .lang-switch button { padding: 4px 6px; font-size: 9.8px; }
     body.vp-mobile .top-nav, body.vp-mobile .top-site-tag { display: none; }
-    body.vp-mobile .mob-menu-btn { display: inline-block; }
-    body.vp-mobile .stage { padding: 50px 26px 0; width: 100%; }
+    body.vp-mobile .mob-menu-btn { display: inline-block; padding: 6px 10px; font-size: 10px; white-space: nowrap; }
+    body.vp-mobile .stage { padding: 42px 22px 0; width: 100%; }
     body.vp-mobile .site-frame:not(.is-landing) .stage { padding-top: 22px; }
     body.vp-mobile .hero-desktop, body.vp-mobile .hero-tablet { display: none; }
     body.vp-mobile .hero-mobile { display: flex; }
